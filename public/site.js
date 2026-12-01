@@ -147,9 +147,6 @@
       }
       showLinkedArea();
       window.addEventListener('hashchange', showLinkedArea);
-      gallery.addEventListener('toggle', event => {
-        if (event.target.matches('details[open]')) setPlaying(false);
-      }, true);
     }
   }
 

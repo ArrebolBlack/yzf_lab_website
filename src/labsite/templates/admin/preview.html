@@ -39,7 +39,7 @@
   {% if direction_highlight %}
     {% set direction = direction_highlight.direction.data %}
     <div class="panel" aria-label="方向与代表论文预览">
-      <h3>首页方向卡预览</h3>
+      <h3>方向与代表论文</h3>
       <p lang="{{ preview_lang }}"><strong>{{ direction.short_title or direction.title }}</strong></p>
       {% if not direction.representative_paper %}
         <p>此方向尚未选定代表论文。</p>
@@ -51,7 +51,7 @@
         {% set paper = direction_highlight.paper.data %}
         <p lang="{{ preview_lang }}"><a href="{{ url_for('web.publication', slug=direction_highlight.paper.slug, lang=preview_lang) }}">{{ paper.display_title or paper.title }}</a>{% if paper.venue_short %} · {{ paper.venue_short }}{% endif %}{% if paper.year %} · {{ paper.year }}{% endif %}</p>
         {% if paper.contribution %}<p lang="{{ preview_lang }}">{{ paper.contribution }}</p>{% endif %}
-        <p class="field-help">方向入选首页并发布此版本后，会配对展示这篇公开论文。</p>
+        <p class="field-help">方向入选首页并发布此版本后，这篇论文会列入“代表成果”。</p>
       {% endif %}
     </div>
   {% endif %}

@@ -2,17 +2,21 @@
 
 ## 当前页面采用的参考
 
-新版使用北京大学西门的真实照片作为首图。桌面与手机主导航均提供首页、论文、成员、新闻、相册、加入我们六项。首页的研究方向可以就地展开，也可以分享其中一项的地址。[访客首页](http://127.0.0.1:8096/) · [视网膜编解码](http://127.0.0.1:8096/#area-retinal-encoding)
+新版使用北京大学西门的真实照片作为首图。桌面与手机主导航均提供首页、论文、成员、新闻、相册、加入我们六项。首页每个研究方向都有可分享的页内地址。[访客首页](http://127.0.0.1:8096/) · [视网膜编解码](http://127.0.0.1:8096/#area-retinal-encoding)
 
 | 页面 | 参考与采用方式 |
 | --- | --- |
-| 校园首图 | 沿用清华 NLP 首页的校名、实验室名称、简介与校园图组合。本站使用北大西门匾额和彩绘檐梁，标题和简介为可选取的中英文文字。照片下可查摄影者和许可证。[清华 NLP 首页](https://nlp.csai.tsinghua.edu.cn/) |
-| 首页栏目 | 采用 Deng Lab 的代表成果、新闻、相册、资助与合作机构和加入我们顺序。本站在成果前介绍研究方向。访客从某个方向可直接打开论文，也可展开完整说明和相关人员。旧站研究解读在成果区下方可展开。[Deng Lab 首页](https://sjtu-deng-lab.github.io/) |
-| 研究表达 | LIKE 按主题介绍实验室，杨耀东主页把具体科研问题与已开展的工作放在一起，HMI 从方向导向项目，FVL 将方向说明与研究配图并置。本站把这几种做法用于视网膜编解码、脉冲网络学习、神经形态视觉三个方向。代表结果分别连接 WISA、H-MT 和 SNNTracker。[LIKE Lab](https://likelabpku.github.io/zh/index.html) · [杨耀东](https://yangyaodong.com/) · [HMI Lab](https://pkuhmi.com/) · [复旦 FVL](https://fvl.fudan.edu.cn/) |
+| 校园首图 | 沿用清华 NLP 首页的校名、实验室名称、一句研究主旨与校园图组合。本站使用北大西门匾额和彩绘檐梁，标题和主旨为可选取的中英文文字。照片下可查摄影者和许可证。[清华 NLP 首页](https://nlp.csai.tsinghua.edu.cn/) |
+| 首页栏目 | 采用 Deng Lab 的代表成果、新闻、相册、资助与合作机构和加入我们顺序。本站先用配图和短文说明各研究方向，再在“代表成果”展示精选论文及原文入口。旧站研究解读在成果区下方可展开。[Deng Lab 首页](https://sjtu-deng-lab.github.io/) |
+| 研究表达 | LIKE 按主题介绍实验室，杨耀东主页把具体科研问题与已开展的工作放在一起，HMI 从方向导向项目，FVL 将方向说明与研究配图并置。本站把这几种做法用于视网膜编解码、脉冲网络学习、神经形态视觉三个方向。WISA、H-MT 和 SNNTracker 等具体工作集中在下方的“代表成果”展示。[LIKE Lab](https://likelabpku.github.io/zh/index.html) · [杨耀东](https://yangyaodong.com/) · [HMI Lab](https://pkuhmi.com/) · [复旦 FVL](https://fvl.fudan.edu.cn/) |
 | 论文 | 年份筛选下直接显示论文。左栏图可放大，右栏包含会刊和已确认的报告或奖项标记、题名、署名与资源。项目网站、Hugging Face 等资源各有图标；报告和奖项同时用文字、符号与颜色区分。访客可先搜作者或题名，再按年份、会刊或主题缩小范围。[Deng Lab](https://sjtu-deng-lab.github.io/publications/) · [浙大 REAL](https://zjureal.com/zh/publications.html) · [北大 CoRe](https://pku.ai/publications/) · [复旦 FVL](https://fvl.fudan.edu.cn/en/publications.html) |
 | 成员与新闻 | 成员姓名在浅色页面用黑色。姓名下方仿照 CoRe，只写简短的机构与职务、培养阶段或校友去向。邮箱、Google Scholar、GitHub、个人主页按已有公开资料配置对应图标，完整经历在个人档案阅读。新闻页沿用清华 NLP 的日期分隔线、左图右文和全文入口。[CoRe 成员](https://pku.ai/people/) · [实验室旧站成员](https://brain-inspired-lab.github.io/team/) · [清华 NLP 新闻](https://nlp.csai.tsinghua.edu.cn/news) |
 | 相册与加入 | 相册依 Deng Lab 辨明照片的对象或活动，并单列可追溯到数据集的研究录像。加入总页沿用 FVL 的三类身份入口。访客选定博士、博士后或暑期科研后，在独立指南阅读材料、常见问题和申请渠道。[Deng Lab 相册](https://sjtu-deng-lab.github.io/gallery/) · [FVL 加入页](https://fvl.fudan.edu.cn/en/joinus.html) |
-| 全站页脚 | 沿用 MIT CSAIL 的四栏组织。实验室名下依次为可打开地图的地址、联系与资源导航、所属机构标识、公开渠道图标。顶部分隔线与当前主题的导航强调色一致，研究院标识使用红色原图，深色模式加白底。中英文左栏均只列地址。[MIT CSAIL 成员页](https://www.csail.mit.edu/people) |
+| 全站页脚 | 沿用 MIT CSAIL 的四栏组织。左栏分三行列出北京大学、人工智能研究院和简写地址。简写地址和第二栏的联系入口都通往联系页，可在那里查看完整地址、地图和来访照片。第二栏另列研究解读和数据集，后两栏分别展示研究院标识和公开渠道图标。顶部分隔线沿用当前主题的导航强调色，研究院标识使用红色原图，深色模式加白底。[MIT CSAIL 成员页](https://www.csail.mit.edu/people) |
+
+### 首图研究主旨
+
+校园首图只用一句主旨「理解生物视觉，启发机器智能」概括实验室的研究对象与目标。具体方法和任务放在下方的研究方向与代表成果中。视网膜论文分析神经元对自然影片的放电反应；网络学习论文研究如何在较少时间步内完成推理。相机论文分别展示了图像重建与直接从脉冲流跟踪运动目标的方法。[视网膜编码](https://yuzhaofei.github.io/papers/21-Patterns-Unraveling%20neural%20coding%20of%20dynamic%20natural%20visual%20scenes%20via%20convolutional%20recurrent%20neural%20networks.pdf) · [低延迟脉冲网络](https://proceedings.mlr.press/v267/hao25c.html) · [USP-Gaussian](https://openaccess.thecvf.com/content/CVPR2025/html/Chen_USP-Gaussian_Unifying_Spike-based_Image_Reconstruction_Pose_Correction_and_Gaussian_Splatting_CVPR_2025_paper.html) · [SNNTracker](https://doi.org/10.1109/TPAMI.2025.3610696)
 
 ### 首页配色
 

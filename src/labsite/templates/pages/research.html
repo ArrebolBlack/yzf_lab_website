@@ -4,5 +4,5 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static',filename='home.css') }}">{% endblock %}
 {% block page_content %}
   <h1>{{ tr('研究方向预览','Research area preview') }}</h1>
-  {% for direction in directions %}{{ area(direction, expanded=true) }}{% endfor %}
+  {{ area(record, preview_details=true) }}
 {% endblock %}

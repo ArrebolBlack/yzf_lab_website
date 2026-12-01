@@ -79,6 +79,38 @@ class LegacyEditorTest(unittest.TestCase):
                                  "First English title")
                 self.assertEqual(len(store.versions(kind, "example")), 7)
 
+    def test_optional_footer_address_is_independent_of_contact_address(self):
+        long_address = "某大学，理科楼 101 室"
+        long_en = "Room 101, Science Building, Example University"
+        addresses = (("zh", long_address, "理科楼 101"), ("en", long_en, "Science 101"))
+        with self.app.app_context():
+            store.save_record("site", "lab", {
+                "name": "示例实验室", "unit": "某大学", "headline": "视觉计算", "intro": "研究简介",
+                "email": "lab@example.org", "timezone": "UTC", "address": long_address,
+                "i18n": {"en": {"address": long_en}},
+            }, "publish", 0)
+        path = "/admin/site/lab"
+        edit = self.client.get(path + "/edit").get_data(as_text=True)
+        for name in ("footer_address", "en_footer_address"):
+            self.assertIn(f'name="{name}"', edit)
+        update = self.submit(path + "/edit", 1, "draft",
+                             footer_address="理科楼 101", en_footer_address="Science 101")
+        self.assertEqual(update.status_code, 303)
+        for lang, full, short in addresses:
+            preview = self.client.get(path + "/preview/content?lang=" + lang).get_data(as_text=True)
+            self.assertIn(short, preview.split('<address class="footer-address">', 1)[1].split("</address>")[0])
+            self.assertIn(full, self.client.get("/?lang=" + lang).get_data(as_text=True))
+        self.assertEqual(self.submit(path + "/edit", 2, "publish").status_code, 303)
+        for lang, full, short in addresses:
+            contact = self.client.get("/contact/?lang=" + lang).get_data(as_text=True)
+            self.assertIn(full, contact.split("</main>", 1)[0])
+            footer = contact.split('<address class="footer-address">', 1)[1].split("</address>")[0]
+            self.assertIn(short, footer)
+            self.assertNotIn(full, footer)
+        cleared = self.submit(path + "/edit", 3, "publish", footer_address="", en_footer_address="")
+        self.assertEqual(cleared.status_code, 303)
+        self.assertIn(long_en, self.client.get("/?lang=en").get_data(as_text=True))
+
     def test_directory_notes_preview_publish_and_classify_contacts(self):
         with self.app.app_context():
             store.save_record("people", "example", {

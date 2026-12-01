@@ -4,20 +4,17 @@
   <a href="{{ url_for('web.person', slug=person.slug) }}">{{ person.data.name }}{% if person.data.membership == 'alumni' %}{{ tr('（校友）', ' (alum)') }}{% elif person.data.membership == 'affiliate' %}{{ tr('（关联教师）', ' (affiliated faculty)') }}{% endif %}</a>
 {%- endmacro %}
 
-{% macro area(item, expanded=false) %}
+{% macro area(item, preview_details=false) %}
   {% set d = item.data %}
   {% set src = asset_url(d.image) or asset_url(d.image_url) %}
-  {% set paper = direction_papers.get(item.slug) %}
-  {% set members = people_by_direction.get(item.slug, []) %}
-  {% set papers = papers_by_direction.get(item.slug, []) %}
   <article class="area-entry" id="area-{{ item.slug }}" tabindex="-1">
     {% if 'research' in request.args.getlist('from') %}<noscript><span id="{{ item.slug }}"></span></noscript>{% endif %}
     {% if src %}<div class="area-art"><img src="{{ src }}" alt="{{ d.image_alt or image_alt(src) or '' }}" loading="lazy"></div>{% endif %}
     <h3>{{ d.short_title or d.title }}</h3>
     {% if d.summary %}<p>{{ d.summary }}</p>{% endif %}
-    {% if paper %}<a class="area-reading" href="{{ url_for('web.publication',slug=paper.slug) }}">{{ tr('代表作','Featured paper') if d.representative_paper == paper.slug else tr('相关论文','Related paper') }} · {{ paper.data.display_title or paper.data.title }} →</a>{% endif %}
-    {% if d.body or papers or members or d.links %}
-      <details class="area-details"{% if expanded %} open{% endif %}>
+    {% if preview_details and paper %}<a class="area-reading" href="{{ url_for('web.publication',slug=paper.slug) }}">{{ tr('代表作','Featured paper') if d.representative_paper == paper.slug else tr('相关论文','Related paper') }} · {{ paper.data.display_title or paper.data.title }} →</a>{% endif %}
+    {% if preview_details and (d.body or papers or members or d.links) %}
+      <details class="area-details" open>
         <summary>{{ tr('方向详情', 'Research details') }}</summary>
         {% if d.title and d.short_title and d.title != d.short_title %}<p><strong>{{ d.title }}</strong></p>{% endif %}
         {% if d.body %}<p class="area-description">{{ d.body }}</p>{% endif %}

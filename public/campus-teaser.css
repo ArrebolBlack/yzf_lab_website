@@ -31,15 +31,16 @@
 .campus-name, .campus-lab { display: block; }
 .campus-name { font-size: clamp(2.15rem, 3.15vw, 2.95rem); }
 .campus-lab { margin-top: .19em; font-size: clamp(1.6rem, 2.3vw, 2.14rem); }
-.campus-teaser-copy p {
+.teaser-topic {
   max-width: 30em;
   margin: 0;
-  color: var(--muted);
+  color: var(--ink);
   font-size: clamp(1rem, 1.25vw, 1.18rem);
+  font-weight: 600;
   line-height: 1.65;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
-.campus-teaser-copy p::before {
+.teaser-topic::before {
   display: block;
   width: 3.6rem;
   height: 3px;
@@ -47,9 +48,6 @@
   background: var(--accent);
   content: "";
 }
-.campus-teaser-copy .teaser-topic { margin-bottom: .25rem; font-weight: 600; color: var(--ink); }
-.campus-teaser-copy .teaser-topic + p { font-size: 1rem; }
-.campus-teaser-copy .teaser-topic + p::before { display: none; }
 
 .campus-teaser-image {
   position: absolute;
@@ -90,8 +88,8 @@
   }
   .campus-name { font-size: clamp(1.9rem, 7.5vw, 2.45rem); }
   .campus-lab { font-size: clamp(1.4rem, 5.6vw, 1.75rem); }
-  .campus-teaser-copy p { max-width: min(88%, 29rem); font-size: .98rem; line-height: 1.52; }
-  .campus-teaser-copy p::before { width: 2.8rem; margin-block: .95rem .65rem; }
+  .teaser-topic { max-width: min(100%, 29rem); font-size: .98rem; line-height: 1.52; }
+  .teaser-topic::before { width: 2.8rem; margin-block: .95rem .65rem; }
   .campus-teaser-image {
     top: auto;
     width: 100%;

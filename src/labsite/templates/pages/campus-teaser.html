@@ -19,7 +19,6 @@
         <span class="campus-lab">{{ (site.english_name or site.name) if language == 'en' else site.name }}</span>
       </h1>
       {% if site.headline %}<p class="teaser-topic">{{ site.headline|replace('\n',' ') }}</p>{% endif %}
-      {% if site.intro %}<p>{{ site.intro }}</p>{% endif %}
     </div>
   </div>
 </section>
