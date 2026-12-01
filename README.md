@@ -14,22 +14,15 @@
 
 ## 在另一台设备继续开发
 
-交接版本为 [migration-v2](https://github.com/ArrebolBlack/yzf_lab_website/releases/tag/migration-v2)。源码、模板、首页录像和余肇飞个人站随 Git 分发。Release 的 SQLite 快照保存 137 条公开内容、358 个编辑版本和 137 条稳定地址映射。旧站素材压缩包包含 190 个图片文件及 1 份许可证。
+实验室网站在 `main` 上继续开发。新设备从 `main` 获取页面、样式和首页录像，再从 [migration-v2](https://github.com/ArrebolBlack/yzf_lab_website/releases/tag/migration-v2) 下载内容库与旧站素材。SQLite 快照保存 137 条公开内容、358 个编辑版本和 137 条稳定地址映射。素材包包含 190 个图片文件及 1 份许可证。
 
-**1. 获取对应源码。** 在新设备安装 Git、GitHub CLI 和 Python 3.12，用有仓库权限的账号执行 `gh auth login`。在准备存放项目的目录打开 PowerShell。下面的命令适用于全新克隆。如果以后 `main` 有更新，会从本次交接标签建立本地开发分支，保证代码和附件匹配。
+**1. 克隆主线。** 在新设备安装 Git、GitHub CLI 和 Python 3.12，用有仓库权限的账号执行 `gh auth login`。在准备存放项目的目录打开 PowerShell。以下命令会检出并跟踪远端 `main`。后两步在同一个窗口执行。
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$release = 'migration-v2'
-gh repo clone ArrebolBlack/yzf_lab_website -- --branch main
+gh repo clone ArrebolBlack/yzf_lab_website -- --branch main --single-branch
 if ($LASTEXITCODE -ne 0) { throw '克隆失败，请检查 GitHub 登录状态和当前目录。' }
 Set-Location -LiteralPath yzf_lab_website
-$releaseCommit = git rev-list -n 1 "refs/tags/$release"
-if ($LASTEXITCODE -ne 0 -or !$releaseCommit) { throw "缺少标签 $release" }
-if ((git rev-parse HEAD) -ne $releaseCommit) {
-    git switch -c "restore-$release" $releaseCommit
-    if ($LASTEXITCODE -ne 0) { throw '切换交接版本失败。' }
-}
 
 if (Get-Command py -ErrorAction SilentlyContinue) {
     py -3.12 -m venv .venv
@@ -44,9 +37,10 @@ if ($LASTEXITCODE -ne 0) { throw '此项目需要 Python 3.12。' }
 if ($LASTEXITCODE -ne 0) { throw '安装依赖失败。' }
 ```
 
-**2. 恢复内容、编辑历史和素材。** 在同一个 PowerShell 窗口继续。请使用空的实例目录。如果设备已有本站实例，可将下面的 `instance\brain-inspired` 换成新的目录名，保留原有编辑记录。脚本先用本次提交登记的 SHA-256 核验清单，再核验清单中的两个附件。
+**2. 恢复内容、编辑历史和素材。** 请使用空的实例目录。如果设备已有本站实例，可将下面的 `instance\brain-inspired` 换成新的目录名，保留原有编辑记录。脚本先核验迁移包的 SHA-256 清单，再核验清单中的两个附件。
 
 ```powershell
+$release = 'migration-v2'
 $env:YZF_INSTANCE_DIR = Join-Path $PWD 'instance\brain-inspired'
 $bundle = Join-Path $PWD "instance\$release"
 if ((Test-Path -LiteralPath $env:YZF_INSTANCE_DIR) -and
@@ -84,6 +78,8 @@ if ($LASTEXITCODE -ne 0) { throw '旧站素材核验失败。' }
 if ($LASTEXITCODE -ne 0) { throw '回归测试失败。' }
 & $pythonExe manage.py run --port 8096
 ```
+
+打开首页，检查“研究方向”与“代表成果”之间以留白过渡。校园照片右下角的摄影署名和 CC BY-SA 许可链接应以白字直接叠在照片上。以后在干净的 `main` 工作区执行 `git pull --ff-only origin main` 即可获取页面更新，继续使用已恢复的实例。
 
 以后重新启动，只需在项目根目录设置同一个 `YZF_INSTANCE_DIR`，再运行 `.\.venv\Scripts\python.exe manage.py run --port 8096`。本机后续的后台编辑保存在该实例中，下次交接前请按[备份与还原说明](docs/operations.md)保存最新数据。下面的 `init --legacy` 仅用于从旧站公开资料建库，恢复此版本请使用上面的迁移附件。
 
