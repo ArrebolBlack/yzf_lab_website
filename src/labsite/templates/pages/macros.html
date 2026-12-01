@@ -23,20 +23,32 @@
 
 {% set resource_labels = {
   '研究资源': 'Research resource', '原文': 'Full text', '论文': 'Paper',
-  '代码': 'Code', '项目': 'Project', '项目主页': 'Project website',
+  '代码': 'Code', '源码': 'Source code', '网站': 'Website', '项目': 'Project', '项目主页': 'Project website', '项目网站': 'Project website',
   '数据': 'Data', '数据集': 'Dataset', '预印本': 'Preprint'
 } %}
-{% macro external_links(resources, group_label, fallback, citation_url=none) %}
+{% macro paper_icon(name) -%}
+  <svg class="paper-icon" aria-hidden="true" focusable="false" width="16" height="16"><use href="{{ url_for('static', filename='profile-links.svg' if name == 'github' else 'paper-icons.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro publication_distinction(label) -%}
+  {% if label %}
+    {% set kind = label|lower|replace(' ', '-') %}
+    <a class="paper-distinction" data-distinction="{{ kind }}" href="{{ url_for('web.publications', q='"tag:' ~ label ~ '"') }}" aria-label="{{ tr('查看所有标注为 ' ~ label ~ ' 的论文', 'Browse all ' ~ label ~ ' papers') }}">{{ paper_icon(kind) }}{{ label }}</a>
+  {% endif %}
+{%- endmacro %}
+
+{% macro external_links(resources, group_label, fallback, citation_url=none, icons=false) %}
   {% set links %}
     {% for item in resources %}
       {% set href = external_url(item.url) %}
       {% if href %}
         {% set label = item.label or fallback %}
-        <a href="{{ href }}">{{ tr(label, resource_labels.get(label, label)) }} <span aria-hidden="true">↗</span></a>
+        {% set kind = paper_resource_kind(label, href) if icons else '' %}
+        <a href="{{ href }}"{% if icons %} data-paper-resource="{{ kind }}"{% endif %}>{% if icons %}{{ paper_icon(kind) }}{% endif %}{{ tr(label, resource_labels.get(label, label)) }}{% if not icons %} <span aria-hidden="true">↗</span>{% endif %}</a>
       {% endif %}
     {% endfor %}
     {% if citation_url %}
-      <a href="{{ citation_url }}" download>{{ tr('下载 BibTeX', 'Download BibTeX') }}</a>
+      <a href="{{ citation_url }}" download{% if icons %} data-paper-resource="citation" aria-label="{{ tr('下载 BibTeX', 'Download BibTeX') }}"{% endif %}>{% if icons %}{{ paper_icon('citation') }}BibTeX{% else %}{{ tr('下载 BibTeX', 'Download BibTeX') }}{% endif %}</a>
     {% endif %}
   {% endset %}
   {% if links|trim %}
@@ -44,9 +56,9 @@
   {% endif %}
 {% endmacro %}
 
-{% macro paper_links(record, citation=false) %}
+{% macro paper_links(record, citation=false, icons=false) %}
   {% set bibtex = url_for('web.publication_citation', slug=record.slug) if citation else none %}
-  {{ external_links(publication_resources(record), tr('论文资源', 'Publication resources'), tr('研究资源', 'Research resource'), bibtex) }}
+  {{ external_links(publication_resources(record), tr('论文资源', 'Publication resources'), tr('研究资源', 'Research resource'), bibtex, icons) }}
 {% endmacro %}
 
 {% macro pagination(pager) %}

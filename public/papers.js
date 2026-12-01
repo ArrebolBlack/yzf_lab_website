@@ -40,6 +40,8 @@
   const keyword = form.elements.namedItem('q');
   const defaultSubmit = form.querySelector('[data-apply-papers]');
   const yearButtons = form.querySelectorAll('[data-paper-year]');
+  const clearLink = form.querySelector('[data-clear-papers]');
+  const searchStatus = document.getElementById('paper-search-status');
   let timer;
   let pending;
   let editingKeyword = false;
@@ -64,6 +66,7 @@
     const controller = new AbortController();
     pending = controller;
     results.setAttribute('aria-busy', 'true');
+    searchStatus.textContent = '';
     try {
       const response = await fetch(url, { signal: controller.signal });
       if (!response.ok) throw new Error('Filter request failed');
@@ -72,6 +75,8 @@
       if (controller.signal.aborted) return;
       if (!updated) throw new Error('Missing paper results');
       results.replaceChildren(...updated.childNodes);
+      clearLink.hidden = page.querySelector('[data-clear-papers]').hidden;
+      searchStatus.textContent = results.querySelector('.empty')?.textContent || searchStatus.dataset.updated;
       for (const button of yearButtons) {
         button.setAttribute('aria-pressed', String(button.value === defaultSubmit.value));
       }

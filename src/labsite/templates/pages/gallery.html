@@ -1,0 +1,66 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/paper_figures.html' import figure_dialog with context %}
+{% from 'projects/sample.html' import sample_player, sample_strip with context %}
+{% block title %}{{ tr('实验室相册','Gallery') }} · {{ site.name }}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='gallery.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='sample-frames.css') }}">
+  <script defer src="{{ url_for('static',filename='papers.js') }}"></script>
+{% endblock %}
+{% block page_content %}
+  <header class="album-page-heading"><h1>{{ tr('实验室相册','Gallery') }}</h1></header>
+  {% set sources = ([{'url':site.team_photo_url,'label':site.team_photo_caption or tr('团队合影','Lab group photograph')}] if site.team_photo_url else []) + (site.contact_photos or []) %}
+  {% set photos = [] %}
+  {% for item in sources %}
+    {% set pic = asset_url(item.url) %}
+    {% if pic %}{% set _ = photos.append({'src':pic, 'label':item.label or tr('校园照片','Campus photograph')}) %}{% endif %}
+  {% endfor %}
+  {% if photos %}
+    <section id="photos" class="album-section" aria-labelledby="album-title">
+      <h2 id="album-title">{{ tr('照片','Photos') }}</h2>
+      <div class="album-viewer"{% if photos|length > 1 %} data-carousel{% endif %}>
+        <div class="research-cards album-track" id="album-photos">
+          {% for photo in photos %}
+            <figure>
+              <a href="{{ photo.src }}" data-paper-figure aria-haspopup="dialog" aria-label="{{ tr('打开原图', 'Open full-size photo') }} · {{ photo.label }}">
+                <img src="{{ photo.src }}" alt="{{ photo.label }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              </a>
+              <figcaption>
+                <span data-paper-caption>{{ photo.label }}</span>
+                <span class="album-position" aria-label="{{ tr('照片','Photo') }} {{ loop.index }} / {{ loop.length }}">{{ '%02d'|format(loop.index) }} / {{ '%02d'|format(loop.length) }}</span>
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+        {% if photos|length > 1 %}
+          <div class="gallery-controls album-controls" hidden>
+            <button type="button" data-step="-1" aria-controls="album-photos" aria-label="{{ tr('上一张照片','Previous photo') }}"></button>
+            <button type="button" data-step="1" aria-controls="album-photos" aria-label="{{ tr('下一张照片','Next photo') }}"></button>
+            <div class="gallery-dots" role="group" aria-label="{{ tr('选择照片','Choose a photo') }}">
+              {% for photo in photos %}
+                <button type="button" data-slide-index="{{ loop.index0 }}" aria-controls="album-photos" aria-label="{{ tr('照片','Photo') }} {{ loop.index }} · {{ photo.label }}"><span></span></button>
+              {% endfor %}
+            </div>
+            <button type="button" class="gallery-play" data-play data-pause-label="{{ tr('暂停轮播','Pause slideshow') }}" data-play-label="{{ tr('播放轮播','Play slideshow') }}" aria-controls="album-photos"></button>
+          </div>
+        {% endif %}
+      </div>
+      {% if site.team_intro %}<p class="album-team-intro">{{ site.team_intro }}</p>{% endif %}
+      <p class="album-destination"><a href="{{ url_for('web.people') }}">{{ tr('成员名录','Meet our team') }} →</a><a href="{{ url_for('community.contact') }}">{{ tr('到访路线','Visitor directions') }} →</a></p>
+    </section>
+  {% endif %}
+  {% set sample = featured_project.data if featured_project else none %}
+  {% set video = safe_video_url(sample.sample_video) if sample else '' %}
+  {% if sample and (video or sample.sample_image) %}
+    <section class="album-section" id="recordings"><h2>{{ tr('研究录像','Research videos') if video else tr('研究图像','Research images') }}</h2>
+      <figure class="album-recording">
+        {% if video %}{{ sample_player(video,sample,language) }}
+        {% else %}{{ sample_strip(asset_url(sample.sample_image),sample,language) }}{% endif %}
+        <figcaption><h3><a href="{{ url_for('projects.detail',slug=featured_project.slug) }}">{{ sample.title }}</a></h3>
+        <p>{{ sample.sample_caption or sample.summary }}</p><a href="{{ url_for('projects.detail',slug=featured_project.slug) }}">{{ tr('数据来源与采样帧','Dataset and sampled frames') }} →</a></figcaption>
+      </figure>
+    </section>
+  {% endif %}
+  {% if not photos and not (sample and (video or sample.sample_image)) %}<p>{{ tr('暂无已发布的照片或录像。','There are no published photos or videos yet.') }}</p>{% endif %}
+  {{ figure_dialog(tr('相册照片','Gallery photo')) }}
+{% endblock %}

@@ -1,120 +1,49 @@
 {% extends 'pages/layout.html' %}
-{% from 'pages/macros.html' import page_header %}
-{% from 'community/macros.html' import contacts, resources %}
+{% from 'pages/join_fields.html' import doctoral_faq, status_label %}
 
-{% block title %}{{ tr('加入实验室', 'Join the lab') }} · {{ site.name }}{% endblock %}
-{% block description %}{{ site.join_intro or tr('实验室申请材料和公开联系方式。', 'Application guidance and contact details for the lab.') }}{% endblock %}
-{% block head %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='community.css') }}">{% endblock %}
-
+{% block title %}{{ tr('加入我们', 'Join Us') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ site.join_intro or tr('实验室申请指南和联系方式。', 'Application guidance and contact details for the lab.') }}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='lab-directory.css') }}">
+  <script defer src="{{ url_for('static', filename='join-bookmarks.js') }}"></script>
+{% endblock %}
 {% block page_content %}
-  <div id="-join-us">{{ page_header('Join the lab', '加入实验室') }}</div>
-  <div class="page-columns join-columns">
-    <div class="opportunities">
-      {% if site.join_intro %}<p class="intro">{{ site.join_intro }}</p>{% endif %}
-      {% if opportunities or not guides %}
-        <section aria-labelledby="recruitment">
-          <h2 class="section-title" id="recruitment">
-            {{ tr('正在招募', 'Open opportunities') if is_open else tr('暂无开放机会', 'No current openings') }}
-          </h2>
-          {% for record, status in opportunities %}
-            {% set item = record.data %}
-            <article class="opportunity" id="{{ record.slug }}">
-              <div class="opportunity-head">
-                <span class="status{% if status == '开放' %} open{% endif %}">{{ tr(status, {'开放': 'Open', '即将开放': 'Upcoming', '已截止': 'Closed'}[status]) }}</span>
-                <h3>{{ item.title or item.audience or tr('招募机会', 'Opportunity') }}</h3>
-              </div>
-              <dl class="fact-list">
-                {% if item.audience %}<div><dt>{{ tr('适用对象', 'Who can apply') }}</dt><dd>{{ item.audience }}</dd></div>{% endif %}
-                {% if item.directions %}
-                  {% set direction_links %}
-                    {% for slug in item.directions if slug in direction_map %}
-                      <a class="text-link" href="{{ url_for('web.research', _anchor=slug) }}">{{ direction_map[slug].data.title }}</a>
-                    {% endfor %}
-                  {% endset %}
-                  {% if direction_links|trim %}<div><dt>{{ tr('研究方向', 'Research areas') }}</dt><dd class="resource-links">{{ direction_links }}</dd></div>{% endif %}
-                {% endif %}
-                <div><dt>{{ tr('招募时间', 'Dates') }}</dt><dd>
-                  {% if item.start_date and item.end_date %}
-                    <time datetime="{{ item.start_date }}">{{ item.start_date }}</time> {{ tr('至', 'to') }} <time datetime="{{ item.end_date }}">{{ item.end_date }}</time>
-                  {% elif item.start_date %}
-                    {{ tr('开始日期', 'From') }} <time datetime="{{ item.start_date }}">{{ item.start_date }}</time>
-                  {% elif item.end_date %}
-                    {{ tr('截止日期', 'Until') }} <time datetime="{{ item.end_date }}">{{ item.end_date }}</time>
-                  {% else %}
-                    {{ tr('长期招募', 'Rolling applications') }}
-                  {% endif %}
-                </dd></div>
-                {% if item.body %}<div><dt>{{ tr('招募要求', 'Requirements') }}</dt><dd class="body-text">{{ item.body }}</dd></div>{% endif %}
-                {% if item.materials %}<div><dt>{{ tr('申请材料', 'Materials') }}</dt><dd class="body-text">{{ item.materials }}</dd></div>{% endif %}
-              </dl>
-              {% if status == '开放' %}
-                {% set address = item.email or site.email %}
-                {% set mail = email_url(address, item.subject|default('', true)) %}
-                {% set application_url = external_url(item.url) %}
-                {% if mail or application_url or item.links %}
-                  <div class="opportunity-actions">
-                    {% if mail %}<p>{{ tr('申请邮箱', 'Application email') }} <a class="text-link" href="{{ mail }}">{{ address }}</a></p>{% endif %}
-                    {% if item.subject and mail %}<p>{{ tr('建议邮件标题', 'Suggested subject') }} <span>{{ item.subject }}</span></p>{% endif %}
-                    {% if application_url %}<a class="text-link" href="{{ application_url }}">{{ tr('前往申请入口', 'Application website') }} <span aria-hidden="true">↗</span></a>{% endif %}
-                    {{ resources(item.links) }}
-                  </div>
-                {% endif %}
+  <div class="join-page">
+    <header class="join-introduction" id="-join-us">
+      <h1>{{ tr('加入我们', 'Join Us') }}</h1>
+      {% if site.join_intro %}<p>{{ site.join_intro }}</p>{% endif %}
+      {% if email_url(site.email) %}<a href="{{ email_url(site.email) }}">{{ site.email }}</a>{% endif %}
+    </header>
+    {% if guides %}
+      <nav class="join-choices" id="guidance" aria-label="{{ tr('申请类别', 'Application categories') }}">
+        {% for guide in guides %}
+          <a class="join-choice" id="{{ guide.slug }}" data-join-bookmark href="{{ url_for('web.join_detail', slug=guide.slug) }}">
+            <h2>{{ guide.data.title }}</h2>
+            {% if guide.data.audience %}<p>{{ guide.data.audience }}</p>{% endif %}
+            <span>{{ tr('了解更多', 'Learn more') }} <span aria-hidden="true">→</span></span>
+          </a>
+          {% if guide.slug == 'doctoral-admissions' %}
+            {% for field, (anchor, zh, en) in doctoral_faq.items() %}
+              {% if guide.data[field] or (field == 'url' and guide.data.links) %}
+                <a class="join-bookmark" data-join-bookmark id="{{ anchor }}" href="{{ url_for('web.join_detail', slug=guide.slug, _anchor=anchor) }}">{{ tr(zh,en) }} →</a>
               {% endif %}
-            </article>
-          {% endfor %}
-        </section>
-      {% endif %}
-      {% if guides %}
-        <section class="application-guides" aria-labelledby="guidance">
-          <h2 class="section-title" id="guidance">{{ tr('申请指南', 'Application guidance') }}</h2>
-          {% if guides|length > 1 %}
-            <nav class="community-index" aria-label="{{ tr('申请类别', 'Application categories') }}">
-              {% for guide in guides %}<a class="text-link" href="#{{ guide.slug }}">{{ guide.data.title }}</a>{% endfor %}
-            </nav>
+            {% endfor %}
           {% endif %}
-          {% for record in guides %}
-            {% set item = record.data %}
-            {% set doctoral = record.slug == 'doctoral-admissions' %}
-            <article class="application-guide" id="{{ record.slug }}">
-              <h3>{{ item.title }}</h3>
-              {% if item.audience %}<p class="guide-audience">{{ item.audience }}</p>{% endif %}
-              {% if item.body %}
-                {% if doctoral %}<h4 id="how-do-you-assess-phd-applications">{{ tr('博士申请如何评估？', 'How are doctoral applications assessed?') }}</h4>{% endif %}
-                <p class="body-text">{{ item.body }}</p>
-              {% endif %}
-              {% if item.interests %}
-                <h4{% if doctoral %} id="what-are-your-current-research-priority-areas"{% endif %}>{{ tr('可以研究哪些问题？', 'Which research topics can I explore?') }}</h4>
-                <p class="body-text">{{ item.interests }}</p>
-                <a class="text-link" href="{{ url_for('web.publications') }}">{{ tr('阅读实验室论文', 'Read the lab’s papers') }} <span aria-hidden="true">→</span></a>
-              {% endif %}
-              {% if item.url or item.links %}
-                <h4{% if doctoral %} id="where-to-check-your-admission-files-and-policy"{% endif %}>{{ tr('在哪里查询招生政策？', 'Where can I find admissions policies?') if doctoral else tr('相关资料', 'Further information') }}</h4>
-                {% if external_url(item.url) %}
-                  <a class="text-link" href="{{ external_url(item.url) }}">{{ tr('北京大学研究生招生网', 'PKU Graduate Admissions') if doctoral else tr('查看官方说明', 'Official information') }} <span aria-hidden="true">↗</span></a>
-                {% endif %}
-                {{ resources(item.links) }}
-              {% endif %}
-              {% if item.timing %}
-                <h4{% if doctoral %} id="when-should-i-submit-my-application"{% endif %}>{{ tr('什么时候准备申请？', 'When should I prepare my application?') }}</h4>
-                <p class="body-text">{{ item.timing }}</p>
-              {% endif %}
-              {% if item.materials %}
-                <h4{% if doctoral %} id="how-should-i-structure-my-research-statement"{% endif %}>{{ tr('研究陈述应写些什么？', 'What belongs in my research statement?') if doctoral else tr('申请材料', 'Application materials') }}</h4>
-                <p class="body-text">{{ item.materials }}</p>
-              {% endif %}
-              {% set address = item.email or site.email %}
-              {% if email_url(address) %}<p>{{ tr('邮件咨询', 'Enquiries') }} <a class="text-link" href="{{ email_url(address) }}">{{ address }}</a></p>{% endif %}
-            </article>
-          {% endfor %}
-        </section>
-      {% endif %}
-    </div>
-    <aside class="aside-box contact-panel" aria-labelledby="contact-heading">
-      <h2 class="subheading" id="contact-heading">{{ tr('联系实验室', 'Contact the lab') }}</h2>
-      {% if lead %}<p class="guide-lead"><a class="text-link" href="{{ url_for('web.person', slug=lead.slug) }}">{{ lead.data.name }}</a></p>{% endif %}
-      {{ contacts(site) }}
-      {% if external_url(site.map_url) %}<a class="text-link" href="{{ external_url(site.map_url) }}">{{ tr('在地图中查看', 'View on map') }} <span aria-hidden="true">↗</span></a>{% endif %}
-      <p class="contact-join"><a class="text-link" href="{{ url_for('community.contact') }}">{{ tr('完整联系与到访信息', 'All contact and visit details') }} <span aria-hidden="true">→</span></a></p>
-    </aside>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if opportunities or not guides %}
+      <section class="join-openings" aria-labelledby="recruitment">
+        <h2 id="recruitment">{{ tr('正在招募', 'Open opportunities') if is_open else tr('暂无开放机会', 'No current openings') }}</h2>
+        {% for record, status in opportunities %}
+          <article class="opportunity">
+            {{ status_label(status) }}
+            <h3><a class="text-link" id="{{ record.slug }}" data-join-bookmark href="{{ url_for('web.join_detail', slug=record.slug) }}">{{ record.data.title or record.data.audience or tr('招募机会', 'Opportunity') }}</a></h3>
+            {% set mail = email_url(record.data.email or site.email, record.data.subject|default('', true)) %}
+            {% if mail and status == '开放' %}<a class="text-link" href="{{ mail }}">{{ record.data.email or site.email }}</a>{% endif %}
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
   </div>
 {% endblock %}

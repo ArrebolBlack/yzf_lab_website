@@ -77,6 +77,29 @@ class FeaturedProjectTest(unittest.TestCase):
         self.assertEqual(self.post(edit, revision=3, action="publish", featured_project="").status_code, 303)
         self.assertIsNone(self.featured())
 
+    def test_gallery_separates_the_public_album_from_the_bilingual_site_draft(self):
+        photo = "/static/imagery/pku-campus.webp"
+        project = {**self.project, "sample_video": "/static/imagery/recvidar-car.mp4"}
+        store.save_record("projects", "cars", project, "publish", 0)
+        draft = {**self.site, "team_photo_url": photo, "team_photo_caption": "团队合影",
+                 "featured_project": "cars", "i18n": {"en": {"team_photo_caption": "Team photograph"}}}
+        store.save_record("site", "lab", draft, "draft", 1)
+        for lang, caption in (("zh", "团队合影"), ("en", "Team photograph")):
+            with self.subTest(lang=lang):
+                public = self.visitor.get("/gallery/", query_string={"lang": lang})
+                self.assertNotIn(photo, public.get_data(as_text=True))
+                preview = self.editor.get("/admin/site/lab/preview/content",
+                                          query_string={"lang": lang, "section": "gallery"})
+                self.assertIn(caption, preview.get_data(as_text=True))
+                self.assertIn('src="/static/imagery/recvidar-car.mp4"', preview.get_data(as_text=True))
+        store.save_record("site", "lab", draft, "publish", 2)
+        public = self.visitor.get("/gallery/?lang=en").get_data(as_text=True)
+        self.assertIn("Team photograph", public)
+        self.assertIn('/project/cars/', public)
+        store.save_record("projects", "cars", {}, "withdraw", 1)
+        self.assertNotIn("<video ", self.visitor.get("/gallery/").get_data(as_text=True))
+        self.assertIn("/gallery/", self.visitor.get("/sitemap.xml").get_data(as_text=True))
+
     def test_only_published_project_revisions_are_featured(self):
         def assert_no_public_sample(slug):
             for lang, label in (("zh", "第 67 帧"), ("en", "Frame 67")):

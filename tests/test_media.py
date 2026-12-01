@@ -90,7 +90,7 @@ class MediaTest(unittest.TestCase):
                 response = self.post(editor, {**values, "slug": "sample", "revision": 0, "action": "publish"})
                 self.assertEqual(response.status_code, 303)
         src = f'src="{path}"'
-        for page in ("/people", "/people/sample", "/research", "/publications", "/publications/sample",
+        for page in ("/people", "/people/sample", "/", "/publications", "/publications/sample",
                      "/news/sample", "/recent-work/", "/recent-work/sample/", "/education/", "/contact/",
                      "/project/sample/"):
             with self.subTest(page=page):

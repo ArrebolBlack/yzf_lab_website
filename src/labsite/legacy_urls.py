@@ -54,9 +54,10 @@ def legacy_aliases():
         files[f"/members/{slug}"] = f"/people/{slug}"
     for stem, target in files.items():
         paths[stem + ".html"] = target
-        # /research is now the research directory. Flask handles /recent-work itself.
+        # The former /research.html points to papers. The retired directory moves to the homepage.
         if stem != target and stem not in ("/research", "/recent-work"):
             paths[stem] = target
+    paths["/research"] = paths["/research/"] = "/"
 
     # The public blueprints already handle the pretty URL and its missing slash.
     folders = ["/education/", "/contact/", "/recent-work/"]
@@ -80,6 +81,9 @@ def init_app(app):
             query = urlencode(params)
         else:
             query = quote_from_bytes(request.query_string, safe="!$&'()*+,-./:;=?@_~%")
+        # The browser inherits the old fragment only when Location has no fragment.
+        if request.path in {"/research", "/research/"}:
+            query = (query + "&" if query else "") + "from=research"
         location = request.script_root + target
         return redirect(location + ("?" + query if query else ""), code=308)
 

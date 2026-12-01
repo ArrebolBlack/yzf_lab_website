@@ -100,10 +100,10 @@ def create_app(config=None):
         from urllib.parse import quote
         from xml.etree.ElementTree import Element, SubElement, tostring
 
-        urls = ["", "research", "people", "publications", "news", "join",
+        urls = ["", "people", "publications", "news", "join", "gallery/",
                 "education/", "contact/", "datasets/", "recent-work/"]
         details = {"people": "people/{}", "publications": "publications/{}", "news": "news/{}",
-                   "work": "recent-work/{}/", "projects": "project/{}/"}
+                   "join": "join/{}", "work": "recent-work/{}/", "projects": "project/{}/"}
         for kind, pattern in details.items():
             urls.extend(pattern.format(quote(item["slug"], safe=""))
                         for item in store.records(kind, public=True))

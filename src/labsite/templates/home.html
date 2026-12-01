@@ -1,363 +1,172 @@
 {% extends 'base.html' %}
-{% from 'pages/macros.html' import paper_links %}
-{% from 'projects/sample.html' import sample_strip with context %}
+{% from 'pages/area.html' import area with context %}
+{% from 'pages/macros.html' import paper_links, author_list %}
+{% from 'projects/sample.html' import sample_strip, sample_player with context %}
+
 {% block title %}{{ site.name or 'YZF Lab' }}{% if site.unit %} · {{ site.unit }}{% endif %}{% endblock %}
-{% block head %}{{ super() }}
+{% block head %}
   <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
-  {% if featured_project and featured_project.data.sample_frames %}<link rel="stylesheet" href="{{ url_for('static', filename='sample-frames.css') }}">{% endif %}
-  {% if featured_project and featured_project.data.sample_video %}<script defer src="{{ url_for('static', filename='reconstruction.js') }}"></script>{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='campus-teaser.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sample-frames.css') }}">
 {% endblock %}
 
-{% macro heading(id, title, url, link) %}
-  <div class="home-section-heading">
+{% macro heading(id, title, url='', link='') %}
+  <header class="section-opening">
     <h2 id="{{ id }}">{{ title }}</h2>
-    {% if url %}<a class="home-all" href="{{ url_for(url) }}">{{ link }}</a>{% endif %}
-  </div>
+    {% if url %}<a href="{{ url }}">{{ link }} <span aria-hidden="true">↗</span></a>{% endif %}
+  </header>
 {% endmacro %}
 
-{% macro gallery(id, records, enabled=true) %}
-  <div class="home-gallery"{% if enabled and records|length > 1 %} data-carousel aria-labelledby="{{ id }}-title"{% endif %}>
-    <div id="{{ id }}-items" class="research-cards">
-      {% for record in records %}{{ caller(record) }}{% endfor %}
+{% macro controls(id, records) %}
+  <div class="gallery-controls" hidden>
+    <button type="button" data-step="-1" aria-controls="{{ id }}" aria-label="{{ tr('上一项', 'Previous slide') }}">‹</button>
+    <div class="gallery-dots">
+      {% for record in records %}<button type="button" data-slide-index="{{ loop.index0 }}" aria-controls="{{ id }}" aria-label="{{ record.data.title }}"><span></span></button>{% endfor %}
     </div>
-    {% if enabled and records|length > 1 %}
-      <div class="gallery-controls" hidden>
-        <button type="button" data-step="-1" aria-controls="{{ id }}-items" aria-label="{{ tr('上一项', 'Previous slide') }}"><span aria-hidden="true">‹</span></button>
-        <div class="gallery-dots">
-          {% for record in records %}
-            <button type="button" data-slide-index="{{ loop.index0 }}" aria-controls="{{ id }}-items" aria-label="{{ loop.index }} / {{ records|length }} · {{ record.data.title }}"><span></span></button>
-          {% endfor %}
-        </div>
-        <button type="button" data-step="1" aria-controls="{{ id }}-items" aria-label="{{ tr('下一项', 'Next slide') }}"><span aria-hidden="true">›</span></button>
-        <button type="button" class="gallery-play" data-play data-pause-label="{{ tr('暂停轮播', 'Pause slides') }}" data-play-label="{{ tr('播放轮播', 'Play slides') }}"></button>
-      </div>
-    {% endif %}
+    <button type="button" data-step="1" aria-controls="{{ id }}" aria-label="{{ tr('下一项', 'Next slide') }}">›</button>
+    <button type="button" class="gallery-play" data-play data-pause-label="{{ tr('暂停轮播', 'Pause slides') }}" data-play-label="{{ tr('播放轮播', 'Play slides') }}"></button>
   </div>
-{% endmacro %}
-
-{% macro result_figure(paper, image, identify=false) %}
-  <figure class="publication-result">
-    {% set detail = url_for('web.publication', slug=paper.slug, _anchor='result-figure') %}
-    {% set label = paper.data.display_title or paper.data.title %}
-    <a href="{{ detail }}" title="{{ tr('查看论文结果图', 'View publication result') }}">
-      <img src="{{ image }}" alt="{{ image_alt(image, tr('查看论文结果图', 'View publication result') ~ ' · ' ~ label) }}" decoding="async">
-    </a>
-    {% if identify or paper.data.result_caption %}<figcaption>{% if identify %}<a href="{{ detail }}">{{ label }}</a>{% if paper.data.result_caption %} · {% endif %}{% endif %}{{ paper.data.result_caption }}</figcaption>{% endif %}
-  </figure>
-{% endmacro %}
-
-{% macro first_author(data) -%}
-  {%- set author = data.authors[0] -%}
-  {%- set member = people_by_slug.get(author.member) if author.member and people_by_slug else none -%}
-  {% if member %}<a href="{{ url_for('web.person', slug=member.slug) }}">{{ member.data.name }}</a>{% else %}{{ author.name.rstrip('*#†‡ ') }}{% endif %}{% if data.authors|length > 1 %}{{ tr(' 等', ' et al.') }}{% endif %}
-{%- endmacro %}
-
-{% macro research_brief(pair) %}
-  {% set direction = pair.direction %}
-  {% set paper = pair.paper %}
-  {% set data = paper.data if paper else {} %}
-  {% set topic = direction.data.short_title or direction.data.title %}
-  {% set topic_url = url_for('web.research', _anchor=direction.slug) %}
-  <article class="research-brief">
-    {% if paper %}
-      {% set title = data.display_title or data.title %}
-      {% set publication = [data.venue_short or data.venue, data.year]|select|join(' ') %}
-      <header>
-        <h3 class="outcome-title"><a href="{{ url_for('web.publication', slug=paper.slug) }}" title="{{ data.title }}">{{ title }}</a></h3>
-        <a class="brief-topic" href="{{ topic_url }}">{{ topic }}</a>
-      </header>
-      {% if data.contribution or data.summary %}<p class="brief-finding">{{ data.contribution or data.summary }}</p>{% endif %}
-      <div class="brief-sources">
-        {% if data.authors %}<span>{{ first_author(data) }}</span>{% endif %}
-        <details>
-          <summary>{{ publication or title }} {{ tr('资料', 'links') }}</summary>
-          {{ paper_links(paper, citation=true) }}
-        </details>
-      </div>
-    {% else %}
-      <h3><a href="{{ topic_url }}">{{ topic }}</a></h3>
-      {% if direction.data.summary %}<p class="brief-finding">{{ direction.data.summary }}</p>{% endif %}
-    {% endif %}
-  </article>
-{% endmacro %}
-
-{% macro outcome_card(paper, direction=none, result_image='') %}
-  {% set data = paper.data if paper else {} %}
-  {% set detail = url_for('web.publication', slug=paper.slug) if paper else '' %}
-  {% set picture = (asset_url(data.image) or asset_url(data.image_url)) if not direction else '' %}
-  {% set title_tag = 'h4' if direction else 'h3' %}
-  <article class="selected-paper{% if direction %} direction-pair{% endif %}{% if not picture %} without-figure{% endif %}{% if result_image %} figure-paper{% endif %}">
-    {% if direction %}
-      <h3 class="pair-area"><a href="{{ url_for('web.research', _anchor=direction.slug) }}">
-        {{ direction.data.short_title or direction.data.title }} <span aria-hidden="true">→</span>
-      </a></h3>
-    {% endif %}
-    {% if paper %}
-      <div class="selected-copy">
-        <{{ title_tag }} class="outcome-title{% if not data.display_title %} full-paper-name{% endif %}"><a href="{{ detail }}" title="{{ data.title }}">{{ data.display_title or data.title }}</a></{{ title_tag }}>
-        <p class="paper-byline">
-          {% if data.authors %}<span>{{ first_author(data) }}</span>{% endif %}
-          {% if data.venue_short or data.venue or data.year %}<span>{{ data.venue_short or data.venue }} {{ data.year or '' }}</span>{% endif %}
-        </p>
-      </div>
-      {% if picture %}<a class="selected-figure" href="{{ picture }}" aria-label="{{ tr('查看论文配图', 'View publication figure') }} · {{ data.title }}"><img src="{{ picture }}" alt="" decoding="async"></a>{% endif %}
-      {% if data.contribution or data.summary %}<p class="selected-contribution">{{ data.contribution or data.summary }}</p>{% endif %}
-      {% if result_image %}{{ result_figure(paper, result_image) }}{% endif %}
-      <div class="selected-actions">
-        {{ paper_links(paper) }}
-        {% if data.authors %}<details class="selected-citation"><summary>{{ tr('引用', 'Citation') }}</summary><div>{{ data.authors|map(attribute='name')|join(', ') }}. <cite>{{ data.title }}</cite>. {{ data.venue or data.year }} <a href="{{ url_for('web.publication_citation', slug=paper.slug) }}" download>{{ tr('下载 BibTeX', 'Download BibTeX') }}</a></div></details>{% endif %}
-      </div>
-    {% elif direction.data.summary %}
-      <p class="selected-contribution">{{ direction.data.summary }}</p>
-    {% endif %}
-  </article>
 {% endmacro %}
 
 {% block content %}
-  {% set team_photo = asset_url(site.team_photo_url) %}
-  {% set custom_cover = asset_url(site.hero_image) %}
   {% set sample = featured_project.data if featured_project else none %}
   {% set sample_picture = (asset_url(sample.sample_image) or asset_url(sample.image) or asset_url(sample.image_url)) if sample else '' %}
-  {% set data_cover = custom_cover and sample and sample.sample_image and custom_cover == sample_picture %}
-  {% set sample_video = safe_video_url(sample.sample_video) if data_cover and sample.sample_video else '' %}
-  {% set lead = people_by_slug.get(site.lead_member) if people_by_slug and site.lead_member else none %}
-  {% set publications = papers if papers_featured else recent_papers or papers %}
-  {% set pairs = direction_highlights|default([]) %}
-  {% set paired_slugs = pairs|selectattr('paper')|map(attribute='paper.slug')|list %}
-  {% set illustrated = pairs|first %}
-  {% set lead_result = asset_url(illustrated.paper.data.result_image) if illustrated and illustrated.paper else '' %}
-  {% set selection_name = tr('研究方向与代表成果', 'Research highlights') if paired_slugs else
-       tr('代表成果', 'Selected publications') if papers_featured else tr('近期论文', 'Recent publications') %}
-  {% if sample_video %}
-    {% set dataset_url = url_for('projects.detail', slug=featured_project.slug) %}
-    {% set poster = asset_url(sample.sample_poster) %}
-    {% set cited = (pairs|selectattr('paper')|map(attribute='paper')|selectattr('data.display_title')|list)[:3] %}
-    <section class="film-intro" aria-labelledby="home-title">
-      <div class="film-spread">
-        <div class="film-copy">
-          <h1 id="home-title">{% for line in (site.headline or site.name).splitlines() %}<span>{{ line }}</span>{{ ' ' if not loop.last }}{% endfor %}</h1>
-          {% if lead %}<p class="film-byline">{{ tr('负责人', 'Principal investigator') }} <a href="{{ url_for('web.person', slug=lead.slug) }}">{{ lead.data.name }}</a></p>{% endif %}
-          {% if site.intro or publications or paired_slugs %}<p class="film-deck">{{ site.intro }}
-            {% if cited %}<span class="film-citations">{{ tr('相关工作见', 'See ') }}{% for paper in cited %}{% if not loop.first %}{{ tr('和', ' and ') if loop.last else tr('、', ', ') }}{% endif %}<a href="{{ url_for('web.publication', slug=paper.slug) }}">{{ paper.data.display_title }}</a>{% endfor %}{{ tr('。', '.') }}</span>
-            {% elif publications or paired_slugs %}<a href="#our-publications">{{ tr('看研究成果', 'Research findings') }}</a>{% endif %}
-          </p>{% endif %}
-        </div>
-        <div class="film-screen">
-          <video controls playsinline preload="{{ 'none' if poster else 'metadata' }}"{% if poster %} poster="{{ poster }}"{% endif %}
-                 aria-label="{{ sample.title }} · {{ tr('重建录像', 'Reconstruction video') }}" aria-describedby="reconstruction-note">
-            <source src="{{ sample_video }}" type="video/mp4">
-            <a href="{{ sample_video }}">{{ tr('打开录像', 'Open video') }}</a>
-          </video>
-          <button class="film-play" type="button" hidden>
-            <span class="film-play-icon" aria-hidden="true"></span>{{ tr('播放重建录像', 'Play reconstruction') }}
-          </button>
-        </div>
-        <div class="film-notes">
-        <p id="reconstruction-note">{{ sample.sample_caption or sample.summary or site.hero_caption }}</p>
-        <details class="film-frames">
-          <summary>{{ tr('采样帧与数据集', 'Sampled frames and dataset') }}</summary>
-          {{ sample_strip(sample_picture, sample, language, dataset_url, tr('查看数据集', 'View dataset') ~ ' · ' ~ sample.title) }}
-          <a class="film-dataset" href="{{ dataset_url }}">{{ sample.title }} <span aria-hidden="true">→</span></a>
-        </details>
-        </div>
-      </div>
-    </section>
-  {% elif lead_result or custom_cover %}
-    <section class="research-intro{% if custom_cover %} instrument-intro{% endif %}{% if data_cover %} data-intro{% endif %}" aria-labelledby="home-title">
-      <div class="container intro-layout">
-        <div class="intro-title">
-          <h1 id="home-title">{% if custom_cover %}{% for line in (site.headline or site.name).splitlines() %}<span>{{ line }}</span>{{ ' ' if not loop.last }}{% endfor %}{% else %}{{ (site.headline or site.name)|replace('\n', tr('', ' ')) }}{% endif %}</h1>
-          {% if lead or data_cover %}<p class="intro-credit">{% if lead %}{{ tr('负责人', 'Principal investigator') }} <a href="{{ url_for('web.person', slug=lead.slug) }}">{{ lead.data.name }}</a>{% endif %}{% if data_cover %} <a class="intro-apply" href="{{ url_for('web.join') }}">{{ tr('加入实验室', 'Join the lab') }}</a>{% endif %}</p>{% endif %}
-        </div>
-        <div class="intro-reading">
-          {% if site.intro or data_cover %}<p>{{ site.intro }} {% if data_cover and (publications or paired_slugs) %}<a class="intro-findings" href="#our-publications">{{ tr('研究成果', 'Research findings') }} <span aria-hidden="true">↓</span></a>{% endif %}</p>{% endif %}
-          {% if not data_cover %}<div class="intro-links">
-            {% if publications or paired_slugs %}<a href="#our-publications">{{ tr('看研究结果', 'See the findings') }} <span aria-hidden="true">↓</span></a>
-            {% else %}<a href="{{ url_for('web.research') }}">{{ tr('研究方向', 'Research areas') }} <span aria-hidden="true">→</span></a>{% endif %}
-            <a href="{{ url_for('web.join') }}">{{ tr('加入实验室', 'Join the lab') }} <span aria-hidden="true">→</span></a>
-          </div>{% endif %}
-        </div>
-        {% if data_cover %}
-          <figure class="data-plate">
-            {% set dataset_url = url_for('projects.detail', slug=featured_project.slug) %}
-            {{ sample_strip(sample_picture, sample, language, dataset_url, tr('查看数据集', 'View dataset') ~ ' · ' ~ sample.title, priority=true) }}
-            <figcaption>
-              <span>{{ sample.sample_caption or sample.summary or site.hero_caption }}</span>
-              <a href="{{ dataset_url }}">{{ tr('数据与重建', 'Data and reconstruction') }} <span aria-hidden="true">→</span></a>
-            </figcaption>
-          </figure>
-        {% elif custom_cover %}
-          <figure class="instrument-plate">
-            <a class="instrument-image" href="{{ custom_cover }}" aria-label="{{ tr('打开原图', 'Open image') }} · {{ site.hero_caption or site.name }}">
-              <img src="{{ custom_cover }}" alt="" fetchpriority="high" decoding="async">
-            </a>
-            <figcaption>
-              <span>{{ site.hero_caption }}</span>
-              {% if featured_project %}<a href="{{ url_for('projects.index') }}">{{ tr('研究数据集', 'Research datasets') }} <span aria-hidden="true">→</span></a>{% endif %}
-            </figcaption>
-          </figure>
-        {% endif %}
-      </div>
-    </section>
+  {% set video = safe_video_url(sample.sample_video) if sample else '' %}
+  {% set dataset = url_for('projects.detail', slug=featured_project.slug) if sample else '' %}
+  {% set cover = asset_url(site.hero_image) %}
+  {% set sample_cover = cover and sample and sample.sample_image and cover == sample_picture %}
+  {% set team_photo = asset_url(site.team_photo_url) %}
+  {% set first_pair = direction_highlights|first %}
+
+  {% if not cover or cover == '/static/imagery/pku-campus.webp' %}
+    {% include 'pages/campus-teaser.html' %}
   {% else %}
-    <section class="research-cover{% if paired_slugs %} has-direction-highlights{% endif %}" aria-labelledby="home-title">
-    <div class="container cover-layout">
-      <div class="cover-copy">
-        {% if lead %}<p class="cover-byline cover-credit"><span>{{ tr('负责人', 'Principal investigator') }}</span> <a href="{{ url_for('web.person', slug=lead.slug) }}">{{ lead.data.name }}</a></p>
-        {% elif site.english_name %}<p class="cover-byline" lang="en">{{ site.english_name }}</p>{% endif %}
-        <h1 id="home-title">{% for line in (site.headline or site.name or 'YZF Lab').splitlines() if line.strip() %}<span>{{ line.strip() }}</span>{% endfor %}</h1>
-        {% if site.intro %}<p class="cover-intro">{{ site.intro }}</p>{% endif %}
-        <div class="cover-links">
-          {% if paired_slugs or publications %}<a class="cover-primary" href="#our-publications">{{ tr('看代表成果', 'Explore highlights') if paired_slugs else selection_name }} <span aria-hidden="true">↓</span></a>{% endif %}
-          {% if paired_slugs %}<a class="cover-secondary" href="{{ url_for('web.join') }}">{{ tr('加入实验室', 'Join the lab') }} <span aria-hidden="true">→</span></a>
-          {% else %}<a class="cover-secondary" href="{{ url_for('web.research') }}">{{ tr('研究方向', 'Research areas') }} <span aria-hidden="true">→</span></a>{% endif %}
-        </div>
-      </div>
-      <figure class="cover-plate">
-        <img src="{{ url_for('static', filename='imagery/retinal-spikes.webp') }}" alt="" fetchpriority="high" decoding="async">
-          <figcaption class="retina-key">
-            <span class="retina-label">{{ tr('视网膜', 'Retina') }}</span>
-            <span class="spikes-label">{{ tr('输出脉冲', 'Output spikes') }}</span>
-            <span class="plate-note">{{ tr('示意图', 'Schematic') }}</span>
-          </figcaption>
-      </figure>
-    </div>
-  </section>
-  {% endif %}
-
-  {% if paired_slugs or publications %}
-    <section id="our-publications" class="container selected-research{% if lead_result %} illustrated-research{% endif %}" aria-labelledby="paper-title">
-      <div class="selected-heading">
-        <h2 id="paper-title">{{ selection_name }}</h2>
-        <a href="{{ url_for('web.publications') }}">{{ tr('全部论文', 'All papers') }} <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="{% if lead_result %}research-spread{% if custom_cover %} separate-result{% endif %}{% else %}selected-grid{% if paired_slugs %} paired-grid{% endif %}{% endif %}">
-        {% if lead_result %}
-          {{ outcome_card(illustrated.paper, illustrated.direction, '' if custom_cover else lead_result) }}
-          {% set other_pairs = pairs|rejectattr('direction.slug', 'equalto', illustrated.direction.slug)|list %}
-          {% if other_pairs %}<div class="other-research">
-            {% for pair in other_pairs %}{{ research_brief(pair) if custom_cover else outcome_card(pair.paper, pair.direction) }}{% endfor %}
-          </div>{% endif %}
-          {% if custom_cover %}{{ result_figure(illustrated.paper, lead_result, identify=true) }}{% endif %}
-        {% elif paired_slugs %}
-          {% for pair in pairs %}{{ outcome_card(pair.paper, pair.direction) }}{% endfor %}
+    <section class="alternate-cover home-frame" aria-labelledby="home-title">
+      <div><h1 id="home-title">{{ site.headline or site.name }}</h1>{% if site.intro %}<p>{{ site.intro }}</p>{% endif %}</div>
+      <figure>
+        {% if sample_cover %}
+          {% if video %}{{ sample_player(video, sample, language) }}{% endif %}
+          {{ sample_strip(sample_picture, sample, language, dataset, sample.title, priority=true) }}
+          <figcaption>{{ sample.sample_caption or sample.summary }}</figcaption>
         {% else %}
-          {% for paper in publications %}{{ outcome_card(paper) }}{% endfor %}
+          <img src="{{ cover }}" alt="{{ site.hero_caption or '' }}" fetchpriority="high">
+          {% if site.hero_caption %}<figcaption>{{ site.hero_caption }}</figcaption>{% endif %}
         {% endif %}
-      </div>
-      {% set additional = publications|rejectattr('slug', 'in', paired_slugs)|list if papers_featured and paired_slugs else [] %}
-      {% if additional %}
-        <aside class="additional-picks" aria-labelledby="additional-title">
-          <h3 id="additional-title">{{ tr('更多精选', 'More selected work') }}</h3>
-          <ul>{% for item in additional %}
-            <li><a href="{{ url_for('web.publication', slug=item.slug) }}">{{ item.data.display_title or item.data.title }}</a>
-              {% if item.data.venue_short or item.data.year %}<span>{{ item.data.venue_short }} {{ item.data.year or '' }}</span>{% endif %}
-              {{ paper_links(item) }}
-            </li>
-          {% endfor %}</ul>
-        </aside>
-      {% endif %}
+      </figure>
     </section>
   {% endif %}
 
-  {% if sample and sample_picture %}
-    <div class="fieldwork-band"><div class="container fieldwork-layout{% if not directions %} fieldwork-only{% endif %}">
-      <section class="field-note" aria-labelledby="sample-title">
-        {{ heading('sample-title', tr('研究数据', 'Research data'), 'projects.index', tr('全部数据集', 'All datasets')) }}
-        {% if data_cover %}
-          <h3><a href="{{ url_for('projects.detail', slug=featured_project.slug) }}">{{ sample.title }}</a></h3>
-          {% if sample.summary %}<p>{{ sample.summary }}</p>{% endif %}
-        {% else %}<figure>
-          {{ sample_strip(sample_picture, sample, language, url_for('projects.detail', slug=featured_project.slug), tr('查看数据集', 'View dataset') ~ ' · ' ~ sample.title) }}
-          <figcaption>
-            <h3><a href="{{ url_for('projects.detail', slug=featured_project.slug) }}">{{ sample.title }}</a></h3>
-            {% if sample.sample_caption or sample.summary %}<p>{{ sample.sample_caption or sample.summary }}</p>{% endif %}
-          </figcaption>
-        </figure>{% endif %}
-      </section>
-  {% endif %}
+  <div class="lab-home">
   {% if directions %}
-    <section id="research-areas" class="home-research" aria-labelledby="research-title">
-      <div class="container">
-        {{ heading('research-title', tr('研究问题', 'Research questions') if paired_slugs else tr('研究方向', 'Research areas'), 'web.research', tr('全部研究方向', 'All research areas')) }}
-        {% call(direction) gallery('research', directions, not site.demo) %}
-          {% set d = direction.data %}
-          {% set picture = asset_url(d.image) or asset_url(d.image_url) %}
-          {% set paper = direction_papers.get(direction.slug) if direction_papers else none %}
-          {% set detail = url_for('web.research', _anchor=direction.slug) %}
-          <article class="research-card">
-            {% if picture %}<a class="research-card-image{% if not d.image %} original-figure{% endif %}" href="{{ detail }}" tabindex="-1" aria-label="{{ d.title }}"><img src="{{ picture }}" alt="{{ d.image_alt or image_alt(picture, d.title) }}" loading="lazy"></a>{% endif %}
-            <div class="research-card-body">
-              <h3><a href="{{ detail }}">{{ d.title }}</a></h3>
-              {% if d.summary %}<p class="research-summary">{{ d.summary }}</p>{% endif %}
-              {% if paper %}<a class="card-paper-link" href="{{ url_for('web.publication', slug=paper.slug) }}" aria-label="{{ tr('阅读相关论文', 'Read related paper') }} · {{ paper.data.title }}">{{ tr('阅读相关论文', 'Read related paper') }}</a>{% endif %}
-            </div>
-          </article>
-        {% endcall %}
+    <section id="research-areas" class="home-frame home-section" aria-labelledby="research-title">
+      {{ heading('research-title', tr('研究方向','Research areas')) }}
+      <div class="area-overview"{% if directions|length > 1 and not site.demo %} data-carousel data-mobile-overview aria-labelledby="research-title"{% endif %}>
+        <div class="research-cards area-columns" id="direction-slides">
+          {% for item in directions %}{{ area(item) }}{% endfor %}
+        </div>
+        {% if directions|length > 1 and not site.demo %}{{ controls('direction-slides',directions) }}{% endif %}
       </div>
     </section>
   {% endif %}
-  {% if sample and sample_picture %}</div></div>{% endif %}
+
+  {% if selected_studies %}
+    <section id="our-publications" class="home-frame home-section" aria-labelledby="paper-title">
+      {{ heading('paper-title', tr('代表成果','Selected research'), url_for('web.publications'), tr('全部论文','All publications')) }}
+      <div class="study-grid">
+      {% for paper in selected_studies %}
+        {% set d = paper.data %}
+        {% set href = url_for('web.publication',slug=paper.slug) %}
+        {% set result = asset_url(d.result_image) if first_pair and first_pair.paper and first_pair.paper.slug == paper.slug else '' %}
+        {% set img = result or asset_url(d.image) or asset_url(d.image_url) %}
+        {% set venue, distinction = paper_venue_details(paper) %}
+        <article class="study">
+          {% if img %}<a class="study-image" href="{{ url_for('web.publication',slug=paper.slug,_anchor='result-figure') if result else href }}" aria-label="{{ d.result_caption if result and d.result_caption else d.display_title or d.title }}"><img src="{{ img }}" alt="{{ image_alt(img) if result else '' }}" loading="lazy"></a>{% endif %}
+          <h3><a href="{{ href }}" title="{{ d.title }}">{{ d.display_title or d.title }}</a></h3>
+          {% set venue_label = d.venue_short or venue %}
+          <p class="study-venue">{{ venue_label }}{% if d.year and d.year|string not in venue_label %} {{ d.year }}{% endif %}{% if distinction %} <strong>{{ distinction }}</strong>{% endif %}</p>
+          {% if d.contribution or d.summary %}<p class="study-finding">{{ d.contribution or d.summary }}</p>{% endif %}
+          <div class="study-links">
+            {{ paper_links(paper) }}
+            <details><summary>{{ tr('引用','Cite') }}</summary>
+              <p>{{ author_list(paper,people_by_slug) }}. <cite>{{ d.title }}</cite>. {{ venue.rstrip('.') }}{% if d.year and d.year|string not in venue %}, {{ d.year }}{% endif %}. <a href="{{ url_for('web.publication_citation',slug=paper.slug) }}" download>BibTeX</a></p>
+            </details>
+          </div>
+        </article>
+      {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 
   {% if recent_work %}
-    <section id="recent-work" class="container home-work home-block" aria-labelledby="work-title">
-      {{ heading('work-title', tr('近期工作', 'Recent work'), 'work.index', tr('全部近期工作', 'All recent work')) }}
-      {% call(work) gallery('work', recent_work) %}
-        {% set w = work.data %}
-        {% set picture = asset_url(w.image) or asset_url(w.image_url) %}
-        {% set detail = url_for('work.detail', slug=work.slug) %}
-        <article class="research-card work-card">
-          <a class="work-card-link" href="{{ detail }}" aria-labelledby="home-work-{{ work.slug }}">
-            {% if picture %}<div class="research-card-image original-figure"><img src="{{ picture }}" alt="{{ image_alt(picture) if picture.startswith('/') else '' }}" loading="lazy"></div>{% endif %}
-            <div class="research-card-body">
-              <h3 id="home-work-{{ work.slug }}">{{ w.title }}</h3>
-              {% if w.summary %}<p class="research-summary">{{ w.summary }}</p>{% endif %}
-            </div>
-          </a>
-        </article>
-      {% endcall %}
+    <section id="recent-work" class="home-frame research-notes" aria-label="{{ tr('近期工作','Recent work') }}">
+      <details>
+        <summary>{{ tr('近期工作 · 研究解读','Recent work · Research notes') }}</summary>
+        <div class="notes-rotator"{% if recent_work|length > 1 %} data-carousel{% endif %}>
+          <div id="work-slides" class="research-cards note-grid">
+            {% for work in recent_work %}
+              {% set img = asset_url(work.data.image) or asset_url(work.data.image_url) %}
+              <article class="note-item">
+                {% if img %}<img src="{{ img }}" alt="" loading="lazy">{% endif %}
+                <div><h3><a href="{{ url_for('work.detail',slug=work.slug) }}">{{ work.data.title }}</a></h3><p>{{ work.data.summary }}</p></div>
+              </article>
+            {% endfor %}
+          </div>
+          {% if recent_work|length > 1 %}{{ controls('work-slides',recent_work) }}{% endif %}
+        </div>
+        <a href="{{ url_for('work.index') }}">{{ tr('全部研究解读','All research notes') }} →</a>
+      </details>
     </section>
   {% endif %}
 
   {% if news %}
-    <div class="container home-archive">
-        <section aria-labelledby="news-title">
-          {{ heading('news-title', tr('实验室动态', 'Lab news'), 'web.news', tr('全部动态', 'All news')) }}
-          <div class="home-archive-list">
-            {% for item in news %}
-              <article class="home-news-item">
-                <div class="news-meta"><time datetime="{{ item.data.date }}">{{ item.data.date }}</time>{% if item.data.category %}<span>{{ item.data.category }}</span>{% endif %}</div>
-                <h3><a href="{{ url_for('web.news_detail', slug=item.slug) }}">{{ item.data.title }}</a></h3>
-              </article>
-            {% endfor %}
-          </div>
-        </section>
-    </div>
+    <section id="news" class="home-frame home-section" aria-labelledby="news-title">
+      {{ heading('news-title',tr('新闻动态','News'),url_for('web.news'),tr('全部新闻','News archive')) }}
+      <ul class="news-lines">{% for item in news %}<li>
+        <time datetime="{{ item.data.date }}">{{ item.data.date }}</time>
+        <a href="{{ url_for('web.news_detail',slug=item.slug) }}">{{ item.data.title }}</a>
+      </li>{% endfor %}</ul>
+    </section>
   {% endif %}
 
-  {% if site.team_intro or lead or team_photo %}
-    <section class="home-team" aria-labelledby="team-title"><div class="container team-feature{% if not team_photo %} team-text-only{% endif %}">
-      {% if team_photo %}<figure>
-        <a class="team-hero-image" href="{{ url_for('web.people') }}" aria-label="{{ tr('认识团队成员', 'Meet our team') }}"><img src="{{ team_photo }}" alt="" loading="lazy"></a>
-        <figcaption><a href="{{ team_photo }}">{{ site.team_photo_caption or (site.hero_caption if not custom_cover else '') or tr('查看团队照片原图', 'View the original group photograph') }}</a></figcaption>
-      </figure>{% endif %}
-      <div><h2 id="team-title">{{ tr('我们的团队', 'Our team') }}</h2>
-        {% if site.team_intro %}<p>{{ site.team_intro }}</p>{% endif %}
-        {% if lead %}<p class="team-affiliation">{{ tr('负责人', 'Principal investigator') }} <a href="{{ url_for('web.person', slug=lead.slug) }}">{{ lead.data.name }}</a>{% if external_url(site.unit_url) %} · <a href="{{ external_url(site.unit_url) }}">{{ site.unit }}</a>{% endif %}</p>{% endif %}
-        <div class="hero-actions"><a class="home-button home-button-primary" href="{{ url_for('web.people') }}">{{ tr('认识团队成员', 'Meet our team') }}</a><a class="home-button home-button-secondary" href="{{ url_for('web.join') }}">{{ tr('申请加入', 'Join us') }}</a></div>
-      </div>
-    </div></section>
+  {% if team_photo or sample or site.contact_photos %}
+    <section id="gallery" class="home-team" aria-labelledby="gallery-title">
+      <div class="home-frame home-section">
+      {{ heading('gallery-title',tr('实验室相册','Gallery'),url_for('web.gallery'),tr('浏览相册','Explore gallery')) }}
+      <div class="home-album">
+        {% if team_photo or site.contact_photos %}
+          {% set photo = team_photo or asset_url(site.contact_photos[0].url) %}
+          {% set caption = (site.team_photo_caption or tr('团队合影','Lab group photograph')) if team_photo else site.contact_photos[0].label %}
+          <figure><a class="album-photo" href="{{ url_for('web.gallery',_anchor='photos') }}"><img src="{{ photo }}" alt="{{ caption }}" loading="lazy"></a>
+            <figcaption>{{ caption }}</figcaption></figure>
+        {% endif %}
+        {% if sample %}
+          <figure>
+            {% if video and not sample_cover %}{{ sample_player(video,sample,language) }}
+            {% elif sample_picture and not sample_cover %}{{ sample_strip(sample_picture,sample,language,dataset,sample.title) }}
+            {% endif %}
+            <figcaption><a href="{{ dataset }}">{{ sample.title }}</a>{% if sample.sample_caption or sample.summary %}<span class="sample-caption">{{ sample.sample_caption or sample.summary }}</span>{% endif %}</figcaption>
+            {% if video and sample_picture and not sample_cover %}<details><summary>{{ tr('查看采样帧','View sampled frames') }}</summary>{{ sample_strip(sample_picture,sample,language,dataset,sample.title) }}</details>{% endif %}
+          </figure>
+        {% endif %}
+      </div></div>
+    </section>
   {% endif %}
+
   {% if site.funders %}
-    <section id="our-funders" class="container home-funders home-block" aria-labelledby="funders-title">
-      {{ heading('funders-title', tr('资助与支持机构', 'Our funders'), '', '') }}
-      <ul class="funder-list">{% for funder in site.funders %}
-        <li><a href="{{ external_url(funder.url) }}">
-          {% set logo = asset_url(funder.image) %}
-          {% if logo %}<span class="funder-image"><img src="{{ logo }}" alt="" loading="lazy"></span>{% endif %}
-          <span>{{ funder.label }}</span>
-        </a></li>
+    <section id="our-funders" class="home-frame home-section" aria-labelledby="funders-title">
+      {{ heading('funders-title',tr('资助与合作机构','Sponsors & Collaborators')) }}
+      <ul class="partner-strip">{% for f in site.funders %}
+        {% set logo = asset_url(f.image) %}
+        <li><a href="{{ external_url(f.url) }}">{% if logo %}<img src="{{ logo }}" alt="{{ f.label }}" loading="lazy" title="{{ f.label }}">{% else %}{{ f.label }}{% endif %}</a></li>
       {% endfor %}</ul>
     </section>
   {% endif %}
+    <section class="home-frame home-join" aria-labelledby="join-title">
+      <div><h2 id="join-title">{{ tr('加入我们','Join our lab') }}</h2>
+        {% if site.join_intro %}<p>{{ site.join_intro }}</p>{% endif %}
+        {% if site.lead_member and site.lead_member in people_by_slug %}<a href="{{ url_for('web.person',slug=site.lead_member) }}">{{ tr('负责人','Principal investigator') }} · {{ people_by_slug[site.lead_member].data.name }}</a>{% endif %}
+      </div>
+      <a class="join-link" href="{{ url_for('web.join') }}">{{ tr('查看申请指南','How to apply') }} <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
 {% endblock %}

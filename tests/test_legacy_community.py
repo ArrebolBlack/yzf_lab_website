@@ -123,13 +123,31 @@ class LegacyCommunity(unittest.TestCase):
                     page = self.page(path, language)
                     self.assertTrue(bookmarks <= page.ids, bookmarks - page.ids)
                     self.assertNotIn("正在招募" if language == "zh" else "Open opportunities", page.text)
-                    self.assertIn("2–3", page.text)
-                    self.assertIn("GPA", page.text)
-                    self.assertIn("奖学金" if language == "zh" else "scholarship", page.text)
+                    self.assertNotIn("GPA", page.text)
                     for guide in self.guides:
                         data = guide["data"] if language == "zh" else guide["data"]["i18n"]["en"]
                         self.assertIn(data["title"], page.text)
-                    for url in ("https://admission.pku.edu.cn/zsxx/bszs/index.htm",
-                                "https://www.ai.pku.edu.cn/rcpy1/yjszsypy.htm",
-                                "https://admission.pku.edu.cn/xly/index.htm"):
-                        self.assertIn(url, page.links)
+                        detail_url = "/join/" + guide["slug"]
+                        self.assertIn(f"{detail_url}?lang={language}", page.links)
+                        detail = self.page(detail_url, language)
+                        self.assertIn(data["body"], detail.text)
+                        self.assertNotIn(data["body"], page.text)
+                        self.assertIn("mailto:yuzf12@pku.edu.cn", detail.links)
+                        for link in data.get("links", guide["data"].get("links", [])):
+                            self.assertIn(link["url"], detail.links)
+                        if guide["slug"] == "doctoral-admissions":
+                            self.assertIn("GPA", detail.text)
+                            for fragment in bookmarks - {g["slug"] for g in self.guides}:
+                                self.assertIn(fragment, detail.ids)
+                                self.assertIn(f"{detail_url}?lang={language}#{fragment}", page.links)
+
+    def test_saved_draft_is_visible_in_guide_preview_only(self):
+        from labsite.views import render_preview
+        with self.app.test_request_context("/admin/join/preview-only/preview/content?lang=en"):
+            data = {"title": "新申请指南", "body": "保存草稿", "advisory": True,
+                    "i18n": {"en": {"title": "Draft guide", "body": "Unpublished guide text"}}}
+            record = store.save_record("join", "preview-only", data, "draft", expected_revision=0)
+            self.assertIn("Unpublished guide text", render_preview("join", record))
+        client = self.app.test_client()
+        self.assertEqual(client.get("/join/preview-only").status_code, 404)
+        self.assertNotIn("Draft guide", self.page("/join", "en").text)

@@ -60,7 +60,7 @@ class LegacyBookmarks(unittest.TestCase):
             addresses.update({stem + suffix: target for suffix in ("", "/", "/index.html")})
         for stem, target in files.items():
             addresses[stem] = addresses[stem + ".html"] = target
-        addresses.update({"/research": "/research", "/research.html": "/publications"})
+        addresses.update({"/research": "/", "/research.html": "/publications"})
 
         self.assertEqual(len(addresses), 157)
         for source, target in addresses.items():

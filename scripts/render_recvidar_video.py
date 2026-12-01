@@ -13,7 +13,7 @@ IMAGERY = ROOT / "public" / "imagery"
 # The pinned GIF declares 200 frames. Its final frame has an incomplete LZW stream.
 COMPLETE_FRAMES = 199
 FRAME_DURATION_MS = 20
-POSTER_FRAME = 34  # One-based, matching the first image on the site's annotated frame strip.
+POSTER_FRAME = 67  # One-based. The middle sampled frame shows the markings on the car door.
 
 
 def main():

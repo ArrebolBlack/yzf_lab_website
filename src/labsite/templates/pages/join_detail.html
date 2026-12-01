@@ -1,0 +1,61 @@
+{% extends 'pages/layout.html' %}
+{% from 'community/macros.html' import resources %}
+{% from 'pages/join_fields.html' import doctoral_faq, status_label %}
+{% set item = record.data %}
+{% set title = item.title or item.audience or tr('招募机会', 'Opportunity') %}
+{% block title %}{{ title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ item.audience or title }}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='lab-directory.css') }}">
+{% endblock %}
+{% block page_content %}
+  <article class="join-detail" id="{{ record.slug }}">
+    <a class="text-link" href="{{ url_for('web.join') }}">← {{ tr('加入我们', 'Join Us') }}</a>
+    <header>
+      <h1>{{ title }}</h1>
+      {% if status %}{{ status_label(status) }}{% endif %}
+      {% if item.audience and item.audience != title %}<p>{{ item.audience }}</p>{% endif %}
+      {% if status %}
+        <p class="join-dates">
+          {% if item.start_date and item.end_date %}<time>{{ item.start_date }}</time> {{ tr('至','to') }} <time>{{ item.end_date }}</time>
+          {% elif item.start_date %}{{ tr('开始日期', 'From') }} <time>{{ item.start_date }}</time>
+          {% elif item.end_date %}{{ tr('截止日期', 'Until') }} <time>{{ item.end_date }}</time>
+          {% else %}{{ tr('长期招募', 'Rolling applications') }}{% endif %}
+        </p>
+      {% endif %}
+    </header>
+    {% set doctoral = item.advisory and record.slug == 'doctoral-admissions' %}
+    {% set labels = {'body': ('申请要求','Requirements'), 'interests': ('研究方向','Research interests'),
+                     'url': ('官方说明','Official information'), 'timing': ('申请时间','When to apply'),
+                     'materials': ('申请材料','Application materials')} %}
+    {% for field, (anchor, zh, en) in doctoral_faq.items() %}
+      {% if (field != 'url' and item[field]) or (field == 'url' and (item.url or item.links) and (item.advisory or status == '开放')) %}
+        <section>
+          <h2{% if doctoral %} id="{{ anchor }}"{% endif %}>{{ tr(zh,en) if doctoral else tr(*labels[field]) }}</h2>
+          {% if field == 'url' %}
+            {% if external_url(item.url) %}<a class="text-link" href="{{ external_url(item.url) }}">{{ tr('北京大学研究生招生网','PKU Graduate Admissions') if doctoral else tr('查看官方说明','Official information') }} ↗</a>{% endif %}
+            {{ resources(item.links) }}
+          {% else %}
+            <p class="body-text">{{ item[field] }}</p>
+            {% if field == 'interests' %}<a class="text-link" href="{{ url_for('web.publications') }}">{{ tr('阅读实验室论文','Read the lab’s papers') }} →</a>{% endif %}
+          {% endif %}
+        </section>
+      {% endif %}
+    {% endfor %}
+    {% set related = item.directions|default([])|select('in',direction_map)|list %}
+    {% if related %}
+      <section><h2>{{ tr('相关研究方向','Related research areas') }}</h2>
+        <ul>{% for slug in related %}<li><a href="{{ url_for('web.home', _anchor='area-' ~ slug) }}">{{ direction_map[slug].data.title }}</a></li>{% endfor %}</ul>
+      </section>
+    {% endif %}
+    {% if item.advisory or status == '开放' %}
+      {% set address = item.email or site.email %}
+      {% set mail = email_url(address, item.subject|default('', true)) %}
+      {% if mail %}<section>
+        <h2>{{ tr('联系导师','Contact') }}</h2>
+        <a class="text-link" href="{{ mail }}">{{ address }}</a>
+        {% if item.subject %}<p>{{ tr('建议邮件标题','Suggested subject') }} · {{ item.subject }}</p>{% endif %}
+      </section>{% endif %}
+    {% endif %}
+  </article>
+{% endblock %}

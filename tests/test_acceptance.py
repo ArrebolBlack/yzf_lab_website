@@ -118,7 +118,9 @@ class WebsiteAcceptance(unittest.TestCase):
         with self.app.app_context():
             seed_demo()
         home = self.page("/")
-        for path in ("/", "/research", "/people", "/publications", "/news", "/join"):
+        self.assertNotIn("/research", home.urls)
+        self.assertIn('id="research-areas"', home.html)
+        for path in ("/", "/people", "/publications", "/news", "/join"):
             with self.subTest(path=path):
                 self.assertIn(path, home.urls)
                 self.page(path)
@@ -175,7 +177,7 @@ class WebsiteAcceptance(unittest.TestCase):
         self.assertIn("/people/lin", detail.urls)
         self.assertLess(detail.html.index("Y. Lee"), detail.html.index("External Author"))
         self.assertLess(detail.html.index("External Author"), detail.html.index("R. Lin"))
-        for path in ("/people/lee", "/people/lin", "/research", "/publications"):
+        for path in ("/people/lee", "/people/lin", "/", "/publications"):
             self.assertIn(url, self.page(path).urls, path)
         self.save("people", "lee", {**member, "name": "李同学", "membership": "alumni",
                                     "end_year": "2025", "destination": "示例研究中心"})
@@ -222,7 +224,7 @@ class WebsiteAcceptance(unittest.TestCase):
             "title": "一次进展", "body": "独立新闻正文", "date": "2025-02-01", "papers": ["optics-study"],
         }, new=True)
         url = "/publications/optics-study"
-        referrers = ("/", "/research", "/people/author", "/publications", "/news/optics-update")
+        referrers = ("/", "/people/author", "/publications", "/news/optics-update")
         for path in referrers:
             self.assertIn(url, self.page(path).urls, path)
         self.save("publications", "optics-study", {**paper, "title": "Revised optics study"})
@@ -279,7 +281,7 @@ class WebsiteAcceptance(unittest.TestCase):
                                 for url in self.page("/publications?q=" + query).urls))
         query = "external rESEARCHER"
         filtered = self.page("/publications?q=external+rESEARCHER&year=2025")
-        self.assertIn("共 21 篇论文", filtered.html)
+        self.assertNotIn("共 21 篇论文", filtered.html)
         def detail_links(page):
             return [link for link in page.urls if re.fullmatch(r"/publications/slice-\d+", urlsplit(link).path)]
 
@@ -294,7 +296,7 @@ class WebsiteAcceptance(unittest.TestCase):
         self.assertIn(next_page, self.page(last_paper[0]).urls)
         self.assertEqual(parse_qs(urlsplit(next_page).query), {"q": [query], "year": ["2025"], "page": ["2"]})
         empty = self.page("/publications?q=slice&year=2024")
-        self.assertIn("共 0 篇论文", empty.html)
+        self.assertIn("没有符合当前筛选条件的论文。", empty.html)
         self.assertIn("清除筛选", empty.html)
 
     def test_conflicting_editor_sessions_preserve_inputs_and_public_version(self):
@@ -336,6 +338,10 @@ class WebsiteAcceptance(unittest.TestCase):
                 self.assertIn("正在招募" if is_open else "暂无开放机会", join.html)
                 self.assertEqual("mailto:apply@example.org" in join.urls, is_open)
                 self.assertIn("mailto:general@example.org", join.urls)
+                detail = self.page("/join/visiting")
+                self.assertIn(f">{label}</span>", detail.html)
+                self.assertIn("一页研究计划", detail.html)
+                self.assertEqual("mailto:apply@example.org" in detail.urls, is_open)
 
 
 if __name__ == "__main__":

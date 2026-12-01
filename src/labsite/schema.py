@@ -26,7 +26,7 @@ FIELDS = {
     "research": "title short_title english_title summary body representative_paper image image_url image_alt order links".split(),
     "people": (
         "name english_name role membership start_year end_year bio image email website "
-        "directions destination position interests education affiliations experience honors programs "
+        "directions destination position directory_note interests education affiliations experience honors programs "
         "portrait_url source_url links mentors contact_note"
     ).split(),
     "publications": (

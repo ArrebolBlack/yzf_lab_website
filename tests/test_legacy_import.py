@@ -84,6 +84,6 @@ class LegacyImport(unittest.TestCase):
             self.assertEqual(record["data"]["name"], "成员")
         client = self.app.test_client()
         self.assertEqual(client.get("/?lang=en").headers["Content-Language"], "en")
-        self.assertEqual(client.get("/research").headers["Content-Language"], "en")
+        self.assertEqual(client.get("/research", follow_redirects=True).headers["Content-Language"], "en")
         self.assertEqual(client.get("/?lang=zh").headers["Content-Language"], "zh-CN")
-        self.assertEqual(client.get("/research").headers["Content-Language"], "zh-CN")
+        self.assertEqual(client.get("/research", follow_redirects=True).headers["Content-Language"], "zh-CN")

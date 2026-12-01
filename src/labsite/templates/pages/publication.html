@@ -1,5 +1,5 @@
 {% extends 'pages/layout.html' %}
-{% from 'pages/macros.html' import author_list, paper_links, stage_label %}
+{% from 'pages/macros.html' import author_list, paper_links, publication_distinction, stage_label %}
 {% from 'pages/paper_figures.html' import paper_image_url, figure_dialog with context %}
 {% set paper = record.data %}
 
@@ -12,19 +12,19 @@
 
 {% block page_content %}
   <a class="back-link" href="{{ list_url }}"><span aria-hidden="true">←</span> {{ tr('返回论文列表', 'Back to publications') }}</a>
-  <article class="article">
+  {% set venue_text, distinction = paper_venue_details(record) %}
+  <article class="article paper-detail">
     <header class="article-head">
-      <p class="record-meta">
-        {% if paper.venue_short %}<span>{{ paper.venue_short }}</span>{% endif %}
-        {% if paper.year %}<span>{{ paper.year }}</span>{% endif %}
-        {% if paper.topic %}<span class="tag">{{ paper_topic_label(paper.topic) }}</span>{% endif %}
-        {% if paper.stage %}<span class="tag">{{ stage_label(paper.stage) }}</span>{% endif %}
+      <p class="paper-kicker">
+        <span>{{ paper.venue_short }} {{ paper.year or '' }}</span>{{ publication_distinction(distinction) }}
+        {% if paper.stage %}<span class="paper-stage">{{ stage_label(paper.stage) }}</span>{% endif %}
+        {% if paper.topic %}<span class="paper-topic">{{ paper_topic_label(paper.topic) }}</span>{% endif %}
       </p>
       <h1 class="detail-title">{{ paper.title or tr('论文草稿', 'Publication draft') }}</h1>
       {% if paper.authors %}<p class="authors">{{ author_list(record, people_by_slug) }}</p>{% endif %}
-      {% if paper.venue %}<p class="record-meta">{{ paper.venue }}</p>{% endif %}
+      {% if venue_text %}<p class="paper-venue">{{ venue_text }}</p>{% endif %}
       {% if paper.doi %}<p class="record-meta">DOI {{ paper.doi }}</p>{% endif %}
-      {{ paper_links(record, citation=not is_preview) }}
+      <div class="paper-actions">{{ paper_links(record, citation=not is_preview, icons=true) }}</div>
     </header>
     {% set image = paper_image_url(paper) %}
     {% if image %}
@@ -61,7 +61,7 @@
         <h2 class="section-title">{{ tr('研究方向', 'Research areas') }}</h2>
         <ul class="link-list">
           {% for direction in resolved_directions %}
-            <li><a href="{{ url_for('web.research', _anchor=direction.slug) }}">{{ direction.data.title }}</a></li>
+            <li><a href="{{ url_for('web.home', _anchor='area-' ~ direction.slug) }}">{{ direction.data.title }}</a></li>
           {% endfor %}
         </ul>
       </section>

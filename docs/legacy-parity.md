@@ -82,6 +82,8 @@
 
 何纯宇、陈康和马鹏的个人页都列出 `hcypkuwork@icloud.com` 和同一 GitHub 账号 `hcypkuwork`，无法确定它们分别归属于哪位成员。新版个人页提供实验室联系入口和个人资料存档，网站维护者的 GitHub 仍可从联系页访问。郝泽成的个人页记载了论文总数 20 余篇，其中 17 篇发表于人工智能或机器学习期刊和会议，7 篇为第一或共同第一作者。原文没有给出统计日期，新版介绍研究课题，并从本站论文库列出关联成果。[何纯宇](https://brain-inspired-lab.github.io/members/chunyu-he.html) · [陈康](https://brain-inspired-lab.github.io/members/kang-chen.html) · [马鹏](https://brain-inspired-lab.github.io/members/peng-ma.html) · [郝泽成](https://brain-inspired-lab.github.io/members/zecheng-hao.html)
 
+成员名录逐一核对了旧团队页的 25 位成员和第 26 份独立档案。名录用中英文分别显示单位、身份，以及有记录的年级或毕业信息。较长的研究经历保存在个人页。邮箱、Google Scholar、GitHub 和个人主页使用独立图标。张宝月、丁健豪、徐梓杰和董一廷的学术链接按旧档可追溯的本人主页补全，丁健豪的邮箱采用其个人主页公布的校友邮箱。[固定版本的旧档](https://github.com/brain-inspired-lab/brain-inspired-lab.github.io/tree/d1fc3b59a948fcd3c33b9af2a3f04b86b97447d6/_members) · [张宝月](https://zby715.github.io/) · [丁健豪](https://dingjianhao.github.io/) · [徐梓杰](https://xuzijie32.github.io/Zijie-Xu.github.io/) · [董一廷](https://sunbaby01.github.io/)
+
 ## 新版本地验收记录
 
 本机新版使用独立实例，原演示库和操作员编辑记录保留在原处。旧站快照导入 137 条公开记录；重复执行导入不会改写新编辑。导入失败会整体回滚。[本地首页](http://127.0.0.1:8096/) · [内容后台](http://127.0.0.1:8096/admin) · [操作手册](operations.md)

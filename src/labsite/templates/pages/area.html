@@ -1,0 +1,38 @@
+{% from 'pages/macros.html' import external_links %}
+
+{% macro profile(person) -%}
+  <a href="{{ url_for('web.person', slug=person.slug) }}">{{ person.data.name }}{% if person.data.membership == 'alumni' %}{{ tr('（校友）', ' (alum)') }}{% elif person.data.membership == 'affiliate' %}{{ tr('（关联教师）', ' (affiliated faculty)') }}{% endif %}</a>
+{%- endmacro %}
+
+{% macro area(item, expanded=false) %}
+  {% set d = item.data %}
+  {% set src = asset_url(d.image) or asset_url(d.image_url) %}
+  {% set paper = direction_papers.get(item.slug) %}
+  {% set members = people_by_direction.get(item.slug, []) %}
+  {% set papers = papers_by_direction.get(item.slug, []) %}
+  <article class="area-entry" id="area-{{ item.slug }}" tabindex="-1">
+    {% if 'research' in request.args.getlist('from') %}<noscript><span id="{{ item.slug }}"></span></noscript>{% endif %}
+    {% if src %}<div class="area-art"><img src="{{ src }}" alt="{{ d.image_alt or image_alt(src) or '' }}" loading="lazy"></div>{% endif %}
+    <h3>{{ d.short_title or d.title }}</h3>
+    {% if d.summary %}<p>{{ d.summary }}</p>{% endif %}
+    {% if paper %}<a class="area-reading" href="{{ url_for('web.publication',slug=paper.slug) }}">{{ tr('代表作','Featured paper') if d.representative_paper == paper.slug else tr('相关论文','Related paper') }} · {{ paper.data.display_title or paper.data.title }} →</a>{% endif %}
+    {% if d.body or papers or members or d.links %}
+      <details class="area-details"{% if expanded %} open{% endif %}>
+        <summary>{{ tr('方向详情', 'Research details') }}</summary>
+        {% if d.title and d.short_title and d.title != d.short_title %}<p><strong>{{ d.title }}</strong></p>{% endif %}
+        {% if d.body %}<p class="area-description">{{ d.body }}</p>{% endif %}
+        {% if paper and d.representative_paper == paper.slug %}
+          {% set authors = paper.data.authors|selectattr('member','in',people_by_slug)|list %}
+          {% if authors %}<h4>{{ tr('有站内档案的论文作者','Paper authors with lab profiles') }}</h4>
+            <ul class="area-names">{% for author in authors %}<li>{{ profile(people_by_slug[author.member]) }}</li>{% endfor %}</ul>
+          {% endif %}
+        {% endif %}
+        {% if members %}<h4>{{ tr('研究成员','Researchers') }}</h4><ul class="area-names">
+          {% for person in members %}<li>{{ profile(person) }}</li>{% endfor %}</ul>{% endif %}
+        {% if papers %}<h4>{{ tr('相关论文','Related publications') }}</h4><ul class="area-papers">
+          {% for study in papers %}<li><a href="{{ url_for('web.publication',slug=study.slug) }}">{{ study.data.title }}</a> · {{ study.data.year }}</li>{% endfor %}</ul>{% endif %}
+        {% if d.links %}{{ external_links(d.links,tr('相关项目','Related projects'),tr('项目主页','Project website')) }}{% endif %}
+      </details>
+    {% endif %}
+  </article>
+{% endmacro %}

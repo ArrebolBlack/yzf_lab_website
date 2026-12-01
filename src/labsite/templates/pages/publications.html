@@ -1,5 +1,5 @@
 {% extends 'pages/layout.html' %}
-{% from 'pages/macros.html' import page_header, pagination, author_list, paper_links, stage_label %}
+{% from 'pages/macros.html' import page_header, pagination, author_list, paper_links, paper_icon, publication_distinction, stage_label %}
 {% from 'pages/paper_figures.html' import paper_image_url, figure_dialog with context %}
 
 {% block title %}{{ tr('论文', 'Publications') }} · {{ site.name }}{% endblock %}
@@ -34,14 +34,16 @@
     {% if request.args.get('lang') in ('zh', 'en') or language == 'en' %}
       <input type="hidden" name="lang" value="{{ language }}">
     {% endif %}
-    <div class="archive-form paper-query">
-      <label class="form-control">
-        <span>{{ tr('关键词', 'Keywords') }}</span>
-        <input type="search" name="q" value="{{ q }}" placeholder="{{ tr('题名、作者、会刊或主题', 'Title, author, venue or topic') }}">
-      </label>
-      {{ filter_select('venue', tr('会刊', 'Venue'), tr('全部会刊', 'All venues'), venue, venues, venue_labels) }}
-      {{ filter_select('topic', tr('主题', 'Topic'), tr('全部主题', 'All topics'), topic, topics, topic_labels) }}
-      <button class="btn-filter" type="submit" name="year" value="{{ year }}" data-apply-papers>{{ tr('检索', 'Search') }}</button>
+    <div class="paper-query">
+      <div class="paper-search-box">
+        {{ paper_icon('search') }}
+        <input type="search" name="q" value="{{ q }}" aria-label="{{ tr('检索论文题名、作者、会刊或主题', 'Search by title, author, venue or topic') }}" placeholder="{{ tr('搜索题名或作者', 'Title or author') }}">
+        <button class="btn-filter" type="submit" name="year" value="{{ year }}" data-apply-papers>{{ tr('搜索', 'Search') }}</button>
+      </div>
+      <div class="paper-refinements">
+        {{ filter_select('venue', tr('会刊', 'Venue'), tr('全部会刊', 'All venues'), venue, venues, venue_labels) }}
+        {{ filter_select('topic', tr('主题', 'Topic'), tr('全部主题', 'All topics'), topic, topics, topic_labels) }}
+      </div>
     </div>
     <div class="paper-years" role="group" aria-label="{{ tr('按发表年份浏览', 'Browse by publication year') }}">
       {{ year_button('', tr('全部年份', 'All years')) }}
@@ -52,17 +54,13 @@
           <div class="paper-earlier-years">{% for item in years[6:] %}{{ year_button(item, item) }}{% endfor %}</div>
         </details>
       {% endif %}
+      <a class="clear-link" data-clear-papers href="{{ url_for('web.publications') }}"{% if not (q or year or venue or topic) %} hidden{% endif %}>{{ tr('清除筛选', 'Clear filters') }}</a>
     </div>
   </form>
 
   <section id="publications" aria-label="{{ tr('论文检索结果', 'Publication results') }}">
+    <p id="paper-search-status" class="paper-sr-only" role="status" aria-atomic="true" data-updated="{{ tr('论文列表已更新。', 'Publication results updated.') }}"></p>
     <div id="paper-results">
-      <div class="paper-results-heading">
-        <p class="archive-count" role="status">
-          {{ tr('共 ' ~ pager.total ~ ' 篇论文', pager.total ~ (' publication' if pager.total == 1 else ' publications')) }}{% if q %} · {{ tr('关键词“' ~ q ~ '”', '“' ~ q ~ '”') }}{% endif %}{% if year %} · {{ year }}{% endif %}{% if venue %} · {{ venue_labels.get(venue, venue) }}{% endif %}{% if topic %} · {{ topic_labels.get(topic, topic) }}{% endif %}
-        </p>
-        <a class="clear-link" data-clear-papers href="{{ url_for('web.publications') }}"{% if not (q or year or venue or topic) %} hidden{% endif %}>{{ tr('清除筛选', 'Clear filters') }}</a>
-      </div>
       {% for group_year, rows in groups %}
         <section class="archive-section" aria-labelledby="year-{{ group_year }}">
           <h2 class="archive-year" id="year-{{ group_year }}">{{ group_year }}</h2>
@@ -70,6 +68,7 @@
             {% for paper in rows %}
               {% set data = paper.data %}
               {% set image = paper_image_url(data) %}
+              {% set venue_text, distinction = paper_venue_details(paper) %}
               <article class="archive-row paper-row">
                 {% if image %}
                   <a class="paper-thumb" href="{{ image }}" data-paper-figure aria-label="{{ tr('放大论文配图', 'Enlarge figure') }} · {{ data.title }}">
@@ -77,16 +76,19 @@
                   </a>
                 {% endif %}
                 <div class="paper-body">
-                  <p class="record-meta">
-                    {% if data.venue_short %}<span>{{ data.venue_short }}</span>{% endif %}
-                    {% if data.topic %}<span class="tag">{{ paper_topic_label(data.topic) }}</span>{% endif %}
-                    {% if data.stage %}<span class="tag">{{ stage_label(data.stage) }}</span>{% endif %}
+                  <p class="paper-kicker">
+                    {% if data.venue_short %}<span>{{ data.venue_short }} {{ data.year or '' }}</span>{% endif %}
+                    {{ publication_distinction(distinction) }}
+                    {% if data.stage and data.stage != '已发表' %}<span class="paper-stage">{{ stage_label(data.stage) }}</span>{% endif %}
                   </p>
                   <h3 class="record-title"><a href="{{ detail_url(paper) }}">{{ data.title }}</a></h3>
                   <p class="authors">{{ author_list(paper, people_by_slug) }}</p>
-                  {% if data.venue %}<p class="record-meta">{{ data.venue }}</p>{% endif %}
+                  {% if venue_text %}<p class="paper-venue">{{ venue_text }}</p>{% endif %}
                   {% if image and data.image_caption %}<p class="record-meta" data-paper-caption>{{ data.image_caption }}</p>{% endif %}
-                  {{ paper_links(paper, citation=true) }}
+                  <div class="paper-actions">
+                    {{ paper_links(paper, citation=true, icons=true) }}
+                    {% if data.topic %}<span class="paper-topic">{{ paper_topic_label(data.topic) }}</span>{% endif %}
+                  </div>
                 </div>
               </article>
             {% endfor %}

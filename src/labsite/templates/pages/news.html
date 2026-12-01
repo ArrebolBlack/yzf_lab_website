@@ -1,52 +1,47 @@
 {% extends 'pages/layout.html' %}
-{% from 'pages/macros.html' import page_header, pagination, empty %}
+{% from 'pages/macros.html' import pagination, empty %}
 
 {% block title %}{{ tr('动态', 'News') }} · {{ site.name }}{% endblock %}
 {% block description %}{{ tr('按年份查看' ~ site.name ~ '的研究进展、活动与通知。', 'Browse research updates, events and announcements from ' ~ site.name ~ ' by year.') }}{% endblock %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='lab-directory.css') }}">{% endblock %}
 
 {% block page_content %}
-  {{ page_header('News', '动态') }}
-  <form class="archive-form" action="{{ url_for('web.news') }}" method="get" aria-label="{{ tr('按年份查看动态', 'Browse news by year') }}">
+<div class="news-ledger">
+  <header class="news-heading"><h1>{{ tr('最新动态', 'Lab News') }}</h1></header>
+  <form class="news-years" action="{{ url_for('web.news') }}" method="get">
     {% if language == 'en' or request.args.get('lang') == 'zh' %}<input type="hidden" name="lang" value="{{ language }}">{% endif %}
-    <label class="form-control">
-      <span>{{ tr('年份', 'Year') }}</span>
+    <label>{{ tr('按年份浏览', 'Browse by year') }}
       <select name="year">
         <option value="">{{ tr('全部年份', 'All years') }}</option>
-        {% if year and year|string not in years|map('string')|list %}
-          <option value="{{ year }}" selected>{{ year }}</option>
-        {% endif %}
-        {% for option in years %}
-          <option value="{{ option }}"{% if year|string == option|string %} selected{% endif %}>{{ option }}</option>
-        {% endfor %}
+        {% if year and year|string not in years|map('string')|list %}<option value="{{ year }}" selected>{{ year }}</option>{% endif %}
+        {% for option in years %}<option value="{{ option }}"{% if year|string == option|string %} selected{% endif %}>{{ option }}</option>{% endfor %}
       </select>
     </label>
-    <button class="btn-filter" type="submit">{{ tr('筛选动态', 'Filter news') }}</button>
-    {% if year %}<a class="clear-link" href="{{ url_for('web.news') }}">{{ tr('清除筛选', 'Clear filter') }}</a>{% endif %}
+    <button type="submit">{{ tr('筛选', 'Filter') }}</button>
+    {% if year %}<a href="{{ url_for('web.news') }}">{{ tr('清除筛选', 'Clear filter') }}</a>{% endif %}
   </form>
-
-  <p class="archive-count">{{ tr('共 ' ~ pager.total ~ ' 条动态', pager.total ~ (' update' if pager.total == 1 else ' updates')) }}{% if year %} · {{ tr(year ~ ' 年', year) }}{% endif %}</p>
   {% for group_year, rows in groups %}
-    <section class="archive-section" aria-labelledby="year-{{ group_year }}">
-      <h2 class="archive-year" id="year-{{ group_year }}">{{ group_year }}</h2>
-      <div class="archive-items">
-        {% for item in rows %}
-          <article class="archive-row">
-            <p class="record-meta">
-              <time datetime="{{ item.data.date }}">{{ item.data.date }}</time>
-              {% if item.data.category %}<span class="tag">{{ item.data.category }}</span>{% endif %}
-            </p>
-            <h3 class="record-title"><a href="{{ detail_url(item) }}">{{ item.data.title }}</a></h3>
-            {% if item.data.summary %}<p class="record-summary">{{ item.data.summary }}</p>{% endif %}
-          </article>
-        {% endfor %}
-      </div>
-    </section>
+    <div id="year-{{ group_year }}">
+      {% for row in rows %}
+        {% set item = row.data %}
+        {% set picture = asset_url(item.image) or asset_url(item.image_url) %}
+        <article class="news-issue">
+          <p class="news-dateline"><time datetime="{{ item.date }}">{{ item.date }}</time></p>
+          <a class="news-story{% if picture %} with-picture{% endif %}" href="{{ detail_url(row) }}" aria-labelledby="news-{{ row.slug }}">
+            {% if picture %}<img src="{{ picture }}" alt="{{ item.image_caption or item.image_alt or image_alt(picture) }}" loading="lazy" decoding="async">{% endif %}
+            <div class="news-excerpt">
+              {% if item.category %}<p class="news-category">{{ item.category }}</p>{% endif %}
+              <h2 id="news-{{ row.slug }}">{{ item.title }}</h2>
+              {% if item.summary %}<p class="news-summary">{{ item.summary }}</p>{% endif %}
+              <span class="news-more">{{ tr('阅读全文', 'Read more') }} <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
   {% else %}
-    {% if year %}
-      {{ empty('没有符合当前年份的动态。', 'No news was published in ' ~ year ~ '.') }}
-    {% else %}
-      {{ empty('还没有已公开动态。', 'No news has been published yet.') }}
-    {% endif %}
+    {{ empty('没有符合当前年份的动态。', 'No news was published in ' ~ year ~ '.') if year else empty('还没有已公开动态。', 'No news has been published yet.') }}
   {% endfor %}
   {{ pagination(pager) }}
+</div>
 {% endblock %}

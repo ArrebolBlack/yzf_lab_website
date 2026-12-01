@@ -79,6 +79,32 @@ class LegacyEditorTest(unittest.TestCase):
                                  "First English title")
                 self.assertEqual(len(store.versions(kind, "example")), 7)
 
+    def test_directory_notes_preview_publish_and_classify_contacts(self):
+        with self.app.app_context():
+            store.save_record("people", "example", {
+                "name": "示例", "role": "博士生", "membership": "current",
+                "email": "student@example.org", "website": "https://github.com/me",
+                "links": [
+                    {"label": "GitHub", "url": "https://github.com/me/"},
+                    {"label": "GitHub", "url": "https://me.github.io/"},
+                    {"label": "研究档案", "url": "https://scholar.google.com/citations?user=example"},
+                ],
+            }, "publish", 0)
+        item = "/admin/people/example"
+        result = self.submit(item + "/edit", 1, "draft", directory_note="某大学\n博士生",
+                             en_directory_note="Example University\nPhD student")
+        self.assertEqual(result.status_code, 303)
+        self.assertNotIn("Example University", self.client.get("/people?lang=en").get_data(as_text=True))
+        self.assertIn("Example University", self.client.get(item + "/preview/content?lang=en").get_data(as_text=True))
+        self.assertEqual(self.submit(item + "/edit", 2, "publish").status_code, 303)
+        for lang, note in (("zh", "某大学"), ("en", "Example University")):
+            html = self.client.get("/people?lang=" + lang).get_data(as_text=True)
+            self.assertIn(note, html)
+            self.assertEqual(html.count('href="https://github.com/me"'), 1)
+            self.assertNotIn('href="https://github.com/me/"', html)
+            for icon in ("email", "scholar", "github", "home"):
+                self.assertIn("profile-links.svg#" + icon, html)
+
     def test_publication_display_titles_round_trip_without_changing_citation(self):
         with self.app.app_context():
             store.save_record("publications", "example", {

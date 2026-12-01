@@ -52,6 +52,8 @@ GROUPS = {
             field("membership", "在组状态", "select", required=True,
                   options=[("current", "在组"), ("alumni", "校友"), ("affiliate", "关联教师")]),
             field("position", "职务或培养阶段"), field("affiliations", "所属机构", "textarea"),
+            field("directory_note", "成员名录简介", "textarea", rows=2, wide=True,
+                  help="用一到两行写所属机构与身份，可注明有记录的入学年份或毕业去向。"),
         ]),
         ("履历与联系方式", [
             field("start_year", "入组年", "year"), field("end_year", "离组年", "year"),
@@ -73,7 +75,8 @@ GROUPS = {
             field("title", "论文原题", required=True, wide=True),
             field("stage", "发表阶段", "select", required=True, options=options(["预印本", "已录用", "已发表"])),
             field("year", "年份", "year", required=True),
-            field("venue", "会议、期刊或预印本平台", required=True, wide=True),
+            field("venue", "会议、期刊或预印本平台", required=True, wide=True,
+                  help="在会刊末尾用括号标注已确认的 Oral、Spotlight、Highlight、Best Paper、Best Student Paper 或 Honorable Mention，例如 (Best Paper)。"),
             field("venue_short", "会刊简称"), field("topic", "研究主题"),
             field("authors", "作者（按原文顺序）", "authors", required=True, wide=True,
                   help="逐行填写原始署名。站内成员可选择关联，外部作者只需填写署名。"),
@@ -186,7 +189,7 @@ GROUPS = {
         ("实验室信息", [
             field("name", "实验室名称", required=True), field("english_name", "英文名称"),
             field("unit", "所属单位", required=True), field("unit_url", "单位官网", "url"),
-            field("headline", "研究主张", "textarea", required=True, wide=True, help="按回车可将主标题分成两行。"),
+            field("headline", "研究主张", "textarea", required=True, wide=True, help="用简短的话说明研究主题。北大校园首图在实验室名称下显示这行文字。"),
             field("intro", "实验室简介", "textarea", required=True, wide=True),
             field("hero_image", "首页首屏图", "media", wide=True), field("hero_caption", "首屏图说明", wide=True),
             field("team_intro", "团队介绍", "textarea", wide=True), field("team_photo_url", "团队合照网址", "image_address"),
@@ -197,7 +200,7 @@ GROUPS = {
             field("featured_directions", "精选研究方向", "ordered", kind="research", wide=True, max=3,
                   help="按此顺序展示首页方向卡，每张卡的代表论文在对应研究方向中选择。"),
             field("featured_papers", "代表论文", "ordered", kind="publications", wide=True, max=3,
-                  help="最多选择三篇有贡献说明的已发布论文。已在方向卡展示的论文会自动去重，其余显示在“更多精选”。"),
+                  help="最多选择三篇有贡献说明的已发布论文。“代表成果”先展示方向代表作，再依次展示这里选择的论文，同一篇只列一次。"),
             field("featured_project", "首页数据集", "reference", kind="projects", wide=True,
                   help="选用已发布的项目。样例图和图注在项目中维护。留空可取消展示。"),
         ]),
@@ -302,9 +305,7 @@ def public_path(kind, slug):
     if kind == "site":
         return "/"
     if kind == "research":
-        return "/research#" + quote(slug)
-    if kind == "join":
-        return "/join"
+        return "/#area-" + quote(slug)
     if kind == "courses":
         return "/education/#" + quote(slug)
     if kind == "projects":

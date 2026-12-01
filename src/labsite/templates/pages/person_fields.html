@@ -1,9 +1,11 @@
 {% macro portrait(member) -%}
   {% set src = asset_url(member.image) or asset_url(member.portrait_url) %}
-  {% if src %}
-    <img class="portrait" src="{{ src }}" alt="{{ image_alt(src) }}"
-         loading="lazy" decoding="async" referrerpolicy="no-referrer">
-  {% endif %}
+  {% set seal = url_for('static', filename='imagery/pku-seal-red.png') %}
+  {% set seal_alt = tr('北京大学校徽', 'Peking University seal') %}
+  <img class="portrait{% if not src %} university-seal{% endif %}" src="{{ src or seal }}"
+       alt="{{ image_alt(src, member.name) if src else seal_alt }}"
+       {% if src %}data-portrait-fallback="{{ seal }}" data-fallback-alt="{{ seal_alt }}"{% endif %}
+       loading="lazy" decoding="async" referrerpolicy="no-referrer">
 {%- endmacro %}
 
 {% macro position(member) -%}
@@ -21,3 +23,13 @@
     </section>
   {% endif %}
 {% endmacro %}
+
+{% macro profile_resource(symbol, label, href, compact=false) -%}
+  {% set labels = {'email': tr('电子邮箱','Email'), 'scholar':'Google Scholar', 'github':'GitHub', 'home':tr('个人主页','Personal website')} %}
+  {% set name = labels.get(symbol, label or href) %}
+  {% set accessible_name = name ~ ' · ' ~ label if symbol == 'email' else name %}
+  <a href="{{ href }}" title="{{ accessible_name }}"{% if compact %} aria-label="{{ accessible_name }}"{% endif %}>
+    <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='profile-links.svg') }}#{{ symbol }}"></use></svg>
+    {% if not compact %}{{ label if symbol == 'email' else name }}{% endif %}
+  </a>
+{%- endmacro %}

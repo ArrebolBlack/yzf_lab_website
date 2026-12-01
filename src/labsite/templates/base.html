@@ -18,18 +18,15 @@
   {% block head %}{% endblock %}
 </head>
 <body>
-  {% macro brand(footer=false) %}
-    {% set compact = not footer %}
+  {% macro brand() %}
     {% set unit = site.unit or '' %}
-    <a class="lab-brand{% if footer %} lab-brand-footer{% endif %}" href="{{ url_for('web.home') }}" aria-label="{{ site.name or 'YZF Lab' }} · {{ tr('首页', 'Home') }}">
-      <svg class="lab-brand-mark" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <use href="{{ url_for('static', filename='brand-mark.svg') }}#mark"></use>
-      </svg>
+    <a class="lab-brand" href="{{ url_for('web.home') }}" aria-label="{{ site.name or 'YZF Lab' }} · {{ tr('首页', 'Home') }}">
+      <img class="lab-brand-mark" src="{{ url_for('static',filename='imagery/pku-seal-red.png') }}" width="44" height="44" alt="">
       <span class="lab-brand-type">
-        <span class="lab-brand-name">{{ (site.english_name if compact and language == 'en' else '') or site.name or 'YZF Lab' }}</span>
-        {% if unit and not footer %}
+        <span class="lab-brand-name">{{ (site.english_name if language == 'en' else '') or site.name or 'YZF Lab' }}</span>
+        {% if unit %}
           <span class="lab-brand-unit">
-            {% if compact and language == 'en' and ',' in unit %}<span class="brand-unit-prefix">{{ unit.rsplit(',', 1)[0] }}, </span>{{ unit.rsplit(',', 1)[1]|trim }}{% else %}{{ unit }}{% endif %}
+            {% if language == 'en' and ',' in unit %}<span class="brand-unit-prefix">{{ unit.rsplit(',', 1)[0] }}, </span>{{ unit.rsplit(',', 1)[1]|trim }}{% else %}{{ unit }}{% endif %}
           </span>
         {% endif %}
       </span>
@@ -50,7 +47,7 @@
         </button>
       </div>
       <nav class="site-nav" id="site-nav" aria-label="{{ tr('主导航', 'Main navigation') }}">
-        {% for endpoint, zh, en in [('web.home', '首页', 'Home'), ('web.research', '研究方向', 'Research'), ('web.people', '成员', 'Team'), ('web.publications', '论文', 'Papers'), ('work.index', '近期工作', 'Recent work'), ('community.education', '授课', 'Teaching'), ('web.news', '动态', 'News'), ('web.join', '申请加入', 'Apply'), ('community.contact', '联系我们', 'Contact')] %}
+        {% for endpoint, zh, en in [('web.home', '首页', 'Home'), ('web.publications', '论文', 'Publications'), ('web.people', '成员', 'People'), ('web.news', '新闻', 'News'), ('web.gallery', '相册', 'Gallery'), ('web.join', '加入我们', 'Join us')] %}
           {% set path = url_for(endpoint) %}
           {% set section = path.split('?')[0].rstrip('/') %}
           {% set exact = request.path.rstrip('/') == section %}
@@ -61,31 +58,49 @@
     </div>
   </header>
   <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-identity">
-          {{ brand(true) }}
-          {% if site.unit %}
-            {% set unit_href = external_url(site.unit_url) %}
-            {% if unit_href %}<a class="footer-unit" href="{{ unit_href }}">{{ site.unit }}</a>{% else %}<span class="footer-unit">{{ site.unit }}</span>{% endif %}
-          {% endif %}
-        </div>
-        <nav class="footer-links" aria-label="{{ tr('页脚导航', 'Footer navigation') }}">
-          <a href="{{ url_for('projects.index') }}">{{ tr('研究数据集', 'Research datasets') }}</a>
-          <a href="{{ url_for('web.join') }}">{{ tr('申请加入', 'Apply') }}</a>
-          <a href="{{ url_for('community.contact') }}">{{ tr('联系我们', 'Contact') }}</a>
-          {% for link in site.footer_links %}
-            {% if external_url(link.url) %}<a href="{{ external_url(link.url) }}">{{ link.label }}</a>{% endif %}
-          {% endfor %}
+  <footer id="site-footer" class="site-footer">
+    {% set institution = external_url(site.unit_url) %}
+    {% set identity = namespace(logo='', university=none) %}
+    {% for partner in site.funders or [] %}
+      {% if institution and external_url(partner.url).rstrip('/') == institution.rstrip('/') and asset_url(partner.image) %}
+        {% set identity.logo = asset_url(partner.image) %}
+      {% endif %}
+    {% endfor %}
+    {% for link in site.footer_links or [] %}
+      {% if external_url(link.url).rstrip('/') in ('https://www.pku.edu.cn','https://www.pku.edu.cn/en','https://english.pku.edu.cn') %}
+        {% set identity.university = link %}
+      {% endif %}
+    {% endfor %}
+    <div class="footer-frame">
+      <h2><a href="{{ url_for('web.home') }}">{{ (site.english_name if language == 'en' else '') or site.name or 'YZF Lab' }}</a></h2>
+      <div class="footer-columns">
+        <address class="footer-address">
+          {% if identity.university %}<p><a href="{{ external_url(identity.university.url) }}">{{ identity.university.label }}</a></p>{% endif %}
+          {% if site.unit %}<p>{{ site.unit }}</p>{% endif %}
+          {% if site.address %}<p>{% if external_url(site.map_url) %}<a href="{{ external_url(site.map_url) }}">{{ site.address }}</a>{% else %}{{ site.address }}{% endif %}</p>{% endif %}
+        </address>
+        <nav class="footer-links" aria-label="{{ tr('页脚导航','Footer navigation') }}">
+          <a href="{{ url_for('community.contact') }}">{{ tr('联系与到访','Contact') }}</a>
+          <a href="{{ url_for('work.index') }}">{{ tr('研究解读','Recent work') }}</a>
+          <a href="{{ url_for('projects.index') }}">{{ tr('研究数据集','Research datasets') }}</a>
+          <a href="{{ url_for('community.education') }}">{{ tr('课程','Teaching') }}</a>
         </nav>
+        {% if institution %}
+          <a class="footer-affiliation" href="{{ institution }}">{% if identity.logo %}<img src="{{ identity.logo }}" alt="{{ site.unit }}" loading="lazy">{% else %}{{ site.unit }}{% endif %}</a>
+        {% endif %}
+        <div class="footer-channels">
+          {% set email = site.footer_email or site.email %}
+          {% if email_url(email) %}
+            <a href="{{ email_url(email) }}" aria-label="{{ tr('网站邮箱','Website email') }} · {{ email }}" title="{{ email }}"><svg aria-hidden="true"><use href="{{ url_for('static',filename='profile-links.svg') }}#email"></use></svg></a>
+          {% endif %}
+          {% for link in site.footer_links or [] if external_url(link.url) %}
+            {% set host = link.url.split('/')[2]|lower %}
+            {% set icon = 'github' if host in ('github.com','www.github.com') else 'home' if link == identity.university else '' %}
+            <a href="{{ external_url(link.url) }}" aria-label="{{ link.label }}" title="{{ link.label }}">{% if icon %}<svg aria-hidden="true"><use href="{{ url_for('static',filename='profile-links.svg') }}#{{ icon }}"></use></svg>{% else %}{{ link.label }}{% endif %}</a>
+          {% endfor %}
+        </div>
       </div>
-      <div class="footer-bottom">
-        <span>© {{ current_year }} {{ site.english_name or site.name or 'YZF Lab' }}</span>
-        {% set mail = site.footer_email or site.email %}
-        {% if email_url(mail) %}<a href="{{ email_url(mail) }}">{{ mail }}</a>{% endif %}
-      </div>
-      {% if site.demo %}<p class="footer-demo">{{ tr('本站展示示例资料，供网站功能与内容维护演示。', 'The sample content on this site demonstrates the website and its editing tools.') }}</p>{% endif %}
+      {% if site.demo %}<p class="footer-demo">{{ tr('本站展示示例资料，供网站功能与内容维护演示。','The sample content demonstrates the website and its editing tools.') }}</p>{% endif %}
     </div>
   </footer>
 </body>

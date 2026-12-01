@@ -140,7 +140,7 @@ class PublicationArchive(unittest.TestCase):
         self.assertEqual(page.selected, {"venue": "AAAI", "topic": filters["topic"]})
         self.assertEqual([b["value"] for b in page.year_buttons if b.get("aria-pressed") == "true"],
                          ["2026"])
-        self.assertIn("1 publication", page.body)
+        self.assertNotIn("1 publication", page.body)
         self.assertIn("https://github.com/faizwh/H-MT", [a["href"] for a in page.anchors])
         self.assertIn("brain-inspired-lab.github.io/images/", page.link(**{"data-paper-figure": None}))
         detail_url = next(a["href"] for a in page.anchors if urlsplit(a["href"]).path == "/publications/c-4")
@@ -151,10 +151,77 @@ class PublicationArchive(unittest.TestCase):
         self.assertIn("Generalized Threshold Optimization", self.get(member).body)
         clear_url = page.link(**{"data-clear-papers": None})
         self.assertEqual(parse_qs(urlsplit(clear_url).query), {"lang": ["en"]})
-        self.assertIn("86 publications", self.get(clear_url).body)
+        cleared = self.get(clear_url)
+        self.assertEqual(cleared.cards, 20)
+        self.assertNotIn("86 publications", cleared.body)
         empty = self.get("/publications", q="no such publication", lang="zh", **filters)
         self.assertEqual(empty.cards, 0)
         self.assertIn("没有符合当前筛选条件的论文", empty.body)
+
+    def test_search_member_names_and_short_titles_in_either_language(self):
+        for language in ("en", "zh"):
+            with self.subTest(language=language):
+                page = self.get("/publications", q="余肇飞 H-MT", lang=language)
+                self.assertEqual(page.cards, 1)
+                self.assertIn("Generalized Threshold Optimization", page.body)
+
+    def test_editorial_venue_suffix_is_a_filterable_distinction(self):
+        for language in ("en", "zh"):
+            with self.subTest(language=language):
+                paper = self.get("/publications/c-4", lang=language)
+                url = paper.link(**{"class": "paper-distinction"})
+                page = self.get(url)
+                self.assertEqual(page.cards, 2)
+                badges = [link for link in page.anchors if link.get("class") == "paper-distinction"]
+                self.assertEqual([link["href"] for link in badges], [url, url])
+                self.assertNotIn("(Oral)", paper.body)
+                without = self.get("/publications/j-3", lang=language)
+                self.assertFalse(any(a.get("class") == "paper-distinction" for a in without.anchors))
+
+    def test_resource_icons_follow_the_destination_and_keep_editor_captions(self):
+        links = [
+            ("website", "Project website", "https://example.org/", "paper-icons.svg#website"),
+            ("huggingface", "Model weights", "https://huggingface.co/example/model", "paper-icons.svg#huggingface"),
+            ("github", "代码", "https://github.com/example/code", "profile-links.svg#github"),
+            ("document", "Preprint", "https://example.org/paper.pdf", "paper-icons.svg#document"),
+            ("link", "Supplement", "https://github.com.example.org/appendix", "paper-icons.svg#link"),
+        ]
+        record = {"title": "Output resources fixture", "year": 2024, "venue": "Test conference",
+                  "authors": [{"name": "Test author"}], "stage": "已发表",
+                  "links": [{"label": label, "url": url} for _, label, url, _ in links]}
+        with self.app.app_context():
+            store.save_record("publications", "resources-fixture", record, "publish", 0, actor="test")
+        try:
+            for path, params in (("/publications/resources-fixture", {}), ("/publications", {"q": "resources fixture"})):
+                page = self.get(path, lang="en", **params)
+                for kind, label, url, symbol in links:
+                    with self.subTest(path=path, resource=kind):
+                        self.assertIn(url, [a["href"] for a in page.anchors if a.get("data-paper-resource") == kind])
+                        self.assertIn(symbol, page.body)
+                        self.assertIn(label if label != "代码" else "Code", page.body)
+        finally:
+            with self.app.app_context():
+                store.save_record("publications", "resources-fixture", {}, "withdraw", 1, actor="test")
+
+    def test_explicit_award_suffixes_get_their_own_icon_and_filter(self):
+        for label in ("Best Paper", "Best Student Paper", "Honorable Mention"):
+            kind = label.lower().replace(" ", "-")
+            slug = "distinction-" + kind
+            record = {"title": "Award fixture", "year": 2024, "venue": f"Test Conference ({label} Award)",
+                      "authors": [{"name": "Test author"}], "stage": "已发表"}
+            with self.app.app_context():
+                store.save_record("publications", slug, record, "publish", 0, actor="test")
+            try:
+                for lang in ("zh", "en"):
+                    with self.subTest(award=label, lang=lang):
+                        detail = self.get("/publications/" + slug, lang=lang)
+                        archive = self.get(detail.link(**{"data-distinction": kind}))
+                        self.assertEqual(archive.cards, 1)
+                        self.assertIn("paper-icons.svg#" + kind, archive.body)
+                        self.assertIn("paper-icons.svg#" + kind, detail.body)
+            finally:
+                with self.app.app_context():
+                    store.save_record("publications", slug, {}, "withdraw", 1, actor="test")
 
     def test_return_to_filtered_second_page_in_both_languages(self):
         filters = {"q": '"Zhaofei Yu"', "year": "2026", "venue": "ICLR",

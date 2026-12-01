@@ -80,6 +80,37 @@ def publication_resources(record):
     return resources
 
 
+_RESOURCE_KIND = {
+    "document": {"原文", "论文", "预印本", "全文", "paper", "full text", "preprint", "pdf", "arxiv", "doi"},
+    "website": {"网站", "项目", "主页", "项目主页", "项目网站", "website", "project", "project page",
+                "project website", "homepage", "project homepage"},
+    "github": {"github", "github repo", "github repository"},
+    "huggingface": {"hugging face", "huggingface", "hf"},
+    "code": {"代码", "源码", "源代码", "code", "source code", "repository"},
+    "data": {"数据", "数据集", "data", "dataset"},
+}
+
+
+@bp.app_template_global()
+def paper_resource_kind(label, url):
+    """Choose a resource icon without changing the editor's link or its caption."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower().rstrip(".")
+    caption = " ".join(label.casefold().split())
+    if parts.path.lower().endswith(".pdf"):
+        return "document"
+    if host in {"hf.co", "huggingface.co", "hf.space"} or host.endswith((".huggingface.co", ".hf.space")):
+        return "huggingface"
+    if host in {"github.com", "www.github.com", "gist.github.com"}:
+        return "github"
+    for kind, labels in _RESOURCE_KIND.items():
+        if caption in labels:
+            return kind
+    if host.endswith(".github.io"):
+        return "website"
+    return "link"
+
+
 def _rows(kind):
     return [localized(record) for record in store.records(kind, public=True)]
 
@@ -143,11 +174,17 @@ def direction_highlight(direction, public_papers_by_slug):
     return {"direction": direction, "paper": paper}
 
 
-def home_sections(site):
+def home_sections(site, preview_direction=None):
     """Select the same public content for the homepage and the editor's impact report."""
     directions = _directions()
     papers = _papers()
     selected = (_resolve(site.get("featured_directions"), directions) or directions)[:3]
+    if preview_direction:
+        selected = [preview_direction]
+        directions = selected
+    primary_slugs = {row["slug"] for row in selected}
+    ordered_directions = selected + [row for row in directions if row["slug"] not in primary_slugs]
+    people = _rows("people")
     project = None
     if project_slug := site.get("featured_project"):
         project = localized(store.get_record("projects", project_slug, public=True))
@@ -158,15 +195,18 @@ def home_sections(site):
     by_direction = _by_direction(papers)
     paper_index = _by_slug(papers)
     direction_highlights = [direction_highlight(direction, paper_index) for direction in selected]
+    paired = [entry["paper"] for entry in direction_highlights if entry["paper"]]
+    studies = _resolve([row["slug"] for row in paired + chosen_papers], papers) or recent[:2]
     direction_papers = {}
-    for item in direction_highlights:
-        slug = item["direction"]["slug"]
+    for direction in ordered_directions:
+        slug = direction["slug"]
         related = by_direction.get(slug, [])
         if related:
-            # This is the generic related-reading link on the direction carousel.
-            direction_papers[slug] = item["paper"] or related[0]
+            direction_papers[slug] = direction_highlight(direction, paper_index)["paper"] or related[0]
     return {
-        "directions": selected,
+        "directions": ordered_directions,
+        "papers_by_direction": by_direction,
+        "people_by_direction": _by_direction(_directory_people(people)),
         "featured_project": project,
         "papers": (chosen_papers or recent)[:3],
         "papers_featured": bool(chosen_papers),
@@ -174,9 +214,10 @@ def home_sections(site):
             _number(r["data"].get("order"), 999999), r["slug"]))[:3],
         "recent_papers": recent[:2],
         "direction_highlights": direction_highlights,
+        "selected_studies": studies,
         "direction_papers": direction_papers,
         "news": _news()[:4],
-        "people_by_slug": _by_slug(_rows("people")),
+        "people_by_slug": _by_slug(people),
     }
 
 
@@ -189,19 +230,42 @@ def home():
     return _home(_site())
 
 
-def _research(directions, **context):
-    public_people = _rows("people")
-    return render_template(
-        "pages/research.html", directions=directions,
-        papers_by_direction=_by_direction(_papers()),
-        people_by_direction=_by_direction(_directory_people(public_people)),
-        people_by_slug=_by_slug(public_people),
-        **context)
+def _gallery(site, **context):
+    project = None
+    if slug := site.get("featured_project"):
+        project = localized(store.get_record("projects", slug, public=True))
+    return render_template("pages/gallery.html", site=site, featured_project=project, **context)
 
 
-@bp.get("/research")
-def research():
-    return _research(_directions())
+@bp.get("/gallery/")
+def gallery():
+    return _gallery(_site())
+
+
+@bp.app_template_global()
+def member_contact_links(data):
+    """Classify a member's published contact destinations for the directory and profile."""
+    resources = []
+    if email := email_url(data.get("email")):
+        resources.append(("email", data["email"], email))
+    candidates = [("home", "", data.get("website"))]
+    candidates.extend(("link", item.get("label", ""), item.get("url")) for item in data.get("links", []))
+    seen = set()
+    order = {"email": 0, "scholar": 1, "github": 2, "home": 3, "link": 4}
+    for symbol, label, target in candidates:
+        href = external_url(target)
+        if not href or href.rstrip("/") in seen:
+            continue
+        seen.add(href.rstrip("/"))
+        host = urlsplit(href).hostname.lower()
+        if host in {"github.com", "www.github.com"}:
+            symbol = "github"
+        elif re.fullmatch(r"scholar\.google\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})", host):
+            symbol = "scholar"
+        elif host.endswith(".github.io") or label.casefold() in {"homepage", "website", "personal website", "个人主页", "学术主页"}:
+            symbol = "home"
+        resources.append((symbol, label, href))
+    return sorted(resources, key=lambda entry: order[entry[0]])
 
 
 def _people_group(data):
@@ -265,17 +329,39 @@ def _paper_venue(data):
     return data.get("venue_short") or data.get("venue", "")
 
 
-def _paper_search(source, terms, phrases, tags):
+_VENUE_DISTINCTION = re.compile(
+    r"\s*[(（](oral|spotlight|highlight|best (?:student )?paper|honorable mention)(?: award)?[)）][.。]?\s*$",
+    re.I,
+)
+
+
+@bp.app_template_global()
+def paper_venue_details(record):
+    venue = record["data"].get("venue", "")
+    source = record.get("source_data", record["data"]).get("venue", "")
+    match = _VENUE_DISTINCTION.search(venue) or _VENUE_DISTINCTION.search(source)
+    return _VENUE_DISTINCTION.sub("", venue).strip(), match.group(1).title() if match else ""
+
+
+def _paper_search(source, terms, phrases, tags, people):
     labels = set()
     fields = [str(source.get("year", "")), source.get("doi", "")]
     for data in (source, source.get("i18n", {}).get("en", {})):
         topic = data.get("topic", "")
         labels.update((_paper_venue(data), topic, _PAPER_TOPICS.get(topic, "")))
-        fields.extend((data.get("title", ""), data.get("venue", "")))
+        fields.extend((data.get("title", ""), data.get("display_title", ""), data.get("venue", "")))
+        if distinction := _VENUE_DISTINCTION.search(data.get("venue", "")):
+            labels.add(distinction.group(1))
     if tags and tags.isdisjoint(label.casefold() for label in labels if label):
         return False
     fields.extend(labels)
-    fields.extend(author.get("name", "") for author in source.get("authors", []))
+    for author in source.get("authors", []):
+        fields.append(author.get("name", ""))
+        member = people.get(author.get("member"))
+        if member:
+            profile = member.get("source_data", member["data"])
+            fields.extend((profile.get("name", ""), profile.get("english_name", "")))
+            fields.append(profile.get("i18n", {}).get("en", {}).get("name", ""))
     text = " ".join(fields).casefold()
     return all(term in text for term in terms) and (
         not phrases or any(phrase in text for phrase in phrases))
@@ -297,6 +383,7 @@ def _archive_params(kind):
 
 def _archive(kind, records):
     is_paper = kind == "publications"
+    people = _by_slug(_rows("people")) if is_paper else {}
     params = _archive_params(kind)
     year = params.get("year", "")
     q = params.get("q", "")
@@ -322,7 +409,7 @@ def _archive(kind, records):
         if ((venue and venue != _paper_venue(source).casefold()) or
                 (topic and topic != source.get("topic", "").casefold())):
             return False
-        return not q or _paper_search(source, terms, phrases, tags)
+        return not q or _paper_search(source, terms, phrases, tags, people)
 
     years = sorted({year_of(r) for r in records} - {""}, reverse=True)
     venue_labels, topic_labels = {}, {}
@@ -360,7 +447,7 @@ def _archive(kind, records):
         f"pages/{kind}.html", groups=groups, pager=pager, q=q, year=year, years=years,
         venue=params.get("venue", ""), venues=venues, topic=params.get("topic", ""), topics=topics,
         venue_labels=venue_labels, topic_labels=topic_labels,
-        detail_url=detail_url, people_by_slug=_by_slug(_rows("people")) if is_paper else {})
+        detail_url=detail_url, people_by_slug=people)
 
 
 @bp.get("/publications")
@@ -434,16 +521,25 @@ def _join(records, **context):
     opportunities = [(r, _opportunity_status(r["data"], today)) for r in records
                      if not r["data"].get("advisory")]
     opportunities.sort(key=lambda item: (priorities[item[1]], item[0]["data"].get("title", "")))
-    lead = (localized(store.get_record("people", site["lead_member"], public=True))
-            if site.get("lead_member") else None)
-    return render_template("pages/join.html", site=site, opportunities=opportunities, guides=guides, lead=lead,
-                           is_open=any(state == "开放" for _, state in opportunities),
-                           direction_map=_by_slug(_directions()), **context)
+    return render_template("pages/join.html", site=site, opportunities=opportunities, guides=guides,
+                           is_open=any(state == "开放" for _, state in opportunities), **context)
 
 
 @bp.get("/join")
 def join():
     return _join(_rows("join"))
+
+
+def _join_detail(record, **context):
+    site = _site()
+    status = None if record["data"].get("advisory") else _opportunity_status(record["data"], _lab_date(site))
+    return render_template("pages/join_detail.html", site=site, record=record, status=status,
+                           direction_map=_by_slug(_directions()), **context)
+
+
+@bp.get("/join/<slug>")
+def join_detail(slug):
+    return _join_detail(_detail("join", slug))
 
 
 def render_preview(kind, record):
@@ -454,9 +550,11 @@ def render_preview(kind, record):
     if kind in details:
         return details[kind](record, **context)
     if kind == "site":
+        if request.args.get("section") == "gallery":
+            return _gallery(record["data"], **context)
         return _home(record["data"], **context)
     if kind == "research":
-        return _research([record], **context)
+        return render_template("pages/research.html", **home_sections(_site(), preview_direction=record), **context)
     if kind == "join":
-        return _join([record], **context)
+        return _join_detail(record, **context)
     abort(404)

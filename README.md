@@ -1,6 +1,6 @@
 # 实验室主页
 
-这是北京大学脑启发实验室网站的本机预览。访客可以切换中英文，查成员与论文、读研究解读、看课程与数据集，并从申请指南或联系页找到导师和学校渠道。操作员可以在浏览器中编辑、预览和发布九类内容，并恢复历史版本。本次修订以实验室旧站的公开资料和可操作功能为基线。[旧站功能对照与验收记录](docs/legacy-parity.md)
+这是北京大学脑启发实验室双语网站的本机预览。主导航提供首页、论文、成员、新闻、相册和加入我们六个入口。三个研究方向在首页就地展开，分别连接 WISA、H-MT 和 SNNTracker。来访者可从全站页脚打开地图、到访照片和联系方式。操作员在浏览器中编辑、预览和发布九类内容，日常维护无需重建。[中文首页](http://127.0.0.1:8096/?lang=zh) · [English](http://127.0.0.1:8096/?lang=en) · [旧站功能对照](docs/legacy-parity.md)
 
 ## 余肇飞个人主页
 
@@ -14,23 +14,78 @@
 
 ## 在另一台设备继续开发
 
-用有权访问私有仓库的 GitHub 账号登录 GitHub CLI。在 Windows 上安装 Python 3.12，然后在 PowerShell 执行以下命令。迁移快照包含这次交接时的 137 条内容、317 个编辑版本及旧站原图。
+交接版本为 [migration-v2](https://github.com/ArrebolBlack/yzf_lab_website/releases/tag/migration-v2)。源码、模板、首页录像和余肇飞个人站随 Git 分发。Release 的 SQLite 快照保存 137 条公开内容、358 个编辑版本和 137 条稳定地址映射。旧站素材压缩包包含 190 个图片文件及 1 份许可证。
+
+**1. 获取对应源码。** 在新设备安装 Git、GitHub CLI 和 Python 3.12，用有仓库权限的账号执行 `gh auth login`。在准备存放项目的目录打开 PowerShell。下面的命令适用于全新克隆。如果以后 `main` 有更新，会从本次交接标签建立本地开发分支，保证代码和附件匹配。
 
 ```powershell
-gh repo clone ArrebolBlack/yzf_lab_website
-cd yzf_lab_website
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:YZF_INSTANCE_DIR = Join-Path $PWD 'instance\brain-inspired'
-$bundle = Join-Path $PWD 'instance\migration-v1'
-gh release download migration-v1 --dir $bundle
-.\.venv\Scripts\python.exe manage.py restore (Join-Path $bundle 'content-history.sqlite3') (Join-Path $env:YZF_INSTANCE_DIR 'lab.sqlite3')
-Expand-Archive -LiteralPath (Join-Path $bundle 'legacy-media.zip') -DestinationPath $env:YZF_INSTANCE_DIR
-.\.venv\Scripts\python.exe manage.py init
-.\.venv\Scripts\python.exe manage.py run --port 8096
+$ErrorActionPreference = 'Stop'
+$release = 'migration-v2'
+gh repo clone ArrebolBlack/yzf_lab_website -- --branch main
+if ($LASTEXITCODE -ne 0) { throw '克隆失败，请检查 GitHub 登录状态和当前目录。' }
+Set-Location -LiteralPath yzf_lab_website
+$releaseCommit = git rev-list -n 1 "refs/tags/$release"
+if ($LASTEXITCODE -ne 0 -or !$releaseCommit) { throw "缺少标签 $release" }
+if ((git rev-parse HEAD) -ne $releaseCommit) {
+    git switch -c "restore-$release" $releaseCommit
+    if ($LASTEXITCODE -ne 0) { throw '切换交接版本失败。' }
+}
+
+if (Get-Command py -ErrorAction SilentlyContinue) {
+    py -3.12 -m venv .venv
+} else {
+    python -m venv .venv
+}
+if ($LASTEXITCODE -ne 0) { throw '创建虚拟环境失败。' }
+$pythonExe = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+& $pythonExe -c "import sys; sys.exit(sys.version_info[:2] != (3, 12))"
+if ($LASTEXITCODE -ne 0) { throw '此项目需要 Python 3.12。' }
+& $pythonExe -m pip install -r requirements.txt
+if ($LASTEXITCODE -ne 0) { throw '安装依赖失败。' }
 ```
 
-打开[访客首页](http://127.0.0.1:8096/)或[内容后台](http://127.0.0.1:8096/admin)。新设备的操作员密码由初始化命令生成，保存在 `instance/brain-inspired/preview-account.txt`。迁移附件和 SHA-256 校验值也可从[首次开发交接](https://github.com/ArrebolBlack/yzf_lab_website/releases/tag/migration-v1)下载。后续通过后台发布的修改保存在设备的 SQLite 实例中，下一次交接前请按[备份与还原说明](docs/operations.md)备份当时的实例。
+**2. 恢复内容、编辑历史和素材。** 在同一个 PowerShell 窗口继续。请使用空的实例目录。如果设备已有本站实例，可将下面的 `instance\brain-inspired` 换成新的目录名，保留原有编辑记录。脚本先用本次提交登记的 SHA-256 核验清单，再核验清单中的两个附件。
+
+```powershell
+$env:YZF_INSTANCE_DIR = Join-Path $PWD 'instance\brain-inspired'
+$bundle = Join-Path $PWD "instance\$release"
+if ((Test-Path -LiteralPath $env:YZF_INSTANCE_DIR) -and
+    (Get-ChildItem -LiteralPath $env:YZF_INSTANCE_DIR -Force | Select-Object -First 1)) {
+    throw '目标实例已有文件，请另选空目录。'
+}
+gh release download $release --repo ArrebolBlack/yzf_lab_website --dir $bundle
+if ($LASTEXITCODE -ne 0) { throw '迁移附件下载失败。' }
+
+$manifest = Join-Path $bundle 'SHA256SUMS.txt'
+if ((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne
+    '3DE1EB7281E8E3B27308725A468B2DD164D92C1B1B2021F723C7069C356919B7') {
+    throw 'SHA256SUMS.txt 与本次交接登记的校验值不符。'
+}
+foreach ($line in Get-Content -LiteralPath $manifest) {
+    $expected, $filename = $line.Trim() -split '\s+', 2
+    $file = Join-Path $bundle $filename
+    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) {
+        throw "迁移附件校验失败：$filename"
+    }
+}
+& $pythonExe manage.py restore (Join-Path $bundle 'content-history.sqlite3') (Join-Path $env:YZF_INSTANCE_DIR 'lab.sqlite3')
+if ($LASTEXITCODE -ne 0) { throw '数据库恢复失败。' }
+Expand-Archive -LiteralPath (Join-Path $bundle 'legacy-media.zip') -DestinationPath $env:YZF_INSTANCE_DIR
+& $pythonExe manage.py init
+if ($LASTEXITCODE -ne 0) { throw '初始化操作员失败。' }
+& $pythonExe scripts/prepare_legacy_media.py --verify
+if ($LASTEXITCODE -ne 0) { throw '旧站素材核验失败。' }
+```
+
+**3. 验证并启动。** 本次交接的验收基线为 88 项测试通过、191 个素材文件通过校验。在同一个窗口执行以下命令，然后打开[中文首页](http://127.0.0.1:8096/?lang=zh)、[英文首页](http://127.0.0.1:8096/?lang=en)或[内容后台](http://127.0.0.1:8096/admin)。后台操作员和会话密钥在新设备上生成，首次登录资料位于实例目录的 `preview-account.txt`。
+
+```powershell
+& $pythonExe -m unittest discover -s tests
+if ($LASTEXITCODE -ne 0) { throw '回归测试失败。' }
+& $pythonExe manage.py run --port 8096
+```
+
+以后重新启动，只需在项目根目录设置同一个 `YZF_INSTANCE_DIR`，再运行 `.\.venv\Scripts\python.exe manage.py run --port 8096`。本机后续的后台编辑保存在该实例中，下次交接前请按[备份与还原说明](docs/operations.md)保存最新数据。下面的 `init --legacy` 仅用于从旧站公开资料建库，恢复此版本请使用上面的迁移附件。
 
 ## 从旧站公开资料初始化
 
@@ -58,7 +113,16 @@ $env:YZF_INSTANCE_DIR = (Join-Path $PWD 'instance\brain-inspired')
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
+.\.venv\Scripts\python.exe scripts/prepare_legacy_media.py --verify
 ```
+
+## 常用后台操作
+
+- 在“站点设置 → 实验室信息 → 首页首屏图”选择“北京大学 · 西门”（`pku-campus.webp`）。团队合照单独维护，来访照片及其地点名称在“招募与联系 → 联系页图片”维护。保存站点草稿后，可分别打开“中文相册预览”和“English gallery preview”。发布后打开相册，核对照片与所选数据集的录像。[公开相册](http://127.0.0.1:8096/gallery/)
+- 在论文的会刊全称末尾填写经核实的报告或奖项括注，如 `(Oral)`。在资源栏填写论文实际提供的网址，发布后核对项目网站、代码、数据或 Hugging Face 等入口的图标、文字和目的页。[论文目录](http://127.0.0.1:8096/publications)
+- 在成员的“成员名录简介”填写简短的所属机构、身份或已确认去向。邮箱、Google Scholar、GitHub 和个人主页各有对应图标，按本人已有公开渠道填写。[成员名录](http://127.0.0.1:8096/people)
+- 在“加入与联系”维护申请指南。加入页将博士、博士后、暑期科研分别链接到独立说明。发布后从相应入口打开，核对材料、时限与申请邮箱。[加入我们](http://127.0.0.1:8096/join)
+- 在“招募与联系”维护公开地址、地图和邮箱。访客从页脚点地址打开地图，点“联系与到访”查看办公室和实景照片。更多字段及内容发布步骤见手册。[来访信息](http://127.0.0.1:8096/contact/) · [操作与交接手册](docs/operations.md)
 
 ## 交接与设计资料
 
@@ -68,7 +132,7 @@ $env:YZF_INSTANCE_DIR = (Join-Path $PWD 'instance\brain-inspired')
 | 在后台维护内容、找回账号、备份和恢复 | [操作与交接手册](docs/operations.md) |
 | 定位代码和运行数据，评估迁移与正式托管 | [实现架构](docs/architecture.md) |
 | 查阅产品边界、页面行为和验收用例 | [需求与设计](docs/requirements-and-design.md) |
-| 为首页视觉、栏目和内页选择参照 | [当前采用的 12 个设计参考](docs/design-references.md) |
+| 核对校园首图、各栏目的指定参照和图片来源 | [当前设计参考与素材来源](docs/design-references.md) |
 | 查阅早期同行调研 | [设计参考目录](docs/reference-catalog.md) · [参考站逐站目录](docs/reference-sites.md) · [首页调研报告](docs/lab-homepage-benchmark.md) |
 | 查看首页盲评、科研文案依据与本轮取舍 | [首页评审与实测](docs/editorial-review.md) |
 | 继续在本仓库开发 | [项目协作说明](AGENTS.md) |

@@ -117,9 +117,9 @@ class DirectionHighlightsTest(unittest.TestCase):
                 ("en", "Paper authors with lab profiles", "A. Graduate (alum)", "C. Faculty (affiliated faculty)",
                  "Researchers", "Related publications")):
             with self.subTest(language=language):
-                page = self.visitor.get("/research?lang=" + language).get_data(as_text=True)
-                section = page.split('id="retina"', 1)[1].split("</article>", 1)[0]
-                header = section.split("</header>", 1)[0]
+                page = self.visitor.get("/?lang=" + language).get_data(as_text=True)
+                section = page.split('id="area-retina"', 1)[1].split("</article>", 1)[0]
+                header = section.split(researchers, 1)[0]
                 self.assertLess(header.index(label), header.index(faculty))
                 self.assertLess(header.index(faculty), header.index(graduate))
                 self.assertIn("/people/faculty", header)
@@ -132,16 +132,16 @@ class DirectionHighlightsTest(unittest.TestCase):
                 self.assertEqual(page.count(label), 1)
 
         store.save_record("people", "alum", {**alum, "name": "Unpublished edit"}, "draft", 1)
-        self.assertNotIn("Unpublished edit", self.visitor.get("/research").get_data(as_text=True))
+        self.assertNotIn("Unpublished edit", self.visitor.get("/").get_data(as_text=True))
         store.save_record("people", "alum", {}, "withdraw", 2)
         store.save_record("people", "faculty", {}, "withdraw", 1)
-        page = self.visitor.get("/research?lang=zh").get_data(as_text=True)
+        page = self.visitor.get("/?lang=zh").get_data(as_text=True)
         self.assertNotIn("有站内档案的论文作者", page)
         self.assertNotIn("/people/alum", page)
         self.assertNotIn("/people/faculty", page)
         self.assertIn("/publications/chosen", page)
         store.save_record("publications", "chosen", {}, "withdraw", 1)
-        self.assertNotIn("/publications/chosen", self.visitor.get("/research").get_data(as_text=True))
+        self.assertNotIn("/publications/chosen", self.visitor.get("/").get_data(as_text=True))
 
     def test_direction_publish_cannot_select_a_paper_only_related_in_its_draft(self):
         store.save_record("publications", "chosen", {**self.paper, "directions": ["camera"]}, "publish", 0)

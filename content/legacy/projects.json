@@ -414,7 +414,7 @@
       "sample_video": "/static/imagery/recvidar-car.mp4",
       "sample_poster": "/static/imagery/recvidar-car-poster.webp",
       "sample_frames": [34, 67, 134],
-      "sample_caption": "一辆汽车以约 100 公里/小时驶过固定脉冲相机。重建画面取自北京大学 PKU-Spike-High-Speed 数据集（2019）。",
+      "sample_caption": "车速约 100 km/h\n固定脉冲相机记录的车辆重建录像。北京大学，2019 年。",
       "links": [
         {
           "label": "北京大学数据集发布页与使用许可",
@@ -477,7 +477,7 @@
         "en": {
           "summary": "A stationary spike camera recorded passing vehicles and rapidly rotating objects. A second set of recordings shows forests, railway tracks and a viaduct as seen from a moving train.",
           "body": "The camera records binary spikes on a 400 × 250 pixel array. In their ICCV 2021 paper, Zhao et al. used high-speed scenes from this dataset to evaluate a method for reconstructing high-resolution images from spike streams. The National Engineering Laboratory for Video Technology and the Institute of Digital Media at Peking University hold the copyright. The data are available for academic use only.",
-          "sample_caption": "A car passes a fixed spike camera at about 100 km/h. Reconstruction from PKU-Spike-High-Speed (Peking University, 2019).",
+          "sample_caption": "Vehicle speed: approximately 100 km/h\nReconstruction from a fixed spike camera. Peking University, 2019.",
           "links": [
             {
               "label": "Dataset and terms of use at Peking University",

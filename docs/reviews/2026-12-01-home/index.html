@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>首页改前与改后 · 北京大学脑启发实验室</title>
+  <style>
+    :root { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #191b22; background: #fff; }
+    * { box-sizing: border-box; }
+    body { max-width: 1720px; margin: 0 auto; padding: 48px clamp(14px, 3vw, 56px) 56px; }
+    header { border-bottom: 1px solid #b9bcc7; padding-bottom: 16px; }
+    h1 { margin: 0 0 16px; font-size: clamp(25px, 2.8vw, 38px); line-height: 1.25; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    a { color: #273ea5; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #273ea5; outline-offset: 2px; }
+    section { padding-top: 32px; scroll-margin-top: 8px; }
+    h2 { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: 0 0 14px; font-size: 21px; }
+    h2 small { color: #555c6b; font-size: 14px; font-weight: 400; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .mobile { max-width: 798px; }
+    figure { margin: 0; min-width: 0; }
+    figcaption { margin-bottom: 7px; font-size: 15px; font-weight: 600; }
+    figure a { display: block; }
+    img { display: block; width: 100%; height: auto; outline: 1px solid #ced1db; outline-offset: -1px; }
+    @media (max-width: 620px) {
+      body { padding-top: 24px; }
+      .pair { grid-template-columns: 1fr; gap: 16px; }
+      .mobile { max-width: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>首页改前与改后</h1>
+    <nav aria-label="选择对比截图">
+      <a href="#zh-desktop">中文桌面</a>
+      <a href="#zh-mobile">中文手机</a>
+      <a href="#en-desktop">英文桌面</a>
+      <a href="#en-mobile">英文手机</a>
+    </nav>
+  </header>
+  <main>
+    <section id="zh-desktop" aria-labelledby="zh-desktop-title">
+      <h2 id="zh-desktop-title">中文桌面<small>1440 × 900</small></h2>
+      <div class="pair">
+        <figure>
+          <figcaption>改前</figcaption>
+          <a href="before/zh-desktop.png" aria-label="查看中文桌面改前原图"><img src="before/zh-desktop.png" width="1440" height="900" alt="中文桌面改前的首页首屏"></a>
+        </figure>
+        <figure>
+          <figcaption>改后</figcaption>
+          <a href="after/zh-desktop.png" aria-label="查看中文桌面改后原图"><img src="after/zh-desktop.png" width="1440" height="900" alt="中文桌面改后的首页首屏"></a>
+        </figure>
+      </div>
+    </section>
+    <section id="zh-mobile" aria-labelledby="zh-mobile-title">
+      <h2 id="zh-mobile-title">中文手机<small>390 × 844</small></h2>
+      <div class="pair mobile">
+        <figure>
+          <figcaption>改前</figcaption>
+          <a href="before/zh-mobile.png" aria-label="查看中文手机改前原图"><img src="before/zh-mobile.png" width="390" height="844" alt="中文手机改前的首页首屏"></a>
+        </figure>
+        <figure>
+          <figcaption>改后</figcaption>
+          <a href="after/zh-mobile.png" aria-label="查看中文手机改后原图"><img src="after/zh-mobile.png" width="390" height="844" alt="中文手机改后的首页首屏"></a>
+        </figure>
+      </div>
+    </section>
+    <section id="en-desktop" aria-labelledby="en-desktop-title">
+      <h2 id="en-desktop-title">英文桌面<small>1440 × 900</small></h2>
+      <div class="pair">
+        <figure>
+          <figcaption>改前</figcaption>
+          <a href="before/en-desktop.png" aria-label="查看英文桌面改前原图"><img src="before/en-desktop.png" width="1440" height="900" alt="英文桌面改前的首页首屏"></a>
+        </figure>
+        <figure>
+          <figcaption>改后</figcaption>
+          <a href="after/en-desktop.png" aria-label="查看英文桌面改后原图"><img src="after/en-desktop.png" width="1440" height="900" alt="英文桌面改后的首页首屏"></a>
+        </figure>
+      </div>
+    </section>
+    <section id="en-mobile" aria-labelledby="en-mobile-title">
+      <h2 id="en-mobile-title">英文手机<small>390 × 844</small></h2>
+      <div class="pair mobile">
+        <figure>
+          <figcaption>改前</figcaption>
+          <a href="before/en-mobile.png" aria-label="查看英文手机改前原图"><img src="before/en-mobile.png" width="390" height="844" alt="英文手机改前的首页首屏"></a>
+        </figure>
+        <figure>
+          <figcaption>改后</figcaption>
+          <a href="after/en-mobile.png" aria-label="查看英文手机改后原图"><img src="after/en-mobile.png" width="390" height="844" alt="英文手机改后的首页首屏"></a>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

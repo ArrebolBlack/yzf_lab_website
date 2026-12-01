@@ -1,0 +1,11 @@
+{% set doctoral_faq = {
+  'body': ('how-do-you-assess-phd-applications', '博士申请如何评估？', 'How are doctoral applications assessed?'),
+  'interests': ('what-are-your-current-research-priority-areas', '可以研究哪些问题？', 'Which research topics can I explore?'),
+  'url': ('where-to-check-your-admission-files-and-policy', '在哪里查询招生政策？', 'Where can I find admissions policies?'),
+  'timing': ('when-should-i-submit-my-application', '什么时候准备申请？', 'When should I prepare my application?'),
+  'materials': ('how-should-i-structure-my-research-statement', '研究陈述应写些什么？', 'What belongs in my research statement?')
+} %}
+
+{% macro status_label(status) -%}
+  <span class="status{% if status == '开放' %} open{% endif %}">{{ tr(status, {'开放': 'Open', '即将开放': 'Upcoming', '已截止': 'Closed'}[status]) }}</span>
+{%- endmacro %}

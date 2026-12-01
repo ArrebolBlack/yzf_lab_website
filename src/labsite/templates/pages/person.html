@@ -1,7 +1,11 @@
 {% extends 'pages/layout.html' %}
-{% from 'pages/person_fields.html' import portrait, position, facts with context %}
+{% from 'pages/person_fields.html' import portrait, position, facts, profile_resource with context %}
 
 {% block title %}{{ record.data.name or tr('未命名成员', 'Unnamed member') }} · {{ site.name }}{% endblock %}
+{% block head %}{{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='lab-directory.css') }}">
+  <script src="{{ url_for('static', filename='portraits.js') }}" defer></script>
+{% endblock %}
 {% block description %}{{ record.data.bio|default('', true)|truncate(150) or ((record.data.name or '') ~ ' · ' ~ site.name) }}{% endblock %}
 
 {% block page_content %}
@@ -21,20 +25,20 @@
         {% if member.english_name and member.english_name != member.name %}<p class="intro" lang="en">{{ member.english_name }}</p>{% endif %}
       </div>
       <div class="profile-access">
-        {% set email = email_url(member.email) %}
-        {% set website = external_url(member.website) %}
         <div class="resource-links" role="group" aria-label="{{ tr('联系方式与论文', 'Contact and publications') }}">
-          {% if email %}<a href="{{ email }}">{{ member.email }}</a>
-          {% else %}<a href="{{ url_for('community.contact') }}">{{ tr('联系实验室', 'Contact the lab') }}</a>{% endif %}
-          {% if website %}<a href="{{ website }}">{{ tr('个人主页', 'Personal website') }} <span aria-hidden="true">↗</span></a>{% endif %}
-          {% for link in (member.links or [])|unique(attribute='url', case_sensitive=true) if external_url(link.url) and external_url(link.url) != website %}
-            <a href="{{ external_url(link.url) }}">{{ link.label }} <span aria-hidden="true">↗</span></a>
-          {% endfor %}
+          {% for symbol, label, href in member_contact_links(member) %}{{ profile_resource(symbol, label, href) }}{% endfor %}
+          {% if not email_url(member.email) %}<a href="{{ url_for('community.contact') }}">{{ tr('联系实验室', 'Contact the lab') }}</a>{% endif %}
           {% if related_papers %}<a href="#publications">{{ tr('相关论文', 'Publications') }} <span aria-hidden="true">↓</span></a>{% endif %}
         </div>
         {% if member.contact_note %}<p class="meta">{{ member.contact_note }}</p>{% endif %}
       </div>
     </header>
+    {% if is_preview and member.directory_note %}
+      <section>
+        <h2 class="subheading">{{ tr('成员名录简介', 'Directory listing') }}</h2>
+        {% for line in member.directory_note.splitlines() if line|trim %}<p>{{ line }}</p>{% endfor %}
+      </section>
+    {% endif %}
     {% if member.bio %}
       <section id="biography">
         <h2 class="subheading">{{ tr('个人简介', 'Biography') }}</h2>
@@ -48,7 +52,7 @@
         {% if resolved_directions %}
           <div class="resource-links">
             {% for direction in resolved_directions %}
-              <a href="{{ url_for('web.research', _anchor=direction.slug) }}">{{ direction.data.title }}</a>
+              <a href="{{ url_for('web.home', _anchor='area-' ~ direction.slug) }}">{{ direction.data.title }}</a>
             {% endfor %}
           </div>
         {% endif %}

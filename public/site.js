@@ -73,17 +73,19 @@
     const dots = Array.from(controls.querySelectorAll('[data-slide-index]'));
     const play = controls.querySelector('[data-play]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = window.matchMedia('(max-width: 760px)');
+    const showTogether = () => gallery.hasAttribute('data-mobile-overview') && !compact.matches;
     let playing = !reducedMotion.matches;
     let index = 0;
     let timer;
     function show(target) {
       index = (target + slides.length) % slides.length;
-      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      slides.forEach((slide, i) => { slide.hidden = !showTogether() && i !== index; });
       dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
     }
     function schedule() {
       clearTimeout(timer);
-      if (playing && !document.hidden && !gallery.matches(':hover, :focus-within')) {
+      if (playing && !showTogether() && !document.hidden && !gallery.matches(':hover, :focus-within')) {
         timer = setTimeout(() => { show(index + 1); schedule(); }, 8000);
       }
     }
@@ -126,15 +128,48 @@
     gallery.addEventListener('focusout', () => requestAnimationFrame(schedule));
     document.addEventListener('visibilitychange', schedule);
     reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches));
-    show(0);
-    controls.hidden = false;
-    gallery.classList.add('has-slides');
+    function syncLayout() {
+      controls.hidden = showTogether();
+      gallery.classList.toggle('has-slides', !showTogether());
+      show(index);
+      schedule();
+    }
+    compact.addEventListener('change', syncLayout);
+    syncLayout();
     setPlaying(playing);
+    if (gallery.hasAttribute('data-mobile-overview')) {
+      function showLinkedArea() {
+        const linked = slides.findIndex(slide => '#' + slide.id === location.hash);
+        if (linked === -1) return;
+        show(linked);
+        setPlaying(false);
+        slides[linked].scrollIntoView();
+      }
+      showLinkedArea();
+      window.addEventListener('hashchange', showLinkedArea);
+      gallery.addEventListener('toggle', event => {
+        if (event.target.matches('details[open]')) setPlaying(false);
+      }, true);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const current = new URL(location.href);
+    if (current.pathname.endsWith('/') && current.searchParams.getAll('from').includes('research')) {
+      const legacyArea = document.getElementById('area-' + current.hash.slice(1));
+      current.hash = legacyArea?.id || 'research-areas';
+      current.searchParams.delete('from', 'research');
+      history.replaceState(history.state, '', current);
+      document.getElementById(current.hash.slice(1))?.scrollIntoView();
+    }
     const header = document.querySelector('[data-site-header]');
     if (header) initHeader(header);
     document.querySelectorAll('[data-carousel]').forEach(initGallery);
+    function revealNotes() {
+      const notes = document.querySelector('#recent-work > details');
+      if (notes && location.hash === '#recent-work') notes.open = true;
+    }
+    revealNotes();
+    window.addEventListener('hashchange', revealNotes);
   });
 })();

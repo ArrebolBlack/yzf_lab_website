@@ -14,6 +14,7 @@ from .store import get_db
 bp = Blueprint("media", __name__)
 
 STOCK = (
+    ("pku-campus", "北京大学 · 西门", "北京大学西门的校名匾额与彩绘檐梁。"),
     ("hero", "首页 · 山脊点云", "青白色扫描点描绘相邻山峰与前景坡面。"),
     ("perception", "感知 · 环面点云", "青绿色点云构成带有褶皱的三维环面。"),
     ("learning", "学习 · 流形轨迹", "三组蓝白轨迹沿折叠曲面交错展开。"),

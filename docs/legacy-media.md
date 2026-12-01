@@ -38,7 +38,7 @@ $env:YZF_INSTANCE_DIR = Join-Path $PWD 'instance\brain-inspired'
 
 ## recVidarReal2019 汽车序列
 
-首页影片与三帧样图取自实验室公开的汽车重建动画。原动画每帧 20 毫秒，有 199 个可完整解码的帧，末尾另有一帧损坏。影片按原演示的速度播放这 199 帧，时长 3.98 秒，封面为第 34 帧，与展开后的第一幅画面一致。“采样帧与数据集”中的三图依次为第 34、67、134 帧。帧号从 1 开始，表示重建演示的画面序号。准备好镜像后，运行 `python scripts/render_recvidar_sample.py` 生成三帧图。安装 FFmpeg 后运行 `python scripts/render_recvidar_video.py` 生成影片和封面。[原动画](https://brain-inspired-lab.github.io/images/dataset_image/car-100kmh.gif) · [三帧图脚本](../scripts/render_recvidar_sample.py) · [影片与封面脚本](../scripts/render_recvidar_video.py)
+首页影片与三帧样图取自实验室公开的汽车重建动画。原动画每帧 20 毫秒，有 199 个可完整解码的帧，末尾另有一帧损坏。影片按原演示的速度播放这 199 帧，时长 3.98 秒。原始脉冲序列长 0.2 秒，见[发布方序列表](https://www.pkuml.org/resources/pku-spike-high-speed.html)。封面选用第 67 帧，可见车门上的数字标记，与展开后的第二幅画面一致。“查看采样帧”中的三图依次为第 34、67、134 帧。帧号从 1 开始，表示重建演示的画面序号。准备好镜像后，运行 `python scripts/render_recvidar_sample.py` 生成三帧图。安装 FFmpeg 后运行 `python scripts/render_recvidar_video.py` 生成影片和封面。[原动画](https://brain-inspired-lab.github.io/images/dataset_image/car-100kmh.gif) · [三帧图脚本](../scripts/render_recvidar_sample.py) · [影片与封面脚本](../scripts/render_recvidar_video.py)
 
 数据版权归北京大学视频技术国家工程实验室与数字媒体研究所所有，仅供学术用途。发布方要求使用数据的论文引用 Lin Zhu、Siwei Dong、Tiejun Huang 和 Yonghong Tian 的 *A retina-inspired sampling method for visual texture reconstruction*（ICME 2019）。[数据集与许可](https://www.pkuml.org/resources/pku-spike-high-speed.html)
 
