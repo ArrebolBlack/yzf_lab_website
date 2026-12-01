@@ -1,4 +1,3 @@
-from collections import defaultdict
 from datetime import datetime, timezone
 from io import BytesIO
 from itertools import groupby
@@ -159,14 +158,6 @@ def _resolve(slugs, records):
     return [index[slug] for slug in dict.fromkeys(slugs or []) if slug in index]
 
 
-def _by_direction(records):
-    result = defaultdict(list)
-    for record in records:
-        for slug in dict.fromkeys(record["data"].get("directions", [])):
-            result[slug].append(record)
-    return result
-
-
 def direction_highlight(direction, public_papers_by_slug):
     paper = public_papers_by_slug.get(direction["data"].get("representative_paper"))
     if paper and direction["slug"] not in paper["data"].get("directions", []):
@@ -174,14 +165,11 @@ def direction_highlight(direction, public_papers_by_slug):
     return {"direction": direction, "paper": paper}
 
 
-def home_sections(site, preview_direction=None):
+def home_sections(site):
     """Select the same public content for the homepage and the editor's impact report."""
     directions = _directions()
     papers = _papers()
     selected = (_resolve(site.get("featured_directions"), directions) or directions)[:3]
-    if preview_direction:
-        selected = [preview_direction]
-        directions = selected
     primary_slugs = {row["slug"] for row in selected}
     ordered_directions = selected + [row for row in directions if row["slug"] not in primary_slugs]
     people = _rows("people")
@@ -192,30 +180,17 @@ def home_sections(site, preview_direction=None):
                      if (r["data"].get("contribution") or "").strip()]
     recent = sorted(papers, key=lambda r: (
         _number(r["data"].get("year")), r.get("published_at") or ""), reverse=True)
-    by_direction = _by_direction(papers)
     paper_index = _by_slug(papers)
     direction_highlights = [direction_highlight(direction, paper_index) for direction in selected]
     paired = [entry["paper"] for entry in direction_highlights if entry["paper"]]
     studies = _resolve([row["slug"] for row in paired + chosen_papers], papers) or recent[:2]
-    direction_papers = {}
-    for direction in ordered_directions:
-        slug = direction["slug"]
-        related = by_direction.get(slug, [])
-        if related:
-            direction_papers[slug] = direction_highlight(direction, paper_index)["paper"] or related[0]
     return {
         "directions": ordered_directions,
-        "papers_by_direction": by_direction,
-        "people_by_direction": _by_direction(_directory_people(people)),
         "featured_project": project,
-        "papers": (chosen_papers or recent)[:3],
-        "papers_featured": bool(chosen_papers),
         "recent_work": sorted(_rows("work"), key=lambda r: (
             _number(r["data"].get("order"), 999999), r["slug"]))[:3],
-        "recent_papers": recent[:2],
         "direction_highlights": direction_highlights,
         "selected_studies": studies,
-        "direction_papers": direction_papers,
         "news": _news()[:4],
         "people_by_slug": _by_slug(people),
     }
@@ -554,7 +529,13 @@ def render_preview(kind, record):
             return _gallery(record["data"], **context)
         return _home(record["data"], **context)
     if kind == "research":
-        return render_template("pages/research.html", **home_sections(_site(), preview_direction=record), **context)
+        slug = record["slug"]
+        people = _rows("people")
+        members = [p for p in _directory_people(people) if slug in p["data"].get("directions", [])]
+        papers = [p for p in _papers() if slug in p["data"].get("directions", [])]
+        paper = _by_slug(papers).get(record["data"].get("representative_paper"), papers[0] if papers else None)
+        return render_template("pages/research.html", record=record, members=members, papers=papers,
+                               people_by_slug=_by_slug(people), paper=paper, **context)
     if kind == "join":
         return _join_detail(record, **context)
     abort(404)

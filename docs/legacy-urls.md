@@ -18,7 +18,7 @@
 | `/apply/`、`/recruitment` | `/join` | 选择博士、博士后或暑期学校后进入 `/join/{指南标识}`。原申请类别及博士问答的片段书签可定位到相应指南 |
 | `/news/` | `/news` | 新闻归档 |
 
-双语相册 `/gallery/` 可从首页和主导航进入。照片和研究录像的页内地址分别为 `/gallery/#photos`、`/gallery/#recordings`。旧站的联系书签仍到达 `/contact/`。各页页脚提供可打开地图的办公地址和联系页入口。
+双语相册 `/gallery/` 可从首页和主导航进入。照片和研究录像的页内地址分别为 `/gallery/#photos`、`/gallery/#recordings`。旧站的联系书签仍到达 `/contact/`。页脚的简写地址和联系入口都指向 `/contact/`，完整地址、地图和来访照片在该页查看。课程书签继续指向 `/education/`。
 
 原站实际提供过的目录地址均接受无末尾斜杠和 `/index.html` 写法。Jekyll 生成的无扩展名跳转文件也接受原站提供过的 `.html` 写法。成员名录以外另有黄铁军的档案，由成员简介链接进入。原论文题名直接链接论文资源，单篇本地详情使用新版论文地址。[原团队目录](https://brain-inspired-lab.github.io/team/) · [黄铁军档案](https://brain-inspired-lab.github.io/members/tiejun-huang.html) · [原论文库](https://brain-inspired-lab.github.io/papers/)
 

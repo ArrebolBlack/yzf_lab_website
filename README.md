@@ -1,6 +1,6 @@
 # 实验室主页
 
-这是北京大学脑启发实验室双语网站的本机预览。主导航提供首页、论文、成员、新闻、相册和加入我们六个入口。三个研究方向在首页就地展开，分别连接 WISA、H-MT 和 SNNTracker。来访者可从全站页脚打开地图、到访照片和联系方式。操作员在浏览器中编辑、预览和发布九类内容，日常维护无需重建。[中文首页](http://127.0.0.1:8096/?lang=zh) · [English](http://127.0.0.1:8096/?lang=en) · [旧站功能对照](docs/legacy-parity.md)
+这是北京大学脑启发实验室双语网站的本机预览。主导航提供首页、论文、成员、新闻、相册和加入我们六个入口。首页以图文介绍三个研究方向。下方“代表成果”展示精选论文，可点“全部论文”进入论文库。来访者可从页脚的简写地址进入联系页，查看完整地址、地图和到访照片。操作员在浏览器中编辑、预览和发布九类内容，日常维护无需重建。[中文首页](http://127.0.0.1:8096/?lang=zh) · [English](http://127.0.0.1:8096/?lang=en) · [旧站功能对照](docs/legacy-parity.md)
 
 ## 余肇飞个人主页
 
@@ -14,7 +14,7 @@
 
 ## 在另一台设备继续开发
 
-实验室网站在 `main` 上继续开发。新设备从 `main` 获取页面、样式和首页录像，再从 [migration-v2](https://github.com/ArrebolBlack/yzf_lab_website/releases/tag/migration-v2) 下载内容库与旧站素材。SQLite 快照保存 137 条公开内容、358 个编辑版本和 137 条稳定地址映射。素材包包含 190 个图片文件及 1 份许可证。
+实验室网站在 `main` 上继续开发。新设备从 `main` 获取页面、样式和首页录像，再从 [migration-v3](https://github.com/ArrebolBlack/yzf_lab_website/releases/tag/migration-v3) 下载内容库与旧站素材。SQLite 快照保存 137 条公开内容、361 个编辑版本和 137 条稳定地址映射。素材包包含 190 个图片文件及 1 份许可证。
 
 **1. 克隆主线。** 在新设备安装 Git、GitHub CLI 和 Python 3.12，用有仓库权限的账号执行 `gh auth login`。在准备存放项目的目录打开 PowerShell。以下命令会检出并跟踪远端 `main`。后两步在同一个窗口执行。
 
@@ -40,7 +40,7 @@ if ($LASTEXITCODE -ne 0) { throw '安装依赖失败。' }
 **2. 恢复内容、编辑历史和素材。** 请使用空的实例目录。如果设备已有本站实例，可将下面的 `instance\brain-inspired` 换成新的目录名，保留原有编辑记录。脚本先核验迁移包的 SHA-256 清单，再核验清单中的两个附件。
 
 ```powershell
-$release = 'migration-v2'
+$release = 'migration-v3'
 $env:YZF_INSTANCE_DIR = Join-Path $PWD 'instance\brain-inspired'
 $bundle = Join-Path $PWD "instance\$release"
 if ((Test-Path -LiteralPath $env:YZF_INSTANCE_DIR) -and
@@ -52,7 +52,7 @@ if ($LASTEXITCODE -ne 0) { throw '迁移附件下载失败。' }
 
 $manifest = Join-Path $bundle 'SHA256SUMS.txt'
 if ((Get-FileHash -LiteralPath $manifest -Algorithm SHA256).Hash -ne
-    '3DE1EB7281E8E3B27308725A468B2DD164D92C1B1B2021F723C7069C356919B7') {
+    'FB9E425B9A12F756C0F3E4B2085C66F641086910FDDA7CE2DF52A7E40DD9ABDA') {
     throw 'SHA256SUMS.txt 与本次交接登记的校验值不符。'
 }
 foreach ($line in Get-Content -LiteralPath $manifest) {
@@ -71,7 +71,7 @@ if ($LASTEXITCODE -ne 0) { throw '初始化操作员失败。' }
 if ($LASTEXITCODE -ne 0) { throw '旧站素材核验失败。' }
 ```
 
-**3. 验证并启动。** 本次交接的验收基线为 88 项测试通过、191 个素材文件通过校验。在同一个窗口执行以下命令，然后打开[中文首页](http://127.0.0.1:8096/?lang=zh)、[英文首页](http://127.0.0.1:8096/?lang=en)或[内容后台](http://127.0.0.1:8096/admin)。后台操作员和会话密钥在新设备上生成，首次登录资料位于实例目录的 `preview-account.txt`。
+**3. 验证并启动。** 本次交接的验收基线为 89 项测试通过、191 个素材文件通过校验。在同一个窗口执行以下命令，然后打开[中文首页](http://127.0.0.1:8096/?lang=zh)、[英文首页](http://127.0.0.1:8096/?lang=en)或[内容后台](http://127.0.0.1:8096/admin)。后台操作员和会话密钥在新设备上生成，首次登录资料位于实例目录的 `preview-account.txt`。
 
 ```powershell
 & $pythonExe -m unittest discover -s tests
@@ -79,7 +79,13 @@ if ($LASTEXITCODE -ne 0) { throw '回归测试失败。' }
 & $pythonExe manage.py run --port 8096
 ```
 
-打开首页，检查“研究方向”与“代表成果”之间以留白过渡。校园照片右下角的摄影署名和 CC BY-SA 许可链接应以白字直接叠在照片上。以后在干净的 `main` 工作区执行 `git pull --ff-only origin main` 即可获取页面更新，继续使用已恢复的实例。
+恢复后，打开中英文首页核对以下三处。
+
+- 校园首图在实验室名称下仅显示一句主旨，中文为“理解生物视觉，启发机器智能”，英文为“Understanding Biological Vision to Advance Machine Intelligence”。照片右下角的署名直接叠在图上。
+- “研究方向”展示三组配图、标题和简介。往下到“代表成果”可以打开论文。
+- 页脚左栏依次显示“北京大学”“人工智能研究院”“理科二号楼 2728 室”。英文短地址为“Room 2728, Science Building 2”。点短地址进入联系页，查看完整地址和地图。
+
+以后在干净的 `main` 工作区执行 `git pull --ff-only origin main` 即可获取页面更新，继续使用已恢复的实例。
 
 以后重新启动，只需在项目根目录设置同一个 `YZF_INSTANCE_DIR`，再运行 `.\.venv\Scripts\python.exe manage.py run --port 8096`。本机后续的后台编辑保存在该实例中，下次交接前请按[备份与还原说明](docs/operations.md)保存最新数据。下面的 `init --legacy` 仅用于从旧站公开资料建库，恢复此版本请使用上面的迁移附件。
 
@@ -118,7 +124,7 @@ $env:YZF_INSTANCE_DIR = (Join-Path $PWD 'instance\brain-inspired')
 - 在论文的会刊全称末尾填写经核实的报告或奖项括注，如 `(Oral)`。在资源栏填写论文实际提供的网址，发布后核对项目网站、代码、数据或 Hugging Face 等入口的图标、文字和目的页。[论文目录](http://127.0.0.1:8096/publications)
 - 在成员的“成员名录简介”填写简短的所属机构、身份或已确认去向。邮箱、Google Scholar、GitHub 和个人主页各有对应图标，按本人已有公开渠道填写。[成员名录](http://127.0.0.1:8096/people)
 - 在“加入与联系”维护申请指南。加入页将博士、博士后、暑期科研分别链接到独立说明。发布后从相应入口打开，核对材料、时限与申请邮箱。[加入我们](http://127.0.0.1:8096/join)
-- 在“招募与联系”维护公开地址、地图和邮箱。访客从页脚点地址打开地图，点“联系与到访”查看办公室和实景照片。更多字段及内容发布步骤见手册。[来访信息](http://127.0.0.1:8096/contact/) · [操作与交接手册](docs/operations.md)
+- 在站点设置中填写可选的中英文“页脚短地址”，在“招募与联系”维护完整地址、地图和邮箱。页脚的简写地址和联系入口均通往联系页。更多字段及内容发布步骤见手册。[来访信息](http://127.0.0.1:8096/contact/) · [操作与交接手册](docs/operations.md)
 
 ## 交接与设计资料
 

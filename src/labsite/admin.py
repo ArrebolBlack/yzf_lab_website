@@ -116,13 +116,13 @@ GROUPS = {
         ("方向介绍", [
             field("title", "方向名称", required=True), field("english_title", "英文名称"),
             field("short_title", "方向简称", help="用于首页方向卡，可留空以显示完整名称。"),
-            field("summary", "研究问题", "textarea", required=True, wide=True),
+            field("summary", "研究问题", "textarea", required=True, wide=True, help="显示在首页方向名称下方。"),
             field("body", "研究说明", "textarea", required=True, wide=True),
         ]),
         ("展示与资源", [
             field("order", "展示顺序", "number", help="数值小的方向排在前面。"),
             field("representative_paper", "该方向的代表论文", "reference", kind="publications", wide=True,
-                  help="先在论文的“资源与研究方向”中勾选这个方向。访客可看到已公开且仍属于本方向的所选论文。"),
+                  help="先在论文中勾选这个方向。方向入选首页时，这篇已公开的论文会列入“代表成果”。"),
             field("image", "配图", "media", wide=True), field("links", "相关项目", "links", wide=True),
             field("image_url", "配图网址", "image_address", wide=True),
             field("image_alt", "配图替代文本", wide=True),
@@ -189,7 +189,7 @@ GROUPS = {
         ("实验室信息", [
             field("name", "实验室名称", required=True), field("english_name", "英文名称"),
             field("unit", "所属单位", required=True), field("unit_url", "单位官网", "url"),
-            field("headline", "研究主张", "textarea", required=True, wide=True, help="用简短的话说明研究主题。北大校园首图在实验室名称下显示这行文字。"),
+            field("headline", "研究主张", "textarea", required=True, wide=True, help="用一句话写明实验室研究什么、希望实现什么。校园首图在实验室名称下显示这句话。"),
             field("intro", "实验室简介", "textarea", required=True, wide=True),
             field("hero_image", "首页首屏图", "media", wide=True), field("hero_caption", "首屏图说明", wide=True),
             field("team_intro", "团队介绍", "textarea", wide=True), field("team_photo_url", "团队合照网址", "image_address"),
@@ -208,6 +208,7 @@ GROUPS = {
             field("join_intro", "招募总说明", "textarea", wide=True), field("email", "公开联系邮箱", "email", required=True),
             field("timezone", "实验室时区", required=True, help="例如 Asia/Shanghai。"),
             field("address", "公开地址", wide=True), field("map_url", "地图链接", "url", wide=True),
+            field("footer_address", "页脚短地址", wide=True, help="可只填写楼名和房间号。留空时，页脚显示公开地址。"),
             field("contact_links", "联系与社交链接", "links"), field("contact_photos", "联系页图片", "links"),
             field("footer_email", "页脚邮箱", "email"), field("footer_links", "页脚链接", "links"),
             field("funders", "资助机构", "funders"),
@@ -469,11 +470,6 @@ def public_locations(kind, record):
         links.append(("近期工作列表", "/recent-work/"))
     if kind == "courses":
         links.append(("课程列表", "/education/"))
-    if kind in {"people", "publications"}:
-        for key in data.get("directions", []):
-            direction = store.get_record("research", key, public=True)
-            if direction:
-                links.append((record_title(direction), public_path("research", key)))
     if kind == "publications":
         for key in dict.fromkeys(a.get("member") for a in data.get("authors", [])):
             person = store.get_record("people", key, public=True) if key else None
@@ -505,11 +501,7 @@ def public_locations(kind, record):
     if kind in {"research", "publications", "news", "work"}:
         site = store.get_record("site", "lab", public=True)
         home = home_sections(site["data"] if site else {})
-        paired_papers = [item["paper"] for item in home["direction_highlights"] if item["paper"]]
-        papers = home["papers"] if home["papers_featured"] else []
-        if not papers and not paired_papers:
-            papers = home["recent_papers"] or home["papers"]
-        shown = {"publications": list(papers) + list(home["direction_papers"].values()) + paired_papers,
+        shown = {"publications": home["selected_studies"],
                  "research": home["directions"], "news": home["news"], "work": home["recent_work"]}
         if any(item["slug"] == slug for item in shown[kind]):
             links.append(("首页", "/"))

@@ -21,7 +21,7 @@ FIELDS = {
     "site": (
         "name english_name unit headline intro email address unit_url timezone hero_image "
         "hero_caption featured_directions featured_papers featured_project demo join_intro map_url team_intro "
-        "team_photo_url team_photo_caption lead_member footer_email footer_links funders contact_links contact_photos"
+        "team_photo_url team_photo_caption lead_member footer_address footer_email footer_links funders contact_links contact_photos"
     ).split(),
     "research": "title short_title english_title summary body representative_paper image image_url image_alt order links".split(),
     "people": (
@@ -86,7 +86,7 @@ LABELS = {
     "level": "授课对象", "term": "学期", "period": "起止时间", "hours": "学时", "cover_url": "封面网址",
     "team_intro": "团队简介", "team_photo_url": "团队照片网址", "team_photo_caption": "团队合照说明",
     "lead_member": "负责人",
-    "footer_email": "页脚联系邮箱", "footer_links": "页脚链接", "funders": "资助单位",
+    "footer_address": "页脚短地址", "footer_email": "页脚联系邮箱", "footer_links": "页脚链接", "funders": "资助单位",
     "contact_links": "联系链接", "contact_photos": "联系页照片",
     "contact_note": "联系方式说明", "image_alt": "图片替代文本",
     "short_title": "方向短标题", "representative_paper": "方向代表论文",

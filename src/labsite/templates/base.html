@@ -74,16 +74,19 @@
     <div class="footer-frame">
       <h2><a href="{{ url_for('web.home') }}">{{ (site.english_name if language == 'en' else '') or site.name or 'YZF Lab' }}</a></h2>
       <div class="footer-columns">
-        {% if site.address %}
-          <address class="footer-address">
-            {% if external_url(site.map_url) %}<a href="{{ external_url(site.map_url) }}">{{ site.address }}</a>{% else %}{{ site.address }}{% endif %}
-          </address>
-        {% endif %}
+        {% set university_name = tr('北京大学', 'Peking University') %}
+        {% set unit = site.unit or '' %}
+        {% set show_university = identity.university or university_name in unit %}
+        {% set institute_name = unit.removeprefix(university_name).removesuffix(', ' ~ university_name)|trim %}
+        <address class="footer-address">
+          {% if show_university %}<p>{% if identity.university %}<a href="{{ external_url(identity.university.url) }}">{{ university_name }}</a>{% else %}{{ university_name }}{% endif %}</p>{% endif %}
+          {% if institute_name %}<p>{% if institution %}<a href="{{ institution }}">{{ institute_name }}</a>{% else %}{{ institute_name }}{% endif %}</p>{% endif %}
+          {% if site.footer_address or site.address %}<p><a href="{{ url_for('community.contact') }}">{{ site.footer_address or site.address }}</a></p>{% endif %}
+        </address>
         <nav class="footer-links" aria-label="{{ tr('页脚导航','Footer navigation') }}">
           <a href="{{ url_for('community.contact') }}">{{ tr('联系与到访','Contact') }}</a>
           <a href="{{ url_for('work.index') }}">{{ tr('研究解读','Recent work') }}</a>
           <a href="{{ url_for('projects.index') }}">{{ tr('研究数据集','Research datasets') }}</a>
-          <a href="{{ url_for('community.education') }}">{{ tr('课程','Teaching') }}</a>
         </nav>
         {% if institution %}
           <a class="footer-affiliation" href="{{ institution }}">{% if identity.logo %}<img src="{{ identity.logo }}" alt="{{ site.unit }}" loading="lazy">{% else %}{{ site.unit }}{% endif %}</a>

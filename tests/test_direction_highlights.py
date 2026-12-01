@@ -47,6 +47,16 @@ class DirectionHighlightsTest(unittest.TestCase):
         return store.save_record("research", "retina", {**self.retina, "representative_paper": slug},
                                  "publish", 1)
 
+    def signed_in_editor(self):
+        set_account("editor", "test-direction-editor")
+        client = self.app.test_client()
+        client.get("/admin/login")
+        with client.session_transaction() as session:
+            token = session["csrf_token"]
+        client.post("/admin/login", data={"username": "editor", "password": "test-direction-editor",
+                                          "csrf_token": token})
+        return client
+
     def test_first_curated_direction_can_illustrate_the_homepage(self):
         site = {"name": "Lab", "unit": "Institute", "headline": "Research", "intro": "Lab intro",
                 "email": "lab@example.org", "timezone": "UTC", "featured_directions": ["retina", "camera"]}
@@ -96,7 +106,7 @@ class DirectionHighlightsTest(unittest.TestCase):
         store.save_record("publications", "final", self.paper, "publish", 2)
         self.assertEqual(self.homepage()["retina"]["paper"]["slug"], "final")
 
-    def test_research_highlight_links_confirmed_public_authors_in_paper_order(self):
+    def test_public_area_is_an_overview_and_private_preview_retains_research_details(self):
         alum = {"name": "甲", "role": "其他", "membership": "alumni",
                 "i18n": {"en": {"name": "A. Graduate"}}}
         student = {"name": "乙", "role": "博士生", "membership": "current", "directions": ["retina"],
@@ -111,6 +121,7 @@ class DirectionHighlightsTest(unittest.TestCase):
                    {"name": "A. Graduate", "member": "alum"}, {"name": "Private", "member": "pending"}]
         store.save_record("publications", "chosen", {**self.paper, "authors": authors}, "publish", 0)
         self.select_retinal_paper()
+        editor = self.signed_in_editor()
 
         for language, label, graduate, faculty, researchers, related in (
                 ("zh", "有站内档案的论文作者", "甲（校友）", "丙（关联教师）", "研究成员", "相关论文"),
@@ -119,17 +130,26 @@ class DirectionHighlightsTest(unittest.TestCase):
             with self.subTest(language=language):
                 page = self.visitor.get("/?lang=" + language).get_data(as_text=True)
                 section = page.split('id="area-retina"', 1)[1].split("</article>", 1)[0]
-                header = section.split(researchers, 1)[0]
+                self.assertIn("研究简介", section)
+                self.assertIn("<h3>" + ("视网膜" if language == "zh" else "Retina") + "</h3>", section)
+                self.assertNotIn("<a ", section)
+                self.assertNotIn("<details", section)
+                self.assertNotIn("研究内容", section)
+                self.assertIn("/publications/chosen", page.split('id="our-publications"', 1)[1])
+                preview = editor.get("/admin/research/retina/preview/content?lang=" + language)
+                self.assertEqual(preview.status_code, 200)
+                details = preview.get_data(as_text=True)
+                header = details.split(researchers, 1)[0]
                 self.assertLess(header.index(label), header.index(faculty))
                 self.assertLess(header.index(faculty), header.index(graduate))
                 self.assertIn("/people/faculty", header)
                 self.assertIn("/people/alum", header)
                 self.assertNotIn("/people/student", header)
-                self.assertNotIn("Private profile", page)
-                self.assertNotIn("/people/pending", page)
-                self.assertLess(section.index(researchers), section.index(related))
-                self.assertIn("/people/student", section.split(researchers)[1].split(related)[0])
-                self.assertEqual(page.count(label), 1)
+                self.assertNotIn("Private profile", details)
+                self.assertNotIn("/people/pending", details)
+                self.assertLess(details.index(researchers), details.index(related))
+                self.assertIn("/people/student", details.split(researchers)[1].split(related)[0])
+                self.assertEqual(details.count(label), 1)
 
         store.save_record("people", "alum", {**alum, "name": "Unpublished edit"}, "draft", 1)
         self.assertNotIn("Unpublished edit", self.visitor.get("/").get_data(as_text=True))
@@ -153,13 +173,7 @@ class DirectionHighlightsTest(unittest.TestCase):
 
     def test_operator_can_select_and_clear_the_paper_without_retyping_either_record(self):
         store.save_record("publications", "chosen", self.paper, "publish", 0)
-        set_account("editor", "test-direction-editor")
-        editor = self.app.test_client()
-        editor.get("/admin/login")
-        with editor.session_transaction() as session:
-            token = session["csrf_token"]
-        editor.post("/admin/login", data={"username": "editor", "password": "test-direction-editor",
-                                          "csrf_token": token})
+        editor = self.signed_in_editor()
         path = "/admin/research/retina/edit"
         form = editor.get(path).get_data(as_text=True)
         self.assertIn('name="representative_paper"', form)
