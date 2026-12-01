@@ -169,7 +169,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 
 /* The four footer columns share a baseline below the lab name. */
 .site-footer {
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--accent);
   color: var(--ink);
   background: var(--paper);
   padding-block: clamp(30px, 3.2vw, 50px) clamp(32px, 3vw, 48px);
@@ -179,13 +179,11 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-columns { display: grid; grid-template-columns: 1.12fr 1fr 1.42fr .85fr; gap: clamp(24px,3vw,50px); align-items: start; }
-.footer-address { max-width: 23ch; color: var(--muted); font: 400 .94rem/1.42 var(--sans); }
-.footer-address p { margin: 0 0 .8em; }
-.footer-address p:last-child { margin-bottom: 0; }
+.footer-address { max-width: 32ch; color: var(--muted); font: 400 .94rem/1.5 var(--sans); }
 .footer-links { display: grid; justify-items: start; gap: .65em; font: 530 clamp(1rem,1.34vw,1.23rem)/1.3 var(--sans); }
 .footer-affiliation { align-self: start; margin-top: 9px; }
-.footer-affiliation img { width: min(100%, 285px); height: auto; filter: grayscale(1) contrast(1.65); }
-:root[data-theme="dark"] .footer-affiliation img { filter: grayscale(1) contrast(1.65) invert(1); mix-blend-mode: screen; }
+.footer-affiliation img { width: min(100%, 285px); height: auto; }
+:root[data-theme="dark"] .footer-affiliation img { background: white; padding: 6px 9px; border-radius: 2px; }
 .footer-channels { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 3px 8px; }
 .footer-channels a { min-height: 36px; min-width: 32px; display: inline-flex; align-items: flex-start; justify-content: center; }
 .footer-channels svg { width: 23px; height: 23px; }

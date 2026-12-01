@@ -12,7 +12,7 @@
 | 论文 | 年份筛选下直接显示论文。左栏图可放大，右栏包含会刊和已确认的报告或奖项标记、题名、署名与资源。项目网站、Hugging Face 等资源各有图标；报告和奖项同时用文字、符号与颜色区分。访客可先搜作者或题名，再按年份、会刊或主题缩小范围。[Deng Lab](https://sjtu-deng-lab.github.io/publications/) · [浙大 REAL](https://zjureal.com/zh/publications.html) · [北大 CoRe](https://pku.ai/publications/) · [复旦 FVL](https://fvl.fudan.edu.cn/en/publications.html) |
 | 成员与新闻 | 成员姓名在浅色页面用黑色。姓名下方仿照 CoRe，只写简短的机构与职务、培养阶段或校友去向。邮箱、Google Scholar、GitHub、个人主页按已有公开资料配置对应图标，完整经历在个人档案阅读。新闻页沿用清华 NLP 的日期分隔线、左图右文和全文入口。[CoRe 成员](https://pku.ai/people/) · [实验室旧站成员](https://brain-inspired-lab.github.io/team/) · [清华 NLP 新闻](https://nlp.csai.tsinghua.edu.cn/news) |
 | 相册与加入 | 相册依 Deng Lab 辨明照片的对象或活动，并单列可追溯到数据集的研究录像。加入总页沿用 FVL 的三类身份入口。访客选定博士、博士后或暑期科研后，在独立指南阅读材料、常见问题和申请渠道。[Deng Lab 相册](https://sjtu-deng-lab.github.io/gallery/) · [FVL 加入页](https://fvl.fudan.edu.cn/en/joinus.html) |
-| 全站页脚 | 以提供的 MIT CSAIL 截图为准。黑色顶线下先列实验室名，四栏依次为单位与地址、联系与资源导航、所属机构标识、公开渠道图标。北大实验室使用自己的地址、研究院标识和登记的链接。[MIT CSAIL](https://www.csail.mit.edu/) |
+| 全站页脚 | 沿用 MIT CSAIL 的四栏组织。实验室名下依次为可打开地图的地址、联系与资源导航、所属机构标识、公开渠道图标。顶部分隔线与当前主题的导航强调色一致，研究院标识使用红色原图，深色模式加白底。中英文左栏均只列地址。[MIT CSAIL 成员页](https://www.csail.mit.edu/people) |
 
 ### 首页配色
 
