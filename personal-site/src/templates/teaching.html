@@ -1,24 +1,32 @@
 {% extends 'base.html' %}
 {% block description %}{{ '余肇飞授课信息，含课程简介、授课年份、学期和学时。' if lang == 'zh' else 'Courses taught by Zhaofei Yu, with descriptions, semesters and teaching hours.' }}{% endblock %}
 {% block main %}
-  <div class="page-heading" id="-education"><h1>{{ '教学课程' if lang == 'zh' else 'Teaching' }}</h1></div>
-  <div class="course-layout">
-    <nav class="course-nav" aria-label="{{ '课程目录' if lang == 'zh' else 'Course index' }}">
-      {% for course in courses %}<a href="#{{ course.slug }}">{{ course.title[lang] }}</a>{% endfor %}
-    </nav>
-    <div class="course-list">
+  <header class="interior-heading" id="-education">
+    <h1>{{ '教学课程' if lang == 'zh' else 'Teaching' }}</h1>
+    {% if courses %}
+    <details class="course-index">
+      <summary>{{ '课程目录' if lang == 'zh' else 'Course index' }}</summary>
+      <nav aria-label="{{ '课程目录' if lang == 'zh' else 'Course index' }}">
+        {% for course in courses %}<a href="#{{ course.slug }}">{{ course.title[lang] }}</a>{% endfor %}
+      </nav>
+    </details>
+    {% endif %}
+  </header>
+  <div class="teaching-grid">
     {% for course in courses %}
-      <article class="course" id="{{ course.slug }}">
-        <p class="metadata">{{ course.level[lang] }} <span>·</span> {{ course.term[lang] }}</p>
+    <article class="teaching-entry" id="{{ course.slug }}">
+      <header>
+        <p class="interior-meta">{{ course.level[lang] }}</p>
         <h2>{{ course.title[lang] }}</h2>
-        <p>{{ course.summary[lang] }}</p>
-        <dl class="course-facts">
-          <div><dt>{{ '授课年份' if lang == 'zh' else 'Years taught' }}</dt><dd>{{ course.period[lang] }}</dd></div>
-          <div><dt>{{ '课时' if lang == 'zh' else 'Class hours' }}</dt><dd>{{ course.hours[lang] }}</dd></div>
-        </dl>
-        <a class="text-link" href="{{ course.source }}">{{ '课程资料来源' if lang == 'zh' else 'Course source' }}</a>
-      </article>
+      </header>
+      <dl class="teaching-facts">
+        <div><dt>{{ '开课学期' if lang == 'zh' else 'Semester' }}</dt><dd>{{ course.term[lang] }}</dd></div>
+        <div><dt>{{ '授课年份' if lang == 'zh' else 'Years taught' }}</dt><dd>{{ course.period[lang] }}</dd></div>
+        <div><dt>{{ '课时' if lang == 'zh' else 'Class hours' }}</dt><dd>{{ course.hours[lang] }}</dd></div>
+      </dl>
+      <p class="interior-copy">{{ course.summary[lang] }}</p>
+      <a class="interior-link" href="{{ course.source }}">{{ '原站课程介绍' if lang == 'zh' else 'Original course listing' }}</a>
+    </article>
     {% endfor %}
-    </div>
   </div>
 {% endblock %}

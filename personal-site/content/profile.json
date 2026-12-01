@@ -12,8 +12,18 @@
     "en": "Institute for Artificial Intelligence, Peking University"
   },
   "intro": {
-    "zh": "我研究视网膜如何用电脉冲表示眼前的运动场景，并用神经网络预测视网膜细胞的响应。我也研究脉冲神经网络的学习方法，以及如何从脉冲相机记录的信号中重建高速运动。",
-    "en": "I study how the retina encodes moving scenes in spikes and use neural networks to predict how retinal cells respond. I also study how spiking neural networks learn and how to reconstruct fast motion from spike camera recordings."
+    "zh": "我研究视网膜细胞如何用电脉冲编码变化的画面，以及怎样从放电记录中重建这些画面。我也研究脉冲神经网络的学习方法，并用脉冲相机跟踪高速运动的物体。",
+    "en": "I study how retinal cells encode moving scenes in spikes and how to reconstruct those scenes from neural recordings. I also develop methods for training spiking neural networks and tracking fast-moving objects with spike cameras."
+  },
+  "micrograph": {
+    "image": "retina-hausselt.png",
+    "title": {"zh": "兔视网膜中的星爆型无长突细胞", "en": "A starburst amacrine cell in the rabbit retina"},
+    "method": {"zh": "双光子显微成像（局部）", "en": "Two-photon micrograph, detail"},
+    "alt": {"zh": "一个荧光标记的细胞，细密的绿色树突从右下方胞体伸出。", "en": "Green fluorescent dendrites fan out from a cell body at the lower right."},
+    "credit": "Susanne E. Hausselt",
+    "source": "https://journals.plos.org/plosbiology/article?id=10.1371/image.pbio.v05.i07",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license": "CC BY 4.0"
   },
   "email": "yuzf12@pku.edu.cn",
   "scholar": "https://scholar.google.com/citations?user=qaUgD50AAAAJ",

@@ -1,23 +1,29 @@
 {% extends 'base.html' %}
 {% block description %}{{ '余肇飞的教育背景、工作经历和荣誉。' if lang == 'zh' else 'Zhaofei Yu’s education, appointments and honors.' }}{% endblock %}
 {% block main %}
-  <div class="page-heading"><h1>{{ '个人履历' if lang == 'zh' else 'Curriculum vitae' }}</h1></div>
-  <section class="cv-section" id="experience">
+  <header class="interior-heading"><h1>{{ '个人履历' if lang == 'zh' else 'Curriculum vitae' }}</h1></header>
+  <section class="cv-block" id="experience">
     <h2>{{ '教育与工作经历' if lang == 'zh' else 'Education and appointments' }}</h2>
-    <dl class="timeline">
-      <div><dt>{{ '现任' if lang == 'zh' else 'Current' }}</dt><dd>{{ profile.title[lang] }} · {{ profile.affiliation[lang] }}</dd></div>
-    {% for item in profile.career %}
+    <dl class="career-list">
+      <div>
+        <dt>{{ '现任' if lang == 'zh' else 'Present' }}</dt>
+        <dd><strong>{{ profile.title[lang] }}</strong><span>{{ profile.affiliation[lang] }}</span></dd>
+      </div>
+      {% for item in profile.career %}
       <div><dt>{{ item.period }}</dt><dd>{{ item[lang] }}</dd></div>
-    {% endfor %}</dl>
+      {% endfor %}
+    </dl>
   </section>
   {% if profile.honors %}
-  <section class="cv-section" id="honors">
+  <section class="cv-block" id="honors">
     <h2>{{ '荣誉与奖励' if lang == 'zh' else 'Honors and awards' }}</h2>
-    <ul class="honors">{% for item in profile.honors %}<li>{{ item[lang] }}</li>{% endfor %}</ul>
+    <ul class="cv-list">{% for item in profile.honors %}<li>{{ item[lang] }}</li>{% endfor %}</ul>
   </section>
   {% endif %}
-  <section class="cv-section sources">
+  {% if profile.sources %}
+  <section class="cv-block" id="sources">
     <h2>{{ '资料来源' if lang == 'zh' else 'Sources' }}</h2>
-    <ul>{% for item in profile.sources %}<li><a class="text-link" href="{{ item.url }}">{{ item[lang] }}</a></li>{% endfor %}</ul>
+    <ul class="cv-list cv-sources">{% for item in profile.sources %}<li><a class="interior-link" href="{{ item.url }}">{{ item[lang] }}</a></li>{% endfor %}</ul>
   </section>
+  {% endif %}
 {% endblock %}

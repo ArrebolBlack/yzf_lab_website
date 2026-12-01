@@ -1,0 +1,138 @@
+.interior-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .7rem 2rem;
+  padding-block: clamp(2.4rem, 6vw, 5rem) clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 2px solid var(--ink);
+}
+.interior-heading h1 {
+  margin: 0;
+  font: 500 clamp(2.4rem, 5vw, 4rem)/1.12 var(--serif);
+}
+.interior-link, .year-index a, .course-index nav a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+.interior-link:hover, .year-index a:hover, .course-index a:hover {
+  text-decoration-thickness: 2px;
+}
+.interior-meta {
+  margin: 0;
+  color: var(--accent);
+  font: 650 .93rem/1.45 var(--sans);
+}
+.interior-copy {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.75;
+}
+.course-index {
+  max-width: 28rem;
+  color: var(--accent);
+}
+.course-index summary { cursor: pointer; padding-block: .45rem; }
+.course-index nav {
+  display: grid;
+  gap: .4rem;
+  border-left: 1px solid var(--line);
+  padding: .4rem 0 .4rem 1rem;
+}
+.course-index nav a { padding: .2rem 0; }
+.teaching-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem);
+}
+.teaching-entry {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 1rem;
+  padding-block: clamp(1.7rem, 3.5vw, 2.8rem);
+  border-bottom: 1px solid var(--line);
+}
+.teaching-entry h2, .publication-entry h3 {
+  margin: .45rem 0 0;
+  font: 550 clamp(1.45rem, 2.5vw, 1.95rem)/1.25 var(--serif);
+}
+.teaching-entry > .interior-link { justify-self: start; align-self: end; }
+.teaching-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  align-items: start;
+  gap: .6rem 1rem;
+  margin: 0;
+  border-block: 1px solid var(--line);
+  padding: .7rem 0;
+}
+.teaching-facts dt { color: var(--muted); font-size: .86rem; }
+.teaching-facts dd { margin: .25rem 0 0; font-size: 1rem; line-height: 1.45; }
+.year-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.year-index a { padding: .65rem 0; font-variant-numeric: tabular-nums; }
+.publication-group, .cv-block {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3.6fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(1.8rem, 3.8vw, 3.1rem);
+  border-bottom: 1px solid var(--line);
+}
+.publication-group > h2, .cv-block > h2 {
+  align-self: start;
+  margin: 0;
+  font: 500 clamp(1.5rem, 3vw, 2rem)/1.2 var(--serif);
+}
+.publication-group > h2 {
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-variant-numeric: lining-nums;
+}
+.publication-entry + .publication-entry {
+  margin-top: 1.8rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.8rem;
+}
+.publication-entry h3 { max-width: 48ch; }
+.publication-entry h3 a { color: var(--ink); text-decoration: none; }
+.publication-entry h3 a:hover { color: var(--accent); text-decoration: underline; }
+.publication-authors { margin: .7rem 0; color: var(--muted); line-height: 1.55; }
+.publication-authors strong { color: var(--ink); }
+.publication-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .85rem; }
+.career-list, .cv-list { margin: 0; padding: 0; }
+.career-list > div {
+  display: grid;
+  grid-template-columns: minmax(5.8rem, 1fr) minmax(0, 4.5fr);
+  gap: .5rem 1.15rem;
+  align-items: baseline;
+}
+.career-list dt { color: var(--accent); font-variant-numeric: tabular-nums; }
+.career-list dd { margin: 0; }
+.career-list dd span { display: block; margin-top: .15rem; color: var(--muted); }
+.cv-list { list-style: none; }
+.career-list > div + div, .cv-list li + li {
+  margin-top: .8rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+}
+.cv-sources { font-size: .97rem; }
+@media (max-width: 46rem) {
+  .interior-heading { align-items: start; flex-direction: column; }
+  .teaching-grid { grid-template-columns: minmax(0, 1fr); }
+  .teaching-entry { display: flex; flex-direction: column; }
+  .teaching-entry > .interior-link { align-self: start; }
+  .publication-group, .cv-block { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 27rem) {
+  .teaching-facts { grid-template-columns: 1fr 1fr; }
+  .teaching-facts > div:last-child { grid-column: 1 / -1; }
+  .career-list > div { grid-template-columns: minmax(5.2rem, auto) minmax(0, 1fr); gap: .65rem; }
+}

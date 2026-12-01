@@ -1,6 +1,8 @@
 [
   {
     "slug": "snntracker",
+    "short_title": {"zh": "SNNTracker · 从脉冲流追踪高速物体", "en": "SNNTracker · Tracking fast motion in spike streams"},
+    "venue_short": "IEEE TPAMI",
     "title": "SNNTracker: Online High-Speed Multi-Object Tracking With Spike Camera",
     "year": 2026,
     "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
@@ -22,6 +24,8 @@
   },
   {
     "slug": "h-mt",
+    "short_title": {"zh": "H-MT · 降低脉冲网络的转换误差", "en": "H-MT · Reducing error in spiking network conversion"},
+    "venue_short": "AAAI",
     "title": "Generalized Threshold Optimization with Harmony Multi-Threshold Neurons for Accurate ANN-to-SNN Conversion",
     "year": 2026,
     "venue": "AAAI Conference on Artificial Intelligence",
@@ -52,6 +56,16 @@
       "Jian K. Liu"
     ],
     "url": "https://doi.org/10.1016/j.neunet.2025.107863",
+    "highlight": {
+      "title": {"zh": "从视网膜放电重建视频", "en": "Decoding video from retinal spikes"},
+      "description": {"zh": "WISA 用小波提取不同时间尺度的放电模式，让解码器重建出更多画面细节。", "en": "WISA uses wavelets to capture retinal firing patterns at several time scales and recover finer detail in reconstructed videos."},
+      "image": "research/wisa-retinal-reconstructions.webp",
+      "caption": {"zh": "重建结果。上排是呈现给视网膜的原始视频帧，下排是 WISA 从放电记录中重建的对应画面。", "en": "Reconstruction results. The top row shows video frames presented to the retina. The bottom row shows the corresponding frames decoded from retinal spikes."},
+      "source": "https://eprints.whiterose.ac.uk/id/eprint/229505/1/1-s2.0-S0893608025007439-main.pdf#page=3",
+      "credit": {"zh": "Jing Peng 等，2025，图 2A 节选", "en": "Jing Peng et al., 2025. Excerpts from Fig. 2A"},
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
     "summary": {
       "zh": "WISA 用小波分解提取视网膜神经元在不同时间尺度上的放电模式。用自然视频刺激视网膜并记录放电后，解码器借助这些模式还原了更多画面细节。",
       "en": "WISA uses wavelets to extract patterns across time scales in retinal spike trains. A decoder using these features recovered finer detail from recordings made during natural video stimulation."
@@ -95,6 +109,16 @@
       "Yonghong Tian"
     ],
     "url": "https://doi.org/10.1126/sciadv.adi1480",
+    "highlight": {
+      "title": {"zh": "从相机事件到手势识别", "en": "From camera events to gesture recognition"},
+      "description": {"zh": "SpikingJelly 将事件相机记录转换为脉冲网络的输入，训练好的手势识别模型可在 Loihi 芯片上运行。", "en": "SpikingJelly turns event-camera recordings into inputs for a gesture recognition network that runs on a Loihi chip."},
+      "image": "research/spikingjelly-gesture.webp",
+      "caption": {"zh": "实测数据。左图把一次手势的相机事件按时间分为四段，右图将每段事件累积为一帧。", "en": "Recorded data. On the left, events from one gesture are split into four time windows. On the right, events within each window form one frame."},
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10558124/#F3",
+      "credit": {"zh": "Wei Fang 等，2023，图 3F–G 节选", "en": "Wei Fang et al., 2023. Excerpt from Fig. 3F–G"},
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
     "resources": [
       {"url": "https://arxiv.org/abs/2310.16620", "zh": "开放阅读版本", "en": "Open manuscript"}
     ],

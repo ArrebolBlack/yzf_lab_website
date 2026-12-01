@@ -1,38 +1,94 @@
 {% extends 'base.html' %}
 {% block main %}
-  <section class="hero" aria-labelledby="name">
-    <div class="hero-text">
-      <p class="affiliation">{{ profile.affiliation[lang] }}</p>
-      <h1 id="name">{{ profile.name[lang] }}</h1>
-      <p class="title-line">{{ profile.title[lang] }}</p>
-      <p class="intro">{{ profile.intro[lang] }}</p>
-      <div class="contact"><a class="email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
-        <a class="text-link" href="{{ profile.scholar }}">Google Scholar</a>
+  {% set zh = lang == 'zh' %}
+  <section class="cover" aria-labelledby="name">
+    <div class="shell cover-grid">
+      <div class="cover-copy">
+        <p class="affiliation">{{ profile.affiliation[lang] }}</p>
+        <div class="identity">
+          <a class="portrait" href="{{ links.cv }}" aria-label="{{ '余肇飞的履历' if zh else 'Zhaofei Yu’s CV' }}">
+            <img src="{{ assets }}/portrait.jpg" width="295" height="413" alt="{{ profile.name[lang] }}">
+          </a>
+          <div>
+            <h1 id="name">{{ profile.name[lang] }}</h1>
+            <p class="other-name" lang="{{ 'en' if zh else 'zh-CN' }}">{{ profile.name.en if zh else profile.name.zh }}</p>
+          </div>
+        </div>
+        <p class="position">{{ profile.title[lang] }}</p>
+        <p class="intro">{{ profile.intro[lang] }}</p>
+        <div class="contact"><a class="email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+          <a href="{{ profile.scholar }}">Google Scholar</a>
+        </div>
       </div>
-    </div>
-    <div class="portrait-frame">
-      <img src="{{ assets }}/portrait.jpg" width="295" height="413" alt="{{ profile.name[lang] }}">
+      {% set figure = profile.micrograph %}
+      <figure class="micrograph">
+        <a class="micrograph-image" href="{{ assets }}/{{ figure.image }}" aria-label="{{ '查看完整显微图' if zh else 'View the full micrograph' }}">
+          <img src="{{ assets }}/{{ figure.image }}" width="650" height="650" alt="{{ figure.alt[lang] }}" fetchpriority="high">
+        </a>
+        <figcaption>
+          <p class="figure-method">{{ figure.method[lang] }}</p>
+          <p class="figure-title">{{ figure.title[lang] }}</p>
+          <p class="figure-credit"><a href="{{ figure.source }}">{{ figure.credit }}</a> · <a href="{{ figure.license_url }}">{{ figure.license }}</a></p>
+        </figcaption>
+      </figure>
     </div>
   </section>
-  <div class="home-lower">
-    <section aria-labelledby="selected">
-      <div class="section-head"><h2 id="selected">{{ '代表论文' if lang == 'zh' else 'Selected publications' }}</h2>
-        <a class="text-link" href="{{ links.publications }}">{{ '更多论文' if lang == 'zh' else 'More publications' }}</a></div>
-      <ul class="short-papers">
-        {% for paper in papers[:3] %}
-        <li><p class="metadata">{{ paper.venue }} <span>·</span> {{ paper.year }}</p>
-          <h3 lang="en"><a href="{{ links.publications }}#{{ paper.slug }}">{{ paper.title }}</a></h3>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    <section class="home-teaching" aria-labelledby="teaching">
-      <div class="section-head"><h2 id="teaching">{{ '授课' if lang == 'zh' else 'Teaching' }}</h2></div>
-      <ul class="short-courses">
-      {% for course in courses %}
-        <li><a href="{{ links.teaching }}#{{ course.slug }}">{{ course.title[lang] }}</a></li>
+  <section class="shell research-section" aria-labelledby="selected">
+    <div class="section-heading"><h2 id="selected">{{ '代表研究' if zh else 'Selected research' }}</h2>
+      <a class="section-link" href="{{ links.publications }}">{{ '浏览论文目录' if zh else 'Browse publications' }}</a>
+    </div>
+    {% set selected = papers|selectattr('highlight', 'defined')|list %}
+    {% if selected %}
+    <div class="research-grid">
+      {% for paper in selected %}
+      {% set work = paper.highlight %}
+      <article class="research-feature">
+        <p class="paper-meta">{{ paper.venue }} <span>·</span> {{ paper.year }}</p>
+        <h3><a href="{{ links.publications }}#{{ paper.slug }}">{{ work.title[lang] }}</a></h3>
+        <figure>
+          <a class="research-image" href="{{ assets }}/{{ work.image }}" aria-label="{{ ('查看大图 · ' if zh else 'View image · ') ~ work.title[lang] }}">
+            <img src="{{ assets }}/{{ work.image }}" loading="lazy" alt="">
+          </a>
+          <figcaption><p>{{ work.caption[lang] }}</p>
+            <details><summary>{{ '图像来源' if zh else 'Image credit' }}</summary>
+            <p><a href="{{ work.source }}">{{ work.credit[lang] }}</a> · <a href="{{ work.license_url }}">{{ work.license }}</a></p>
+          </details></figcaption>
+        </figure>
+        <p class="paper-summary">{{ work.description[lang] }}</p>
+        <div class="research-links">
+          <a href="{{ links.publications }}#{{ paper.slug }}">{{ '论文详情' if zh else 'Publication details' }}</a>
+          <a href="{{ paper.url }}">{{ '原文' if zh else 'Read paper' }}</a>
+        </div>
+      </article>
       {% endfor %}
-      </ul>
-    </section>
-  </div>
+    </div>
+    {% set latest = papers|selectattr('year', 'eq', papers[0].year)|rejectattr('highlight', 'defined')|list %}
+    {% if latest %}
+    <div class="recent-papers">
+      <h3>{{ latest[0].year }} · {{ '近期论文' if zh else 'Recent papers' }}</h3>
+      <ul>{% for paper in latest[:3] %}
+        <li><a href="{{ links.publications }}#{{ paper.slug }}">{{ paper.short_title[lang] if paper.short_title is defined else paper.title }}</a>
+          <span>{{ paper.venue_short|default(paper.venue) }}</span>
+        </li>
+      {% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% else %}
+    <ul class="plain-papers">{% for paper in papers[:3] %}<li><a href="{{ links.publications }}#{{ paper.slug }}">{{ paper.title }}</a> · {{ paper.year }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  <section class="teaching-band" aria-labelledby="teaching">
+    <div class="shell home-courses">
+      <div class="teaching-head">
+        <h2 id="teaching">{{ '教学课程' if zh else 'Teaching' }}</h2>
+        <a class="section-link" href="{{ links.teaching }}">{{ '课程介绍与学时' if zh else 'Course descriptions and hours' }}</a>
+      </div>
+      <ul>{% for course in courses %}
+        <li><a href="{{ links.teaching }}#{{ course.slug }}">
+          <span class="course-name">{{ course.title[lang] }}</span>
+          <span class="course-details">{{ course.level[lang] }} · {{ course.term[lang] }} <span>{{ course.period[lang] }}</span></span>
+        </a></li>
+      {% endfor %}</ul>
+    </div>
+  </section>
 {% endblock %}

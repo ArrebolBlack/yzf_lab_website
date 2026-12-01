@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#102e33">
   <title>{% if page != 'home' %}{{ nav[page][lang] }} · {% endif %}{{ profile.name[lang] }} · {{ '北京大学' if lang == 'zh' else 'Peking University' }}</title>
   <meta name="description" content="{% block description %}{{ profile.intro[lang] }}{% endblock %}">
   <link rel="alternate" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}" href="{{ alternate }}">
   <link rel="stylesheet" href="{{ assets }}/site.css">
+  {% if page != 'home' %}<link rel="stylesheet" href="{{ assets }}/interior.css">{% endif %}
   <script defer src="{{ assets }}/language.js"></script>
 </head>
 <body>
@@ -15,7 +16,8 @@
   <header class="top">
     <div class="shell top-inner">
       <a class="wordmark" href="{{ links.home }}" aria-label="{{ profile.name[lang] }} · {{ nav.home[lang] }}">
-        <span lang="zh-CN">余肇飞</span><span lang="en">Zhaofei Yu</span>
+        <span class="brand-name" lang="en">{{ profile.name.en }}</span>
+        <span class="brand-unit">{{ '北京大学' if lang == 'zh' else 'Peking University' }}</span>
       </a>
       <nav aria-label="{{ '主导航' if lang == 'zh' else 'Main navigation' }}">
         {% for key, label in nav.items() %}
@@ -25,7 +27,7 @@
       <a class="language" data-language href="{{ alternate }}" lang="{{ 'en' if lang == 'zh' else 'zh-CN' }}" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}">{{ 'English' if lang == 'zh' else '中文' }}</a>
     </div>
   </header>
-  <main id="main" class="shell" tabindex="-1">{% block main %}{% endblock %}</main>
+  <main id="main"{% if page != 'home' %} class="shell interior"{% endif %} tabindex="-1">{% block main %}{% endblock %}</main>
   <footer class="footer">
     <div class="shell footer-inner">
       <span>{{ profile.name[lang] }} <span aria-hidden="true">·</span> {{ '北京大学' if lang == 'zh' else 'Peking University' }}</span>
