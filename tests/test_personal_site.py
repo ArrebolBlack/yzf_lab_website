@@ -63,3 +63,8 @@ class PersonalSite(unittest.TestCase):
         self.assertEqual(urljoin(old, canonical[1]), "/zhaofei-yu/en/teaching/")
         self.assertIn('id="principles-of-machine-learning"', html)
         self.assertEqual(client.get("/zhaofei-yu/unknown/").status_code, 404)
+
+    def test_paper_figure_opens_as_an_image(self):
+        with self.app.test_client().get("/zhaofei-yu/assets/research/wisa-retinal-reconstructions.webp") as figure:
+            self.assertEqual(figure.mimetype, "image/webp")
+            self.assertEqual(figure.status_code, 200)

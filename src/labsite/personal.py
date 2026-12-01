@@ -2,14 +2,13 @@
 
 from runpy import run_path
 
-from flask import Blueprint, abort, current_app, redirect, request, url_for
+from flask import Blueprint, abort, current_app, redirect, request, send_from_directory, url_for
 
 from . import ROOT
 
 
 SITE = ROOT / "personal-site"
-bp = Blueprint("personal", __name__, url_prefix="/zhaofei-yu",
-               static_folder=str(SITE / "public"), static_url_path="/assets")
+bp = Blueprint("personal", __name__, url_prefix="/zhaofei-yu")
 
 
 def init_app(app):
@@ -23,6 +22,13 @@ def init_app(app):
 @bp.get("/<any(en):language>/")
 def home(language):
     return page("en/index.html" if language == "en" else "index.html")
+
+
+@bp.get("/assets/<path:filename>")
+def assets(filename):
+    # Some Windows MIME registries omit WebP, which makes a full-size figure download.
+    mimetype = "image/webp" if filename.lower().endswith(".webp") else None
+    return send_from_directory(SITE / "public", filename, mimetype=mimetype)
 
 
 @bp.get("/<path:filename>")
