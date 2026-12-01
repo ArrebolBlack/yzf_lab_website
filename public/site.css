@@ -3,9 +3,9 @@
   --paper: #fff;
   --surface: #fff;
   --ink: #191b22;
-  --muted: #535967;
-  --accent: var(--brand-field);
-  --accent-dark: #701627;
+  --muted: #595c62;
+  --accent: #b32630;
+  --accent-dark: #931c25;
   --line: #d9dce2;
   --wash: #f3f4f7;
   --button-hover: #f7edef;
@@ -70,10 +70,10 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .site-header { position: relative; z-index: 5; border-bottom: 1px solid var(--line); background: var(--paper); }
 .site-nav-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1.5rem; padding-top: 1rem; }
 .site-tools { display: flex; align-items: center; justify-content: flex-end; }
-.site-tools a, .theme-toggle { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: transparent; border: 0; min-height: 44px; padding-inline: .6rem; font-size: .83rem; }
+.site-tools a, .theme-toggle { display: inline-flex; align-items: center; justify-content: center; color: var(--muted); background: transparent; border: 0; min-height: 44px; padding-inline: .6rem; font-size: .83rem; }
 .theme-toggle { min-width: 44px; }
 .theme-icon { font: 24px/1 Georgia, serif; }
-.theme-toggle:hover, .language-switch:hover { color: var(--accent); }
+.site-header .site-tools :is(a,button):is(:hover,:focus-visible) { color: var(--accent); }
 .lab-brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 1 auto; color: var(--ink); text-decoration: none; min-width: 0; }
 .lab-brand-type { display: grid; gap: 4px; min-width: 0; }
 .lab-brand-name { font: 720 25px/.96 var(--sans); letter-spacing: -.068em; overflow-wrap: anywhere; }
@@ -92,7 +92,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   text-decoration: none;
   white-space: nowrap;
 }
-.site-nav a[aria-current], .site-nav a:hover { color: var(--accent); }
+.site-nav a:is([aria-current],:hover,:focus-visible) { color: var(--accent); }
 .site-nav a[aria-current] { font-weight: 700; }
 .site-nav a[aria-current]::after {
   content: "";
@@ -177,7 +177,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .footer-frame { width: var(--site-frame); margin-inline: auto; }
 .site-footer h2 { font: 700 clamp(1.2rem,1.55vw,1.55rem)/1.25 var(--sans); margin: 0 0 20px; }
 .site-footer a { color: inherit; text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; }
+.site-footer a:is(:hover,:focus-visible) { color: var(--accent); text-decoration: underline; }
 .footer-columns { display: grid; grid-template-columns: 1.12fr 1fr 1.42fr .85fr; gap: clamp(24px,3vw,50px); align-items: start; }
 .footer-address { max-width: 23ch; color: var(--muted); font: 400 .94rem/1.42 var(--sans); }
 .footer-address p { margin: 0 0 .8em; }
@@ -244,7 +244,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .site-nav { width: 100%; flex-wrap: wrap; justify-content: start; gap: 0 15px; padding-bottom: 10px; }
   .site-nav a { min-height: 44px; font-size: .92rem; }
   .site-nav a[aria-current]::after { bottom: 3px; }
-  .site-header.is-enhanced .site-menu-toggle { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border: 0; padding: .25rem .25rem .25rem .7rem; background: transparent; color: var(--ink); font-size: .9rem; font-weight: 600; }
+  .site-header.is-enhanced .site-menu-toggle { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border: 0; padding: .25rem .25rem .25rem .7rem; background: transparent; color: var(--muted); font-size: .9rem; font-weight: 600; }
   .menu-glyph { position: relative; display: block; width: 17px; height: 12px; border-block: 1.5px solid currentColor; }
   .menu-glyph::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .75px); height: 1.5px; background: currentColor; }
   .site-menu-toggle[aria-expanded="true"] .menu-glyph { border-color: transparent; }
@@ -292,7 +292,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   text-decoration: none;
 }
 .site-header .language-switch:hover { text-decoration: underline; }
-.site-header .lab-brand-name { color: var(--accent); }
 :root[data-theme=dark] .site-header img.lab-brand-mark { background: white; border-radius: 50%; padding: 1px; }
 
 
@@ -315,8 +314,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   }
   .site-header .lab-brand { grid-area: brand; justify-self: start; }
   .site-header .site-nav { grid-area: nav; gap: clamp(12px, 1.6vw, 25px); }
-  .site-header .site-nav a { min-width: 0; min-height: 44px; padding: 0; font-size: .875rem; color: var(--ink); }
-  .site-header .site-nav a:is([aria-current], :hover) { color: var(--accent); }
+  .site-header .site-nav a { min-width: 0; min-height: 44px; padding: 0; font-size: .875rem; }
   .site-header .site-nav a[aria-current]::after { bottom: 4px; left: 0; width: 100%; }
   .site-header .site-tools { grid-area: tools; gap: 4px; position: relative; padding-left: 14px; }
   .site-header .site-tools::before { content: ""; position: absolute; left: 0; width: 1px; height: 17px; background: var(--line); }
