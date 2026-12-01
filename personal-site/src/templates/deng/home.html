@@ -7,7 +7,7 @@
   </section>
   <section>
     <h2>{{ '招生与申请' if zh else 'Prospective students and postdocs' }}</h2>
-    <p>{% if zh %}有意申请博士、博士后或暑期科研的同学，可以先阅读<a href="{{ profile.applications_url }}">实验室申请指南</a>，再通过<a href="mailto:{{ profile.email }}">邮件</a>与我讨论感兴趣的研究问题。{% else %}For doctoral study, postdoctoral work or summer research, please see the <a href="{{ profile.applications_url }}">lab’s application guide</a>. You can also <a href="mailto:{{ profile.email }}">email me</a> to discuss your research interests.{% endif %}</p>
+    <p>{% if zh %}有意申请博士、博士后或暑期科研的同学，可以先阅读<a class="application-guide" href="{{ profile.applications_url }}">实验室申请指南</a>，再通过<a href="mailto:{{ profile.email }}">邮件</a>与我讨论感兴趣的研究问题。{% else %}For doctoral study, postdoctoral work or summer research, please see the <a class="application-guide" href="{{ profile.applications_url }}">lab’s application guide</a>. You can also <a href="mailto:{{ profile.email }}">email me</a> to discuss your research interests.{% endif %}</p>
   </section>
   {% include 'deng/selected.html' %}
   <section>
