@@ -75,8 +75,8 @@
   font: 450 .67rem/1.45 var(--sans);
   letter-spacing: .015em;
 }
-.campus-teaser-image figcaption a { color: var(--accent); text-decoration: none; }
-.campus-teaser-image figcaption a:hover, .campus-teaser-image figcaption a:focus-visible { text-decoration: underline; }
+.campus-teaser-image figcaption a { color: inherit; }
+.campus-teaser-image figcaption a:is(:hover,:focus-visible) { color: var(--accent); }
 
 @media (max-width: 650px) {
   .campus-teaser-inner {
