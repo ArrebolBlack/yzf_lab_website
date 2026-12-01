@@ -3,6 +3,7 @@
 import json
 import posixpath
 import shutil
+from hashlib import sha256
 from itertools import product
 from pathlib import Path
 
@@ -39,6 +40,7 @@ def build():
     profile = read_content("profile")
     papers = sorted(read_content("papers"), key=lambda item: item["year"], reverse=True)
     courses = read_content("courses")
+    deng_css_version = sha256((ROOT / "public" / "deng.css").read_bytes()).hexdigest()[:12]
     shutil.copytree(ROOT / "public", OUTPUT / "assets", dirs_exist_ok=True)
     for style, lang, page in product(("", "deng"), ("zh", "en"), PAGES):
         filename = destination(lang, page, style)
@@ -51,6 +53,7 @@ def build():
             profile=profile, papers=papers, courses=courses, page=page, lang=lang,
             nav=PAGES, links=links, alternate=posixpath.relpath(alternate, directory),
             other_style=posixpath.relpath(other_style, directory),
+            deng_css_version=deng_css_version,
             assets=posixpath.relpath("assets", directory),
         )
         target = OUTPUT / filename

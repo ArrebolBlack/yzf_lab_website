@@ -7,7 +7,7 @@
   <title>{% if page != 'home' %}{{ nav[page][lang] }} · {% endif %}{{ profile.name[lang] }} · {{ '北京大学' if zh else 'Peking University' }}</title>
   <meta name="description" content="{% block description %}{{ profile.intro[lang] }}{% endblock %}">
   <link rel="alternate" hreflang="{{ 'en' if zh else 'zh-CN' }}" href="{{ alternate }}">
-  <link rel="stylesheet" href="{{ assets }}/deng.css">
+  <link rel="stylesheet" href="{{ assets }}/deng.css?v={{ deng_css_version }}">
   <script defer src="{{ assets }}/language.js"></script>
 </head>
 <body>

@@ -25,6 +25,8 @@
 
 ## 邓志杰版
 
+姓名、栏目标题和正文采用实验室的近黑色 `#191B22`。论文题名、邮箱等链接及键盘焦点采用界面红 `#B32630`，会刊、年份和页脚说明使用深灰 `#595C62`。正文里的链接另加下划线。[实验室配色说明](../docs/design-references.md#首页配色)
+
 首页左侧放姓名、职务、单位、邮箱与学术链接，右侧为肖像。简介后依次是申请指南、代表论文、荣誉、学术服务和教学。论文首页按研究方向排列，点“更多”可打开带研究简介、配图和来源的年份目录。[邓志杰个人主页](https://thudzj.github.io/) · [余肇飞英文师资档案](https://www.ai.pku.edu.cn/en/info/1403/2269.htm) · [中文师资档案](https://www.ai.pku.edu.cn/info/1481/4000.htm) · [实验室申请指南](https://brain-inspired-lab.github.io/apply/)
 
 页面使用 [deng 模板](src/templates/deng/) 和 [deng.css](public/deng.css)。论文的 `topic` 决定首页分组，题名、署名、会刊和年份与论文内页读取同一条记录。更改后可打开[英文 WISA 条目](http://127.0.0.1:8098/deng/en/publications/#wisa)，核对切换中文后仍定位在这篇论文，再从页脚切到朱军版论文页。
