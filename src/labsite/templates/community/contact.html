@@ -11,7 +11,7 @@
   <div class="page-columns contact-columns">
     <section class="contact-details">
       <h2 class="section-title">{{ tr('邮箱与地址', 'Email and address') }}</h2>
-      {{ contacts(site) }}
+      {{ contacts(site, lead) }}
       {% if external_url(site.map_url) %}<p class="contact-map"><a class="text-link" href="{{ external_url(site.map_url) }}">{{ tr('在地图中查找办公楼', 'Find the office building on a map') }} <span aria-hidden="true">↗</span></a></p>{% endif %}
       {% if site.contact_links %}{{ resources(site.contact_links) }}{% endif %}
       <a class="text-link contact-join" href="{{ url_for('web.join') }}">{{ tr('查看申请说明', 'Read the application guidance') }} <span aria-hidden="true">→</span></a>

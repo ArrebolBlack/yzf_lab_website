@@ -26,7 +26,7 @@
       </div>
       <div class="profile-access">
         <div class="resource-links" role="group" aria-label="{{ tr('联系方式与论文', 'Contact and publications') }}">
-          {% for symbol, label, href in member_contact_links(member) %}{{ profile_resource(symbol, label, href) }}{% endfor %}
+          {% for symbol, label, href in member_contact_links(record) %}{{ profile_resource(symbol, label, href) }}{% endfor %}
           {% if not email_url(member.email) %}<a href="{{ url_for('community.contact') }}">{{ tr('联系实验室', 'Contact the lab') }}</a>{% endif %}
           {% if related_papers %}<a href="#publications">{{ tr('相关论文', 'Publications') }} <span aria-hidden="true">↓</span></a>{% endif %}
         </div>

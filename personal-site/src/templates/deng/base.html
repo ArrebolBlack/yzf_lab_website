@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page != 'home' %}{{ nav[page][lang] }} · {% endif %}{{ profile.name[lang] }} · {{ '北京大学' if zh else 'Peking University' }}</title>
   <meta name="description" content="{% block description %}{{ profile.intro[lang] }}{% endblock %}">
+  {% if moved_to %}
+  <link rel="canonical" href="{{ moved_to }}">
+  <meta name="robots" content="noindex, follow">
+  <script src="{{ assets }}/moved.js"></script>
+  {% endif %}
   <link rel="alternate" hreflang="{{ 'en' if zh else 'zh-CN' }}" href="{{ alternate }}">
   <link rel="stylesheet" href="{{ assets }}/deng.css?v={{ deng_css_version }}">
   <script defer src="{{ assets }}/language.js"></script>
@@ -47,7 +52,6 @@
     <main id="main" tabindex="-1">{% block main %}{% endblock %}</main>
     <footer>
       <span>{{ profile.name[lang] }} · {{ '北京大学' if zh else 'Peking University' }}</span>
-      <a href="{{ other_style }}">{{ '查看朱军版' if zh else 'View Jun Zhu layout' }}</a>
     </footer>
   </div>
 </body>

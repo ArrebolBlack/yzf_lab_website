@@ -4,10 +4,11 @@
 
 ## 路由和职责
 
-同仓库的[余肇飞个人主页](../personal-site/README.md)是独立的静态站点。`personal-site/build.py` 读取该子目录的双语 JSON、页面模板和界面资源，在 `personal-site/dist/` 生成可单独托管的页面。个人站在本机使用端口 `8098`。下表列出实验室 Flask 应用的入口。
+同仓库的[余肇飞个人主页](../personal-site/README.md)共用一套静态页面渲染代码。Flask 启动时将双语页面渲染到内存，通过 `/zhaofei-yu/` 提供页面与资源。个人站的实验室与申请链接返回当前语言的实验室页面。单独运行 `personal-site/build.py` 会在 `personal-site/dist/` 生成适合静态托管的文件，可用端口 `8098` 预览。
 
 | 入口 | 浏览器可做的事 | 代码 |
 | --- | --- | --- |
+| `/zhaofei-yu/`、`/zhaofei-yu/en/` | 访问余肇飞的中文或英文默认主页、论文、教学与履历。备用版在 `/zhaofei-yu/zhu/` | [个人站路由](../src/labsite/personal.py) · [共享渲染器](../personal-site/build.py) |
 | `/`、`/research`、`/people`、`/publications`、`/news`、`/join` | 首页、研究方向、成员、论文、动态和申请。成员、论文、动态另有详情页。研究方向使用页内锚点 | [公开视图](../src/labsite/views.py) · [页面模板](../src/labsite/templates/) |
 | `/recent-work/`、`/recent-work/<slug>/` | 研究解读列表、主题筛选、含图文和引用的解读详情 | [研究解读视图](../src/labsite/work.py) |
 | `/education/`、`/contact/` | 按锚点访问课程，查找联系邮箱、来访地址与地图 | [教学与联系视图](../src/labsite/community.py) |

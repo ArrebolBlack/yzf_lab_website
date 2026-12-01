@@ -29,7 +29,8 @@ def read_content(name):
     return json.loads((ROOT / "content" / f"{name}.json").read_text(encoding="utf-8-sig"))
 
 
-def build():
+def render_pages(mounted=False):
+    """Yield each page's output path and HTML, including the former /deng/ URLs."""
     environment = Environment(
         loader=FileSystemLoader(ROOT / "src" / "templates"),
         autoescape=select_autoescape(["html"]),
@@ -41,24 +42,39 @@ def build():
     papers = sorted(read_content("papers"), key=lambda item: item["year"], reverse=True)
     courses = read_content("courses")
     deng_css_version = sha256((ROOT / "public" / "deng.css").read_bytes()).hexdigest()[:12]
-    shutil.copytree(ROOT / "public", OUTPUT / "assets", dirs_exist_ok=True)
-    for style, lang, page in product(("", "deng"), ("zh", "en"), PAGES):
-        filename = destination(lang, page, style)
+    for prefix, lang, page in product(("", "zhu", "deng"), ("zh", "en"), PAGES):
+        # An old /deng/ bookmark also renders the main page if scripts are disabled.
+        site_prefix = "zhu" if prefix == "zhu" else ""
+        filename = destination(lang, page, prefix)
         directory = posixpath.dirname(filename) or "."
-        links = {item: posixpath.relpath(destination(lang, item, style), directory) for item in PAGES}
-        alternate = destination("en" if lang == "zh" else "zh", page, style)
-        other_style = destination(lang, page, "" if style == "deng" else "deng")
-        template = environment.get_template(posixpath.join(style, f"{page}.html"))
+        links = {item: posixpath.relpath(destination(lang, item, site_prefix), directory) for item in PAGES}
+        alternate = destination("en" if lang == "zh" else "zh", page, site_prefix)
+        main_file = destination(lang, page)
+        main_directory = posixpath.dirname(main_file) or "."
+        template = environment.get_template(f"{page}.html" if site_prefix else f"deng/{page}.html")
+        page_profile = profile
+        if mounted:
+            lab_root = posixpath.relpath("/", posixpath.join("/zhaofei-yu", directory))
+            page_profile = dict(profile, lab_url=f"{lab_root}/?lang={lang}",
+                                applications_url=f"{lab_root}/join?lang={lang}")
         result = template.render(
-            profile=profile, papers=papers, courses=courses, page=page, lang=lang,
+            profile=page_profile, papers=papers, courses=courses, page=page, lang=lang,
             nav=PAGES, links=links, alternate=posixpath.relpath(alternate, directory),
-            other_style=posixpath.relpath(other_style, directory),
+            main_page=posixpath.relpath(main_file, directory),
+            moved_to=posixpath.relpath(main_directory, directory) + "/" if prefix == "deng" else None,
             deng_css_version=deng_css_version,
             assets=posixpath.relpath("assets", directory),
         )
-        target = OUTPUT / filename
+        yield filename, result + "\n"
+
+
+def build(output=OUTPUT, mounted=False):
+    output = Path(output)
+    shutil.copytree(ROOT / "public", output / "assets", dirs_exist_ok=True)
+    for filename, html in render_pages(mounted=mounted):
+        target = output / filename
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(result + "\n", encoding="utf-8")
+        target.write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":

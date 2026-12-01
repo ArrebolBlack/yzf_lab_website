@@ -4,7 +4,7 @@
 
 ## 余肇飞个人主页
 
-余老师的中英文个人主页与实验室网站在同一仓库维护。两种版式共用一份简介、论文、课程与履历资料。以下命令可同时构建和预览两版。[邓志杰版](http://127.0.0.1:8098/deng/) · [朱军版](http://127.0.0.1:8098/) · [双语预览与维护说明](personal-site/README.md)
+余老师的个人主页默认采用邓志杰版，与实验室网站在同一仓库维护。启动实验室网站即可从成员名录、余老师的档案和申请入口进入同语言的个人主页。以下命令也可单独构建个人站，在 8098 端口预览。[中文主页](http://127.0.0.1:8096/zhaofei-yu/) · [English](http://127.0.0.1:8096/zhaofei-yu/en/) · [备用朱军版](http://127.0.0.1:8096/zhaofei-yu/zhu/) · [维护说明](personal-site/README.md)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r personal-site/requirements.txt

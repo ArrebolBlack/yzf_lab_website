@@ -9,7 +9,7 @@ from flask import Blueprint, abort, render_template, request, send_file, url_for
 
 from . import store
 from .citations import bibtex_entry
-from .i18n import localized
+from .i18n import lang, localized
 from .schema import normalize_doi
 
 
@@ -218,11 +218,26 @@ def gallery():
 
 
 @bp.app_template_global()
-def member_contact_links(data):
+def hosted_homepage(member):
+    if member and member["slug"] == "zhaofei-yu":
+        return url_for("personal.home", language=lang())
+    return ""
+
+
+def _published_lead(site):
+    if slug := site.get("lead_member"):
+        return localized(store.get_record("people", slug, public=True))
+
+
+@bp.app_template_global()
+def member_contact_links(member):
     """Classify a member's published contact destinations for the directory and profile."""
+    data = member["data"]
     resources = []
     if email := email_url(data.get("email")):
         resources.append(("email", data["email"], email))
+    if homepage := hosted_homepage(member):
+        resources.append(("home", "", homepage))
     candidates = [("home", "", data.get("website"))]
     candidates.extend(("link", item.get("label", ""), item.get("url")) for item in data.get("links", []))
     seen = set()
@@ -497,7 +512,8 @@ def _join(records, **context):
                      if not r["data"].get("advisory")]
     opportunities.sort(key=lambda item: (priorities[item[1]], item[0]["data"].get("title", "")))
     return render_template("pages/join.html", site=site, opportunities=opportunities, guides=guides,
-                           is_open=any(state == "开放" for _, state in opportunities), **context)
+                           lead=_published_lead(site), is_open=any(state == "开放" for _, state in opportunities),
+                           **context)
 
 
 @bp.get("/join")

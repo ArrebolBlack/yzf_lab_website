@@ -3,7 +3,7 @@
 from flask import Blueprint, render_template
 
 from .i18n import localized
-from .views import _number, _rows
+from .views import _number, _published_lead, _rows, _site
 
 bp = Blueprint("community", __name__)
 
@@ -17,7 +17,7 @@ def education():
 
 @bp.get("/contact/")
 def contact():
-    return render_template("community/contact.html")
+    return render_template("community/contact.html", lead=_published_lead(_site()))
 
 
 def render_preview(record):

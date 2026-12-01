@@ -1,5 +1,6 @@
 {% extends 'pages/layout.html' %}
 {% from 'pages/join_fields.html' import doctoral_faq, status_label %}
+{% from 'pages/person_fields.html' import lead_profile_link %}
 
 {% block title %}{{ tr('加入我们', 'Join Us') }} · {{ site.name }}{% endblock %}
 {% block description %}{{ site.join_intro or tr('实验室申请指南和联系方式。', 'Application guidance and contact details for the lab.') }}{% endblock %}
@@ -12,6 +13,7 @@
     <header class="join-introduction" id="-join-us">
       <h1>{{ tr('加入我们', 'Join Us') }}</h1>
       {% if site.join_intro %}<p>{{ site.join_intro }}</p>{% endif %}
+      {{ lead_profile_link(lead) }}
       {% if email_url(site.email) %}<a href="{{ email_url(site.email) }}">{{ site.email }}</a>{% endif %}
     </header>
     {% if guides %}

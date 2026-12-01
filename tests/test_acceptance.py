@@ -156,6 +156,41 @@ class WebsiteAcceptance(unittest.TestCase):
                 self.assertNotIn(label, self.page("/" + kind).html)
                 self.assertNotIn(slug, self.page("/sitemap.xml").html)
 
+    def test_personal_home_links_follow_published_member_and_language(self):
+        faculty = {"role": "负责人", "membership": "current"}
+        self.save("people", "zhaofei-yu", {
+            **faculty, "name": "余肇飞", "english_name": "Zhaofei Yu", "email": "yu@example.org",
+        }, new=True)
+        self.save("people", "other-faculty", {
+            **faculty, "name": "另一位教师", "website": "https://faculty.example.org/",
+        }, new=True)
+        settings = self.site(lead_member="zhaofei-yu", email="yu@example.org")
+        self.save("site", "lab", settings)
+        for language, target in (("zh", "/zhaofei-yu/"), ("en", "/zhaofei-yu/en/")):
+            for path in ("/", "/people", "/people/zhaofei-yu", "/join", "/contact/"):
+                with self.subTest(language=language, path=path):
+                    self.assertIn(target, self.page(f"{path}?lang={language}").urls)
+            # Names and portraits still open the member dossier. A language cookie also works.
+            directory = self.page("/people")
+            self.assertIn(target, directory.urls)
+            self.assertIn("/people/zhaofei-yu", {urlsplit(url).path for url in directory.urls})
+            other = self.page("/people/other-faculty")
+            self.assertIn("https://faculty.example.org/", other.urls)
+            self.assertNotIn(target, other.urls)
+
+        self.save("site", "lab", {**settings, "email": "group@example.org"})
+        self.assertNotIn("/zhaofei-yu/en/", self.page("/contact/").urls)
+        self.assertIn("/zhaofei-yu/en/", self.page("/join").urls)
+        self.save("site", "lab", {**settings, "lead_member": "other-faculty"})
+        self.assertNotIn("/zhaofei-yu/en/", self.page("/join").urls)
+        self.assertIn("/people/other-faculty?lang=en", self.page("/").urls)
+
+        self.save("site", "lab", settings)
+        self.change_state("people", "zhaofei-yu", "withdraw")
+        for path in ("/", "/people", "/join", "/contact/"):
+            with self.subTest(withdrawn=path):
+                self.assertNotIn("/zhaofei-yu/en/", self.page(path).urls)
+
     def test_authors_alumni_and_preprint_keep_stable_links(self):
         self.save("research", "geometry", {
             "title": "几何研究示例", "summary": "研究问题", "body": "研究说明",

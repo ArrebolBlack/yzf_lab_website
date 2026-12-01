@@ -26,7 +26,7 @@ def session_secret(directory):
 
 
 def create_app(config=None):
-    from . import admin, auth, community, i18n, legacy_media, legacy_urls, media, projects, store, views, work
+    from . import admin, auth, community, i18n, legacy_media, legacy_urls, media, personal, projects, store, views, work
     from .schema import safe_video_url
 
     directory = instance_directory()
@@ -61,6 +61,7 @@ def create_app(config=None):
     app.register_blueprint(work.bp)
     app.register_blueprint(community.bp)
     app.register_blueprint(projects.bp)
+    personal.init_app(app)
     app.register_blueprint(admin.bp)
     legacy_urls.init_app(app)
     with app.app_context():
@@ -101,7 +102,7 @@ def create_app(config=None):
         from xml.etree.ElementTree import Element, SubElement, tostring
 
         urls = ["", "people", "publications", "news", "join", "gallery/",
-                "education/", "contact/", "datasets/", "recent-work/"]
+                "education/", "contact/", "datasets/", "recent-work/", "zhaofei-yu/", "zhaofei-yu/en/"]
         details = {"people": "people/{}", "publications": "publications/{}", "news": "news/{}",
                    "join": "join/{}", "work": "recent-work/{}/", "projects": "project/{}/"}
         for kind, pattern in details.items():

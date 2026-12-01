@@ -1,3 +1,12 @@
+{% macro lead_profile_link(lead, lab_fallback=false) -%}
+  {% set homepage = hosted_homepage(lead) %}
+  {% if homepage %}
+    <a class="text-link" href="{{ homepage }}">{{ tr(lead.data.name ~ '的个人主页', lead.data.name ~ '’s personal website') }}</a>
+  {% elif lead and lab_fallback %}
+    <a href="{{ url_for('web.person', slug=lead.slug) }}">{{ tr('负责人','Principal investigator') }} · {{ lead.data.name }}</a>
+  {% endif %}
+{%- endmacro %}
+
 {% macro portrait(member) -%}
   {% set src = asset_url(member.image) or asset_url(member.portrait_url) %}
   {% set seal = url_for('static', filename='imagery/pku-seal-red.png') %}

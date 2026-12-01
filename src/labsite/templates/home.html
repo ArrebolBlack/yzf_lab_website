@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% from 'pages/area.html' import area with context %}
 {% from 'pages/macros.html' import paper_links, author_list %}
+{% from 'pages/person_fields.html' import lead_profile_link %}
 {% from 'projects/sample.html' import sample_strip, sample_player with context %}
 
 {% block title %}{{ site.name or 'YZF Lab' }}{% if site.unit %} · {{ site.unit }}{% endif %}{% endblock %}
@@ -164,7 +165,7 @@
     <section class="home-frame home-join" aria-labelledby="join-title">
       <div><h2 id="join-title">{{ tr('加入我们','Join our lab') }}</h2>
         {% if site.join_intro %}<p>{{ site.join_intro }}</p>{% endif %}
-        {% if site.lead_member and site.lead_member in people_by_slug %}<a href="{{ url_for('web.person',slug=site.lead_member) }}">{{ tr('负责人','Principal investigator') }} · {{ people_by_slug[site.lead_member].data.name }}</a>{% endif %}
+        {{ lead_profile_link(people_by_slug.get(site.get('lead_member')), lab_fallback=true) }}
       </div>
       <a class="join-link" href="{{ url_for('web.join') }}">{{ tr('查看申请指南','How to apply') }} <span aria-hidden="true">→</span></a>
     </section>

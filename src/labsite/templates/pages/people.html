@@ -48,7 +48,7 @@
                     <p>{{ position(item) }}</p>
                     {% if item.membership == 'alumni' and item.destination %}<p>{{ item.destination }}</p>{% endif %}
                   {% endif %}
-                  {% set resources = member_contact_links(item) %}
+                  {% set resources = member_contact_links(person) %}
                   {% if resources %}<div class="person-resources">
                     {% for symbol, text, href in resources %}{{ profile_resource(symbol, text, href, compact=true) }}{% endfor %}
                   </div>{% endif %}
