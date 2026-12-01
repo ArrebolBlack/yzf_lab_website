@@ -1,0 +1,25 @@
+{% macro resources(links) %}
+  {% if links %}
+    <ul class="community-links">
+    {% for link in links if external_url(link.url) %}
+      <li><a class="text-link" href="{{ external_url(link.url) }}">{{ link.label }} <span aria-hidden="true">↗</span></a></li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
+
+{% macro contacts(site) %}
+  <dl class="fact-list">
+    {% if email_url(site.email) %}
+      <div>
+        <dt>{{ tr('科研与申请咨询', 'Research and application enquiries') if site.footer_email else tr('公共邮箱', 'Contact email') }}</dt>
+        <dd><a class="text-link" href="{{ email_url(site.email) }}">{{ site.email }}</a></dd>
+      </div>
+    {% endif %}
+    {% if email_url(site.footer_email) and site.footer_email != site.email %}
+      <div><dt>{{ tr('网站联系邮箱', 'Website contact') }}</dt><dd><a class="text-link" href="{{ email_url(site.footer_email) }}">{{ site.footer_email }}</a></dd></div>
+    {% endif %}
+    {% if site.unit %}<div><dt>{{ tr('所属单位', 'Affiliation') }}</dt><dd>{{ site.unit }}</dd></div>{% endif %}
+    {% if site.address %}<div><dt>{{ tr('办公地址', 'Office address') }}</dt><dd>{{ site.address }}</dd></div>{% endif %}
+  </dl>
+{% endmacro %}

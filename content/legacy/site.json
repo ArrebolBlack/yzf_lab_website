@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "lab",
+    "data": {
+      "name": "脑启发实验室",
+      "english_name": "Brain-inspired Lab",
+      "unit": "北京大学人工智能研究院",
+      "unit_url": "https://www.ai.pku.edu.cn/",
+      "headline": "神经形态视觉\n与脉冲网络",
+      "intro": "我们从视网膜神经元的放电记录中重建画面，研究脉冲网络的训练方法，并用脉冲相机追踪高速运动的物体。",
+      "hero_image": "/static/imagery/recvidar-car-sequence.webp",
+      "hero_caption": "三帧车辆重建画面取自北京大学 2019 年发布的 PKU-Spike-High-Speed 数据集。",
+      "lead_member": "zhaofei-yu",
+      "featured_project": "recvidarreal2019",
+      "featured_papers": ["c-4", "c-3"],
+      "timezone": "Asia/Shanghai",
+      "demo": false,
+      "team_intro": "余肇飞主持的研究项目包括脑神经编码与解码，以及用神经形态视觉检测和识别高速目标。成员页列有各自的研究方向与论文。",
+      "team_photo_url": "https://brain-inspired-lab.github.io/images/team/team.jpg",
+      "team_photo_caption": "视频与视觉技术国家工程研究中心年度工作总结会议合影，2024 年 12 月 27 日",
+      "footer_links": [
+        {"label": "GitHub", "url": "https://github.com/hcypkuwork"},
+        {"label": "北京大学", "url": "https://www.pku.edu.cn/"}
+      ],
+      "funders": [
+        {"label": "视频与视觉技术国家工程研究中心", "url": "https://idm.pku.edu.cn/yjzxgk/yjzxgk.htm", "image": "https://brain-inspired-lab.github.io/images/funders/NERC.jpg"},
+        {"label": "北京大学计算机学院", "url": "https://cs.pku.edu.cn/", "image": "https://brain-inspired-lab.github.io/images/funders/pku_cs.png"},
+        {"label": "北京大学人工智能研究院", "url": "https://www.ai.pku.edu.cn/", "image": "https://brain-inspired-lab.github.io/images/funders/pku_ai.png"}
+      ],
+      "i18n": {"en": {
+        "name": "Brain-inspired Perception and Computing",
+        "unit": "Institute for Artificial Intelligence, Peking University",
+        "headline": "Neuromorphic vision\nand spiking networks",
+        "intro": "We reconstruct images from retinal spikes, study how spiking networks learn, and use spike cameras to track fast-moving objects.",
+        "hero_caption": "Three reconstructed frames from the PKU-Spike-High-Speed dataset released by Peking University in 2019.",
+        "team_intro": "Zhaofei Yu leads projects on neural encoding and decoding and on detecting fast-moving objects with neuromorphic sensors. Member profiles list individual research interests and publications.",
+        "team_photo_caption": "Group photograph at the annual meeting of the National Engineering Research Center for Video and Visual Technology, December 27, 2024.",
+        "footer_links": [
+          {"label": "GitHub", "url": "https://github.com/hcypkuwork"},
+          {"label": "Peking University", "url": "https://www.pku.edu.cn/"}
+        ],
+        "funders": [
+          {"label": "National Engineering Research Center for Video and Visual Technology", "url": "https://idm.pku.edu.cn/en/About_NERCVT/About_NERCVT.htm", "image": "https://brain-inspired-lab.github.io/images/funders/NERC.jpg"},
+          {"label": "School of Computer Science, Peking University", "url": "https://cs.pku.edu.cn/", "image": "https://brain-inspired-lab.github.io/images/funders/pku_cs.png"},
+          {"label": "Institute for Artificial Intelligence, Peking University", "url": "https://www.ai.pku.edu.cn/", "image": "https://brain-inspired-lab.github.io/images/funders/pku_ai.png"}
+        ]
+      }}
+    }
+  }
+]

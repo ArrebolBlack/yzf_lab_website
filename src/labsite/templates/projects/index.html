@@ -1,0 +1,16 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import page_header %}
+{% block title %}{{ tr('研究数据集', 'Research datasets') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ tr('查找实验室收录的脉冲视觉数据集、样例与论文。', 'Browse the lab’s spike-vision datasets, examples and related papers.') }}{% endblock %}
+{% block page_content %}
+  {{ page_header('Research datasets', '研究数据集') }}
+  <a class="back-link" href="{{ url_for('work.index') }}">{{ tr('近期工作', 'Recent work') }} <span aria-hidden="true">→</span></a>
+  {% for project in projects %}
+    <article class="archive-row">
+      <h2 class="record-title"><a href="{{ url_for('projects.detail', slug=project.slug) }}">{{ project.data.title }}</a></h2>
+      <p class="record-summary">{{ project.data.summary }}</p>
+    </article>
+  {% else %}
+    <p class="empty">{{ tr('暂无已公开的数据集介绍。', 'No datasets have been published yet.') }}</p>
+  {% endfor %}
+{% endblock %}

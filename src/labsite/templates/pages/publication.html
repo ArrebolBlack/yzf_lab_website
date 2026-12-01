@@ -1,0 +1,71 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import author_list, paper_links, stage_label %}
+{% from 'pages/paper_figures.html' import paper_image_url, figure_dialog with context %}
+{% set paper = record.data %}
+
+{% block title %}{{ paper.title or tr('论文草稿', 'Publication draft') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ (paper.contribution or paper.summary or paper.title)|truncate(165) }}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='papers.css') }}">
+  <script src="{{ url_for('static', filename='papers.js') }}" defer></script>
+{% endblock %}
+
+{% block page_content %}
+  <a class="back-link" href="{{ list_url }}"><span aria-hidden="true">←</span> {{ tr('返回论文列表', 'Back to publications') }}</a>
+  <article class="article">
+    <header class="article-head">
+      <p class="record-meta">
+        {% if paper.venue_short %}<span>{{ paper.venue_short }}</span>{% endif %}
+        {% if paper.year %}<span>{{ paper.year }}</span>{% endif %}
+        {% if paper.topic %}<span class="tag">{{ paper_topic_label(paper.topic) }}</span>{% endif %}
+        {% if paper.stage %}<span class="tag">{{ stage_label(paper.stage) }}</span>{% endif %}
+      </p>
+      <h1 class="detail-title">{{ paper.title or tr('论文草稿', 'Publication draft') }}</h1>
+      {% if paper.authors %}<p class="authors">{{ author_list(record, people_by_slug) }}</p>{% endif %}
+      {% if paper.venue %}<p class="record-meta">{{ paper.venue }}</p>{% endif %}
+      {% if paper.doi %}<p class="record-meta">DOI {{ paper.doi }}</p>{% endif %}
+      {{ paper_links(record, citation=not is_preview) }}
+    </header>
+    {% set image = paper_image_url(paper) %}
+    {% if image %}
+      <figure class="article-image">
+        <a href="{{ image }}" data-paper-figure aria-label="{{ tr('放大论文配图', 'Enlarge figure') }} · {{ paper.title }}">
+          <img src="{{ image }}" alt="{{ image_alt(paper.image) if paper.image else paper.title }}" loading="lazy" decoding="async">
+        </a>
+        {% if paper.image_caption %}<figcaption data-paper-caption>{{ paper.image_caption }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+    {% if paper.contribution %}
+      <section>
+        <h2 class="section-title">{{ tr('研究贡献', 'Contribution') }}</h2>
+        <p class="body-text">{{ paper.contribution }}</p>
+      </section>
+    {% endif %}
+    {% if paper.summary %}
+      <section>
+        <h2 class="section-title">{{ tr('研究简述', 'Research summary') }}</h2>
+        <p class="body-text">{{ paper.summary }}</p>
+      </section>
+    {% endif %}
+    {% set result = asset_url(paper.result_image) %}
+    {% if result %}
+      <figure id="result-figure" class="article-image">
+        <a href="{{ result }}" data-paper-figure aria-label="{{ tr('放大结果图', 'Enlarge results figure') }} · {{ paper.title }}">
+          <img src="{{ result }}" alt="{{ image_alt(result) }}" loading="lazy" decoding="async">
+        </a>
+        {% if paper.result_caption %}<figcaption data-paper-caption>{{ paper.result_caption }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+    {% if resolved_directions %}
+      <section>
+        <h2 class="section-title">{{ tr('研究方向', 'Research areas') }}</h2>
+        <ul class="link-list">
+          {% for direction in resolved_directions %}
+            <li><a href="{{ url_for('web.research', _anchor=direction.slug) }}">{{ direction.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </article>
+  {% if image or result %}{{ figure_dialog() }}{% endif %}
+{% endblock %}

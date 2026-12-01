@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+{% set name = '招募条目' if kind == 'join' else kinds[kind] %}
+{% set title_labels = {'people':'姓名','publications':'论文题名','news':'动态标题','research':'方向名称','join':'招募条目','site':'实验室名称','work':'工作标题','courses':'课程名称','projects':'项目名称'} %}
+{% block title %}{{ name }}管理{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <div class="eyebrow">{{ '网站管理' if kind == 'site' else '内容管理' }}</div>
+    <h1>{{ name }}{% if kind != 'site' %}管理{% endif %}</h1>
+  </div>
+  <div class="page-actions">
+    {% if kind == 'site' %}
+    <a class="btn primary" href="{{ url_for('admin.edit', kind=kind, slug='lab') }}">编辑站点设置</a>
+    {% else %}
+    <a class="btn primary" href="{{ url_for('admin.new', kind=kind) }}"><span aria-hidden="true">＋</span> 新建{{ name }}</a>
+    {% endif %}
+  </div>
+</header>
+<section class="panel record-panel" aria-labelledby="list-heading">
+  <div class="panel-head">
+    <h2 id="list-heading">记录列表</h2>
+    <span class="record-count">{{ total }} 条记录</span>
+  </div>
+  <form class="filters" method="get" action="{{ url_for('admin.listing', kind=kind) }}" role="search">
+    <div class="field query-field">
+      <label for="q">关键词</label>
+      <input type="search" id="q" name="q" value="{{ q }}" placeholder="{{ {'people':'搜索姓名、角色或方向','publications':'搜索题名、作者、会刊或 DOI','news':'搜索标题或正文'}.get(kind, '搜索栏目内容') }}">
+    </div>
+    <div class="field">
+      <label for="status">记录状态</label>
+      <select id="status" name="status">
+        <option value="">全部非回收站记录</option>
+        {% for value, label in statuses.items() %}
+        <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">筛选</button>
+    {% if q or status %}<a class="quiet-link" href="{{ url_for('admin.listing', kind=kind) }}">清除筛选</a>{% endif %}
+  </form>
+  {% if q or status %}<p class="match-count" role="status">符合条件的记录共 {{ items|length }} 条</p>{% endif %}
+  {% if items %}
+  <table class="record-table">
+    <thead>
+      <tr><th scope="col">{{ title_labels[kind] }}</th><th scope="col">当前状态</th><th scope="col">最近修改</th><th scope="col"><span class="visually-hidden">操作</span></th></tr>
+    </thead>
+    <tbody>
+    {% for record in items %}
+      {% set title = record_title(record) %}
+      <tr>
+        <th class="record-name" scope="row">
+          <a href="{{ url_for('admin.edit', kind=kind, slug=record.slug) }}">{{ title }}</a>
+          {% if kind != 'site' %}<span class="record-slug">{{ record.slug }}</span>{% endif %}
+        </th>
+        <td class="record-state">
+          <span class="status {{ record.status }}">{{ statuses.get(record.status, record.status) }}</span>
+          {% if record.status == 'published' and record.has_draft %}<span class="draft-note">有草稿</span>{% endif %}
+        </td>
+        <td class="record-date"><span class="mobile-label">修改于 </span><time datetime="{{ record.updated_at }}">{{ display_time(record.updated_at) }}</time></td>
+        <td class="record-action"><a href="{{ url_for('admin.edit', kind=kind, slug=record.slug) }}" aria-label="{{ '查看与恢复' if record.status == 'trash' else '编辑' }}{{ title }}">{{ '查看与恢复' if record.status == 'trash' else '编辑' }} <span aria-hidden="true">→</span></a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    {% if q or status %}
+      <h3>没有符合条件的记录</h3>
+      <a href="{{ url_for('admin.listing', kind=kind) }}">清除筛选并查看全部记录</a>
+    {% else %}
+      <h3>还没有{{ name }}记录</h3>
+      {% if kind == 'site' %}<a href="{{ url_for('admin.edit', kind=kind, slug='lab') }}">填写站点设置</a>
+      {% else %}<a href="{{ url_for('admin.new', kind=kind) }}">新建第一条{{ name }}记录</a>{% endif %}
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

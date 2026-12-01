@@ -1,0 +1,167 @@
+{% extends "admin/base.html" %}
+{% from "admin/fields.html" import render_field with context %}
+{% set name = '招募条目' if kind == 'join' else kinds[kind] %}
+{% set trashed = record and record.status == 'trash' %}
+{% set heading = '站点设置' if kind == 'site' else (('查看' if trashed else '编辑') if record else '新建') ~ name %}
+{% block title %}{{ heading }}{% endblock %}
+{% macro state_form(action, label, danger=false, confirmation='', version_id=none) %}
+<form method="post" action="{{ url_for('admin.change_state', kind=kind, slug=record.slug) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="revision" value="{{ revision }}">
+  <input type="hidden" name="action" value="{{ action }}">
+  {% if version_id is not none %}<input type="hidden" name="version_id" value="{{ version_id }}">{% endif %}
+  <button class="btn{% if danger %} danger{% endif %}" type="submit" {% if confirmation %}data-confirm="{{ confirmation }}"{% endif %}>{{ label }}</button>
+</form>
+{% endmacro %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <a class="eyebrow" href="{{ url_for('admin.listing', kind=kind, status='trash' if trashed else '') }}">← {{ name }}列表</a>
+    <h1>{{ heading }}</h1>
+  </div>
+  {% if not trashed %}
+    <div class="page-actions">
+      <button class="btn" type="submit" form="record-editor" name="action" value="draft">保存草稿</button>
+      <button class="btn" type="submit" form="record-editor" name="action" value="preview">保存并预览</button>
+      <button class="btn primary" type="submit" form="record-editor" name="action" value="publish">发布</button>
+    </div>
+  {% endif %}
+</header>
+{% if error_message %}
+<div class="error-summary" role="alert">
+  <strong>{{ '记录已变更' if conflict else '此次提交未保存' }}</strong>
+  <p>{{ error_message }}</p>
+  {% if field_errors %}<p>{% for key in field_errors %}<a href="#field-{{ key }}">前往需要修改的字段</a>{% endfor %}</p>{% endif %}
+  {% if duplicate %}<a href="{{ url_for('admin.edit', kind='publications', slug=duplicate) }}" target="_blank" rel="noopener">打开同 DOI 论文核对 ↗</a>{% endif %}
+  {% if conflict and record %}
+  <p>本页保留了您的输入。请先<a href="{{ url_for('admin.edit', kind=kind, slug=record.slug) }}" target="_blank" rel="noopener">打开最新版本 ↗</a>核对差异，再编辑并提交。</p>
+  {% elif conflict %}
+  <p>本页保留了您的输入。请核对地址标识，或返回列表打开已有记录。</p>
+  {% endif %}
+</div>
+{% endif %}
+{% if similar %}
+<div class="notice">
+  <strong>发现相近的论文题名</strong>
+  <p>请核对是否已经录入同一篇论文。</p>
+  <ul>{% for row in similar %}<li><a href="{{ url_for('admin.edit', kind='publications', slug=row.slug) }}" target="_blank" rel="noopener">{{ record_title(row) }} ↗</a></li>{% endfor %}</ul>
+</div>
+{% endif %}
+<div class="editor-layout">
+  <div class="stack">
+    {% if trashed and not error_message %}
+    <section class="panel">
+      <div class="panel-head"><h2>{{ record_title(record) }}</h2></div>
+      <div class="panel-body">
+        <p>此记录已移入回收站。恢复为草稿后可以继续编辑、预览和发布。</p>
+        {{ state_form('restore', '恢复为草稿') }}
+      </div>
+    </section>
+    {% else %}
+    <form id="record-editor" class="stack" method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="revision" value="{{ revision }}">
+      <input type="hidden" name="initial_slug" value="{{ slug }}">
+      <datalist id="media-paths">
+        {% for item in media_items %}<option value="{{ item.path }}" label="{{ item.label }}"></option>{% endfor %}
+      </datalist>
+      {% for label, fields in groups %}
+        {% set is_disclosure = kind == 'publications' and not loop.first %}
+        {% if is_disclosure %}
+        <details class="panel" {% if field_errors.keys()|list|select('in', fields|map(attribute='key')|list)|list %}open{% endif %}>
+          <summary>{{ label }}</summary>
+        {% else %}
+        <section class="panel"><div class="panel-head"><h2>{{ label }}</h2></div>
+        {% endif %}
+          <div class="panel-body form-grid">
+            {% for f in fields %}{{ render_field(f) }}{% endfor %}
+          </div>
+        {% if is_disclosure %}</details>{% else %}</section>{% endif %}
+      {% endfor %}
+      {% if english_fields %}
+      <details class="panel" {% if field_errors.keys()|list|select('in', english_fields|map(attribute='name')|list)|list %}open{% endif %}>
+        <summary>英文内容</summary>
+        <div class="panel-body form-grid">
+          <p class="field-help wide">填写英文页要显示的文字、图片或链接。单个字段留空时，英文页沿用已有内容。列表按这里的顺序整组显示。</p>
+          {% for f in english_fields %}{{ render_field(f, data.get('i18n', {}).get('en', {})) }}{% endfor %}
+        </div>
+      </details>
+      {% endif %}
+      {% if kind not in ('site', 'join') %}
+      <details class="panel" {% if 'slug' in field_errors %}open{% endif %}>
+        <summary>页面地址</summary>
+        <div class="panel-body field">
+          <label for="field-slug">地址标识</label>
+          <input id="field-slug" name="slug" value="{{ slug }}" {% if record and record.published_at %}readonly{% endif %} aria-describedby="slug-help">
+          <p class="field-help" id="slug-help">{{ '首次发布后地址固定，原有链接可继续访问。' if record and record.published_at else '系统已生成标识。首次发布前可改为简短的英文或数字，单词之间用短横线连接。' }}</p>
+          {% if field_errors.slug %}<p class="field-error">{{ field_errors.slug }}</p>{% endif %}
+        </div>
+      </details>
+      {% endif %}
+      {% if trashed %}
+      <p>记录已移入回收站。本页保留了您提交的内容以便复制。<a href="{{ url_for('admin.edit', kind=kind, slug=record.slug) }}" target="_blank" rel="noopener">打开恢复页面 ↗</a></p>
+      {% else %}
+      <div class="button-row">
+        <button class="btn" type="submit" name="action" value="draft">保存草稿</button>
+        <button class="btn" type="submit" name="action" value="preview">保存并预览</button>
+        <button class="btn primary" type="submit" name="action" value="publish">发布</button>
+      </div>
+      {% endif %}
+    </form>
+    {% endif %}
+  </div>
+  <aside class="stack" aria-label="发布状态和历史版本">
+    <section class="panel">
+      <div class="panel-head"><h2>发布状态</h2></div>
+      <div class="panel-body stack">
+      {% if record %}
+        <span class="status {{ record.status }}">{{ statuses[record.status] }}</span>
+        {% if record.status == 'published' and record.has_draft %}<p>有未发布的修改。访客仍可查看上次发布的内容。</p>{% endif %}
+        <dl class="record-meta">
+          <dt>当前版本</dt><dd>第 {{ revision }} 版</dd>
+          <dt>最近保存</dt><dd>{{ display_time(record.updated_at) }}</dd>
+          <dt>操作员</dt><dd>{{ record.updated_by or '—' }}</dd>
+          {% if record.published_at %}<dt>首次发布</dt><dd>{{ display_time(record.published_at) }}</dd>{% endif %}
+        </dl>
+        {% if not trashed %}
+        <div class="button-row">预览已保存内容
+          <a href="{{ url_for('admin.preview', kind=kind, slug=record.slug) }}">中文</a>
+          <a href="{{ url_for('admin.preview', kind=kind, slug=record.slug, lang='en') }}">English</a>
+        </div>
+        {% endif %}
+        {% if locations %}
+        <a href="{{ locations[0][1] }}" target="_blank" rel="noopener">打开公开页面 ↗</a>
+        {% endif %}
+      {% else %}
+        <span class="status draft">尚未保存</span>
+        <p>可以先保存未填完的草稿，再补全发布所需的内容。</p>
+      {% endif %}
+      </div>
+    </section>
+    {% if locations|length > 1 %}
+    <details class="panel"><summary>关联的公开页面（{{ locations|length - 1 }}）</summary><div class="panel-body">
+      <ul>{% for label, href in locations[1:] %}<li><a href="{{ href }}" target="_blank" rel="noopener">{{ label }} ↗</a></li>{% endfor %}</ul>
+    </div></details>
+    {% endif %}
+    {% if record and not trashed %}
+    <details class="panel"><summary>历史版本（{{ history|length }}）</summary>
+      <div class="panel-body"><ol class="history-list">
+        {% for item in history %}
+        <li>
+          <strong>第 {{ item.revision }} 版 · {{ actions.get(item.action, item.action) }}</strong>
+          <div>{{ display_time(item.created_at) }} · {{ item.actor }}</div>
+          {% if item.revision != revision %}{{ state_form('version', '恢复此版本为草稿', version_id=item.id) }}{% endif %}
+        </li>
+        {% endfor %}
+      </ol></div>
+    </details>
+    <section class="panel"><div class="panel-head"><h2>记录操作</h2></div>
+      <div class="panel-body button-row">
+      {% if locations %}{{ state_form('withdraw', '撤回公开版', true, '撤回后，访客将无法访问这条记录。确认撤回？') }}{% endif %}
+      {{ state_form('trash', '移入回收站', true, '确定将这条记录移入回收站？已有公开版会同时撤下。') }}
+      </div>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

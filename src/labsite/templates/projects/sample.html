@@ -1,0 +1,24 @@
+{% macro sample_strip(picture, sample, lang, href='', link_label='', priority=false) -%}
+  {% set frames = sample.sample_frames if sample.sample_image else [] %}
+  <div{% if frames %} class="frame-strip"{% endif %}>
+    {% if href %}<a class="sample-picture" href="{{ href }}" aria-label="{{ link_label }}">{% endif %}
+    <img src="{{ picture }}" alt="{{ '' if href or sample.sample_caption else image_alt(picture, sample.title) }}"{% if priority %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {% if href %}</a>{% endif %}
+    {% if frames %}
+      <ol class="frame-numbers" aria-label="{{ 'Frame numbers from left to right' if lang == 'en' else '从左到右的帧号' }}">
+        {% for number in frames %}
+          <li>{{ ('Frame ' ~ number) if lang == 'en' else ('第 ' ~ number ~ ' 帧') }}</li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </div>
+{%- endmacro %}
+
+{% macro sample_player(video, sample, lang) -%}
+  {% set poster = asset_url(sample.sample_poster) %}
+  <video class="sample-video" controls playsinline preload="none"{% if poster %} poster="{{ poster }}"{% endif %}
+    aria-label="{{ ('Sample video' if lang == 'en' else '样例视频') ~ ' · ' ~ sample.title }}">
+    <source src="{{ video }}" type="video/mp4">
+    <a href="{{ video }}">{{ 'Open video' if lang == 'en' else '打开视频' }}</a>
+  </video>
+{%- endmacro %}

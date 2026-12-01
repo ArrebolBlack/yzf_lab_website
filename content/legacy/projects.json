@@ -1,0 +1,822 @@
+[
+  {
+    "slug": "spift-spikingly-flying-things",
+    "data": {
+      "title": "SPIFT(Spikingly Flying Things)",
+      "summary": "SPIFT 用模拟脉冲相机记录物体的平移和旋转，为高速运动中的逐像素光流估计提供训练数据。",
+      "body": "数据由 100 类随机场景组成，每个场景包含 500 帧脉冲。模拟相机按 40 kHz 采样。每隔 10 帧或 20 帧给出一个稠密位移场。原始脉冲保存在 test.dat 中，对应图像和 .flo 光流文件分目录存放。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/spift.png",
+      "links": [
+        {
+          "label": "百度网盘数据（提取码 5331）",
+          "url": "https://pan.baidu.com/s/1A5U9lsNyViGEQIyulSE8vg"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/spift-spikingly-flying-things/"
+        },
+        {
+          "label": "模拟场景及光流",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift.png"
+        },
+        {
+          "label": "光流动画 1",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift_result_1.gif"
+        },
+        {
+          "label": "光流动画 2",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift_result_2.gif"
+        },
+        {
+          "label": "每隔 10 帧的光流示例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift_result_3.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "SPIFT supplies dense motion labels for training optical flow estimators on spike-camera recordings of simulated moving objects.",
+          "body": "The simulator samples at 40 kHz. Each of the 100 scene categories includes translation and rotation against random backgrounds, with 500 spike frames per scene. Flow fields are provided at intervals of 10 and 20 frames. The test.dat spike stream is paired with images and .flo files.",
+          "links": [
+            {
+              "label": "Baidu dataset (access code 5331)",
+              "url": "https://pan.baidu.com/s/1A5U9lsNyViGEQIyulSE8vg"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/spift-spikingly-flying-things/"
+            },
+            {
+              "label": "Simulated scenes and optical flow",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift.png"
+            },
+            {
+              "label": "Optical flow example 1",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift_result_1.gif"
+            },
+            {
+              "label": "Optical flow example 2",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift_result_2.gif"
+            },
+            {
+              "label": "Flow sampled every 10 frames",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/spift_result_3.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "momvidarreal2021",
+    "data": {
+      "title": "momVidarReal2021",
+      "summary": "51 段实拍序列记录了球类运动、日常物品和多个物体交错运动的场景，供高速视觉算法重建图像、检测物体或分析运动。",
+      "body": "相机以 20 kHz 采样，输出分辨率为 400 × 250 的二值脉冲流。数据涵盖 13 段球类运动、8 段复杂运动、8 段特殊场景和 22 段日常场景。无人机与球同场、乒乓球发球和激光点等片段可分别用于观察遮挡、快速轨迹与亮点运动。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/Bananas_1.gif",
+      "links": [
+        {
+          "label": "OpenI 数据集",
+          "url": "https://openi.pcl.ac.cn/Cordium/SpikeCV/datasets/dirs/958f62b1-a9fa-48f5-a4f2-844427288f9c?type=-1"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/momvidarreal2021/"
+        },
+        {
+          "label": "香蕉场景",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Bananas_1.gif"
+        },
+        {
+          "label": "羽毛球触网",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Badminton_HitNet2.gif"
+        },
+        {
+          "label": "篮球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Basketball_2.gif"
+        },
+        {
+          "label": "无人机与球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/DroneAndBalls_3.gif"
+        },
+        {
+          "label": "旋转与相机运动",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Flying-Rotation-Ego.gif"
+        },
+        {
+          "label": "飞行中的球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/FlyingBalls.gif"
+        },
+        {
+          "label": "纸牌与乒乓球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/FlyingPokerPingpong.gif"
+        },
+        {
+          "label": "足球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Football_1.gif"
+        },
+        {
+          "label": "键盘",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Keyboard_1.gif"
+        },
+        {
+          "label": "激光点",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/LaserPoint_5-1.gif"
+        },
+        {
+          "label": "激光点阵",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/LaserPoint_Matrix.gif"
+        },
+        {
+          "label": "生活场景",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/LifeScene_1-1.gif"
+        },
+        {
+          "label": "橙子",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Orange_.gif"
+        },
+        {
+          "label": "乒乓球发球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Pingpong_Serve.gif"
+        },
+        {
+          "label": "网球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Tennisball_2.gif"
+        },
+        {
+          "label": "基于时间间隔的重建",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/interval_method.gif"
+        },
+        {
+          "label": "基于时间窗口的重建",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/window_method.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "These 51 real spike recordings capture flying objects, sports and everyday scenes for image reconstruction, detection and motion analysis.",
+          "body": "The camera records binary spikes at 20 kHz on a 400 × 250 sensor. The collection includes 13 ball-sport sequences, eight complex-motion sequences, eight special cases and 22 everyday scenes. A drone moving among balls, a table tennis serve and moving laser points illustrate different tracking conditions.",
+          "links": [
+            {
+              "label": "Dataset on OpenI",
+              "url": "https://openi.pcl.ac.cn/Cordium/SpikeCV/datasets/dirs/958f62b1-a9fa-48f5-a4f2-844427288f9c?type=-1"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/momvidarreal2021/"
+            },
+            {
+              "label": "Bananas",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Bananas_1.gif"
+            },
+            {
+              "label": "Shuttlecock hitting the net",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Badminton_HitNet2.gif"
+            },
+            {
+              "label": "Basketball",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Basketball_2.gif"
+            },
+            {
+              "label": "Drone and balls",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/DroneAndBalls_3.gif"
+            },
+            {
+              "label": "Rotation and camera motion",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Flying-Rotation-Ego.gif"
+            },
+            {
+              "label": "Flying balls",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/FlyingBalls.gif"
+            },
+            {
+              "label": "Playing cards and table tennis ball",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/FlyingPokerPingpong.gif"
+            },
+            {
+              "label": "Football",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Football_1.gif"
+            },
+            {
+              "label": "Keyboard",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Keyboard_1.gif"
+            },
+            {
+              "label": "Laser points",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/LaserPoint_5-1.gif"
+            },
+            {
+              "label": "Laser dot matrix",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/LaserPoint_Matrix.gif"
+            },
+            {
+              "label": "Everyday scene",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/LifeScene_1-1.gif"
+            },
+            {
+              "label": "Orange",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Orange_.gif"
+            },
+            {
+              "label": "Table tennis serve",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Pingpong_Serve.gif"
+            },
+            {
+              "label": "Tennis ball",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Tennisball_2.gif"
+            },
+            {
+              "label": "Interval-based reconstruction",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/interval_method.gif"
+            },
+            {
+              "label": "Window-based reconstruction",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/window_method.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "rssf-real-scenes-with-spike-and-flow",
+    "data": {
+      "title": "RSSF(Real Scenes with Spike and Flow)",
+      "summary": "RSSF 从 Slow Flow 的实拍视频模拟脉冲流，为每个像素提供多个时间间隔的位移标签，让模型可以在真实纹理上学习运动。",
+      "body": "41 个场景中，30 个用于训练、11 个用于测试。相邻画面之间插入 20 个时间步，光流与脉冲分别按 20、40、60 个时间步配对。测试部分从每个场景取前 200 个光流场，共 2,200 个。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_train.png",
+      "links": [
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/rssf-real-scenes-with-spike-and-flow/"
+        },
+        {
+          "label": "训练集样例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_train.png"
+        },
+        {
+          "label": "测试集样例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_test.png"
+        },
+        {
+          "label": "数据集统计图",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_statistics.png"
+        },
+        {
+          "label": "RSSF 场景动画（约 41 MB）",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_1024_optimized.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "RSSF turns real footage from Slow Flow into simulated spike streams and aligns it with flow labels at several time intervals.",
+          "body": "Of the 41 scenes, 30 are used for training and 11 for testing. The conversion interpolates 20 steps between successive frames and pairs the spike streams with flow fields spanning 20, 40 or 60 steps. The test split takes 200 flow fields from each scene for a total of 2,200.",
+          "links": [
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/rssf-real-scenes-with-spike-and-flow/"
+            },
+            {
+              "label": "Training examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_train.png"
+            },
+            {
+              "label": "Test examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_test.png"
+            },
+            {
+              "label": "Dataset statistics",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_statistics.png"
+            },
+            {
+              "label": "RSSF scene animation (about 41 MB)",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rssf_1024_optimized.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "pku-spike-stereo-and-spike-kitti",
+    "data": {
+      "title": "PKU-Spike-Stereo and Spike-KITTI",
+      "summary": "两套双目脉冲数据用来研究深度估计。PKU-Spike-Stereo 采集室内外场景，Spike-KITTI 将道路场景的左右图像转换为脉冲流。",
+      "body": "实拍系统将两台 400 × 250、20 kHz 的脉冲相机与 ZED 深度相机同步。PKU-Spike-Stereo 收录 10,750 对脉冲样本和 877 组同步深度标注。Spike-KITTI 的 200 对数据中，160 对用于训练，40 对用于测试。旧项目页提供论文及样例，未列出公开数据下载地址。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-spike-stereo-result.png",
+      "links": [
+        {
+          "label": "双目深度估计论文（PDF）",
+          "url": "https://www.jdl.link/doc/2011/20221228_Learning_Stereo_Depth_Estimation_with_Bio-Inspired_Spike_Cameras.pdf"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/pku-spike-stereo-and-spike-kitti/"
+        },
+        {
+          "label": "双目脉冲深度估计结果",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-spike-stereo-result.png"
+        },
+        {
+          "label": "数据集结构",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-spike-stereo.png"
+        },
+        {
+          "label": "Spike-KITTI 测试结果",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/kitti-result.png"
+        },
+        {
+          "label": "室内样例 1",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/in1.gif"
+        },
+        {
+          "label": "室内样例 2",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/in2.gif"
+        },
+        {
+          "label": "室内样例 3",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/in3.gif"
+        },
+        {
+          "label": "室外样例 1",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/out1.gif"
+        },
+        {
+          "label": "室外样例 2",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/out2.gif"
+        },
+        {
+          "label": "室外样例 3",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/out3.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "These two datasets pair left and right spike streams for estimating depth. PKU-Spike-Stereo uses indoor and outdoor recordings, while Spike-KITTI converts road imagery from KITTI to spikes.",
+          "body": "The physical rig synchronizes two 400 × 250 spike cameras operating at 20 kHz with a ZED depth camera. It produced 10,750 spike pairs and 877 synchronized depth annotations. Spike-KITTI uses 160 training pairs and 40 test pairs. The original project page lists the paper and sample sequences without a data download.",
+          "links": [
+            {
+              "label": "Stereo depth estimation paper (PDF)",
+              "url": "https://www.jdl.link/doc/2011/20221228_Learning_Stereo_Depth_Estimation_with_Bio-Inspired_Spike_Cameras.pdf"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/pku-spike-stereo-and-spike-kitti/"
+            },
+            {
+              "label": "Stereo spike depth estimates",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-spike-stereo-result.png"
+            },
+            {
+              "label": "Dataset structure",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-spike-stereo.png"
+            },
+            {
+              "label": "Spike-KITTI evaluation",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/kitti-result.png"
+            },
+            {
+              "label": "Indoor sequence 1",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/in1.gif"
+            },
+            {
+              "label": "Indoor sequence 2",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/in2.gif"
+            },
+            {
+              "label": "Indoor sequence 3",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/in3.gif"
+            },
+            {
+              "label": "Outdoor sequence 1",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/out1.gif"
+            },
+            {
+              "label": "Outdoor sequence 2",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/out2.gif"
+            },
+            {
+              "label": "Outdoor sequence 3",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/out3.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "recvidarreal2019",
+    "data": {
+      "title": "recVidarReal2019",
+      "summary": "一组数据用固定的脉冲相机记录驶过的汽车和高速旋转的物体。另一组从行驶中的列车上拍摄，记录沿线的树林、铁路和高架桥。",
+      "body": "相机在 400 × 250 个像素上记录二值脉冲。Zhao 等人在 ICCV 2021 的工作中使用其中的高速运动场景，检验从脉冲流重建高分辨率图像的方法。北京大学视频技术国家工程实验室与数字媒体研究所拥有数据版权，数据仅供学术使用。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/recvidar.png",
+      "sample_image": "/static/imagery/recvidar-car-sequence.webp",
+      "sample_video": "/static/imagery/recvidar-car.mp4",
+      "sample_poster": "/static/imagery/recvidar-car-poster.webp",
+      "sample_frames": [34, 67, 134],
+      "sample_caption": "一辆汽车以约 100 公里/小时驶过固定脉冲相机。重建画面取自北京大学 PKU-Spike-High-Speed 数据集（2019）。",
+      "links": [
+        {
+          "label": "北京大学数据集发布页与使用许可",
+          "url": "https://www.pkuml.org/resources/pku-spike-high-speed.html"
+        },
+        {
+          "label": "用脉冲流重建高分辨率图像（ICCV 2021）",
+          "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Zhao_Super_Resolve_Dynamic_Scene_From_Continuous_Spike_Streams_ICCV_2021_paper.html"
+        },
+        {
+          "label": "OpenI 数据集",
+          "url": "https://openi.pcl.ac.cn/Cordium/SpikeCV/datasets/dirs/57050f24-f6da-4670-bf2f-3134ca625cdc?type=-1"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/recvidarreal2019/"
+        },
+        {
+          "label": "recVidarReal2019 数据集示例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/recvidar.png"
+        },
+        {
+          "label": "气球",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/ballon.gif"
+        },
+        {
+          "label": "时速 100 公里的汽车",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/car-100kmh.gif"
+        },
+        {
+          "label": "森林",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/forest.gif"
+        },
+        {
+          "label": "铁路",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/railway.gif"
+        },
+        {
+          "label": "旋转样例 1",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rotation1.gif"
+        },
+        {
+          "label": "旋转样例 2",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rotation2.gif"
+        },
+        {
+          "label": "旋转样例 2×",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/rotation2x.gif"
+        },
+        {
+          "label": "从时速 350 公里的列车上拍摄的画面",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/train-350kmh.gif"
+        },
+        {
+          "label": "高架桥",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/viaduct-bridge.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "A stationary spike camera recorded passing vehicles and rapidly rotating objects. A second set of recordings shows forests, railway tracks and a viaduct as seen from a moving train.",
+          "body": "The camera records binary spikes on a 400 × 250 pixel array. In their ICCV 2021 paper, Zhao et al. used high-speed scenes from this dataset to evaluate a method for reconstructing high-resolution images from spike streams. The National Engineering Laboratory for Video Technology and the Institute of Digital Media at Peking University hold the copyright. The data are available for academic use only.",
+          "sample_caption": "A car passes a fixed spike camera at about 100 km/h. Reconstruction from PKU-Spike-High-Speed (Peking University, 2019).",
+          "links": [
+            {
+              "label": "Dataset and terms of use at Peking University",
+              "url": "https://www.pkuml.org/resources/pku-spike-high-speed.html"
+            },
+            {
+              "label": "Super Resolve Dynamic Scene From Continuous Spike Streams (ICCV 2021)",
+              "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Zhao_Super_Resolve_Dynamic_Scene_From_Continuous_Spike_Streams_ICCV_2021_paper.html"
+            },
+            {
+              "label": "Dataset on OpenI",
+              "url": "https://openi.pcl.ac.cn/Cordium/SpikeCV/datasets/dirs/57050f24-f6da-4670-bf2f-3134ca625cdc?type=-1"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/recvidarreal2019/"
+            },
+            {
+              "label": "recVidarReal2019 examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/recvidar.png"
+            },
+            {
+              "label": "Balloon",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/ballon.gif"
+            },
+            {
+              "label": "Car at 100 km/h",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/car-100kmh.gif"
+            },
+            {
+              "label": "Forest",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/forest.gif"
+            },
+            {
+              "label": "Railway",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/railway.gif"
+            },
+            {
+              "label": "Rotation sequence 1",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rotation1.gif"
+            },
+            {
+              "label": "Rotation sequence 2",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rotation2.gif"
+            },
+            {
+              "label": "Rotation sequence 2×",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/rotation2x.gif"
+            },
+            {
+              "label": "View from a train traveling at 350 km/h",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/train-350kmh.gif"
+            },
+            {
+              "label": "Viaduct",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/viaduct-bridge.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "motvidarreal2020",
+    "data": {
+      "title": "motVidarReal2020",
+      "summary": "motVidarReal2020 用 Vidar 相机拍摄多个数字目标的运动，供多目标检测和跟踪实验使用。",
+      "body": "真实记录以二值脉冲流存储，采样率可达 20 kHz。连续脉冲保留了数字目标在短时间内的位置变化，可用同一片段比较目标跟踪和脉冲图像重建方法。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/motvidar2020.gif",
+      "links": [
+        {
+          "label": "OpenI 数据集",
+          "url": "https://openi.pcl.ac.cn/Cordium/SpikeCV/datasets/dirs/912209cb-1740-4187-a1d3-b930e478d53e?type=-1"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/motvidarreal2020/"
+        },
+        {
+          "label": "多个数字目标的运动",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/motvidar2020.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "motVidarReal2020 records several moving digit targets with a Vidar camera for multi-object detection and tracking.",
+          "body": "Real sequences are stored as binary spike streams sampled at up to 20 kHz. They capture the short-time motion of individual digits and can be used to compare tracking and spike reconstruction methods on the same recording.",
+          "links": [
+            {
+              "label": "Dataset on OpenI",
+              "url": "https://openi.pcl.ac.cn/Cordium/SpikeCV/datasets/dirs/912209cb-1740-4187-a1d3-b930e478d53e?type=-1"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/motvidarreal2020/"
+            },
+            {
+              "label": "Motion of digit targets",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/motvidar2020.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "dense-spike-and-outdoor-spike",
+    "data": {
+      "title": "DENSE-spike and Outdoor-spike",
+      "summary": "DENSE-spike 和 Outdoor-spike 把模拟脉冲与真实道路录像带入同一个单目深度估计问题，用于考察训练方法能否适应实拍环境。",
+      "body": "DENSE-spike 在 CARLA 中改变天气与光照，提供 8 条带深度标签的序列，按 5 条训练、2 条验证和 1 条测试划分。Outdoor-spike 用 400 × 250 的 Vidar 相机以 40 kHz 记录了 33 段实景道路。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/Outdoor-spike.png",
+      "links": [
+        {
+          "label": "DENSE-spike 数据（提取码 1008）",
+          "url": "https://pan.baidu.com/s/1Lg2spMW4OYlsYy0iT4u_7g"
+        },
+        {
+          "label": "Outdoor-spike 数据（提取码 1997）",
+          "url": "https://pan.baidu.com/s/1hji5GnFH5Ke_nDt-1Q76rg"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/dense-spike-and-outdoor-spike/"
+        },
+        {
+          "label": "Outdoor-spike 道路场景",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/Outdoor-spike.png"
+        },
+        {
+          "label": "DENSE-spike 样例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/dense-spike-result.png"
+        },
+        {
+          "label": "Outdoor-spike 样例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/outdoor-spike-result.png"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "DENSE-spike pairs simulated spikes with depth, while Outdoor-spike records real roads. Together they support tests of how well monocular depth models transfer to a physical camera.",
+          "body": "DENSE-spike varies weather and lighting in CARLA. Its eight sequences are split into five for training, two for validation and one for testing. Outdoor-spike contains 33 road sequences recorded at 40 kHz with a 400 × 250 Vidar sensor.",
+          "links": [
+            {
+              "label": "DENSE-spike data (access code 1008)",
+              "url": "https://pan.baidu.com/s/1Lg2spMW4OYlsYy0iT4u_7g"
+            },
+            {
+              "label": "Outdoor-spike data (access code 1997)",
+              "url": "https://pan.baidu.com/s/1hji5GnFH5Ke_nDt-1Q76rg"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/dense-spike-and-outdoor-spike/"
+            },
+            {
+              "label": "Outdoor-spike road scenes",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/Outdoor-spike.png"
+            },
+            {
+              "label": "DENSE-spike examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/dense-spike-result.png"
+            },
+            {
+              "label": "Outdoor-spike examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/outdoor-spike-result.png"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "sses-spike-based-synthetic-validation-dataset-for-extreme-scenarios-in-autonomous-driving",
+    "data": {
+      "title": "SSES (Spike-based Synthetic validation dataset for Extreme Scenarios in autonomous driving)",
+      "summary": "SSES 模拟交通险情中的脉冲视觉观测，检验光流估计方法在车辆、行人或骑行者快速运动时的表现。",
+      "body": "研究者用 CARLA 制作 10 种交通场景，包含雨、雾和不同街道环境。每段持续 0.5 至 1.5 秒。500 fps 的渲染图像经插值后用于模拟 40 kHz 脉冲相机，并配有 RGB 帧、光流、实例分割和深度标注。原项目页公开了结果图，未提供数据下载。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/sses.png",
+      "links": [
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/sses-spike-based-synthetic-validation-dataset-for-extreme-scenarios-in-autonomous-driving/"
+        },
+        {
+          "label": "极端驾驶场景模拟",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/sses.png"
+        },
+        {
+          "label": "算法在 SSES 上的结果",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/sses_result.png"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "SSES simulates spike-camera recordings of hazardous traffic scenarios to evaluate optical flow estimates as vehicles, pedestrians and cyclists move.",
+          "body": "The ten CARLA scenarios include rain, fog and different street layouts. Each lasts 0.5 to 1.5 seconds. Images rendered at 500 fps are interpolated to simulate a 40 kHz spike camera. The sequences pair spikes with RGB, flow, instance masks and depth. The original page provides example results without a dataset download.",
+          "links": [
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/sses-spike-based-synthetic-validation-dataset-for-extreme-scenarios-in-autonomous-driving/"
+            },
+            {
+              "label": "Simulated driving scenarios",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/sses.png"
+            },
+            {
+              "label": "Method results on SSES",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/sses_result.png"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "phm-photo-realistic-high-speed-motion",
+    "data": {
+      "title": "PHM(Photo-realistic High-speed Motion)",
+      "summary": "PHM 提供十类逼真的高速运动场景，用于测试脉冲光流和运动去模糊。全部像素都有位移标签，数据格式与 SPIFT 一致。",
+      "body": "约 25,100 帧覆盖球、风扇和纸牌等对象。Poker 动画对比相隔 10 帧与 20 帧时的光流。原项目建议评测时排除运动幅度异常大的 Fly 场景。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/phm.png",
+      "links": [
+        {
+          "label": "百度网盘数据（提取码 5331）",
+          "url": "https://pan.baidu.com/s/1A5U9lsNyViGEQIyulSE8vg"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/phm-photo-realistic-high-speed-motion/"
+        },
+        {
+          "label": "PHM 高速场景",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/phm.png"
+        },
+        {
+          "label": "光流动画 1",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/phm_result_1.gif"
+        },
+        {
+          "label": "每隔 10 帧的光流示例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/phm_result_2.gif"
+        },
+        {
+          "label": "Poker 场景的不同时间间隔对比",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/poker.gif"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "PHM is a test set of ten realistic high-speed scenes with dense optical flow labels, intended for spike-based motion estimation and deblurring. Its data format matches SPIFT.",
+          "body": "Roughly 25,100 frames cover objects such as balls, fans and playing cards. The Poker animation compares flow estimates at separations of 10 and 20 frames. The project authors advise excluding the Fly sequence from evaluation because of its unusually extreme motion.",
+          "links": [
+            {
+              "label": "Baidu dataset (access code 5331)",
+              "url": "https://pan.baidu.com/s/1A5U9lsNyViGEQIyulSE8vg"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/phm-photo-realistic-high-speed-motion/"
+            },
+            {
+              "label": "PHM high-speed scenes",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/phm.png"
+            },
+            {
+              "label": "Optical flow example 1",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/phm_result_1.gif"
+            },
+            {
+              "label": "Flow sampled every 10 frames",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/phm_result_2.gif"
+            },
+            {
+              "label": "Time intervals in the Poker scene",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/poker.gif"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "pku-vidar-dvs",
+    "data": {
+      "title": "PKU-Vidar-DVS",
+      "summary": "PKU-Vidar-DVS 将 Vidar 的脉冲与 DVS 的异步事件配对，供高速、低照度场景中的目标检测和多传感器融合研究使用。",
+      "body": "数据包含 490 段约 5 秒的序列。标注以 50 Hz 给出，涵盖 9 个物体类别、约 21.55 万个边界框。Vidar 以 20 kHz 记录 400 × 250 的脉冲帧，DVS 为每次亮度变化记录时间、位置和极性。",
+      "image_url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-result.png",
+      "links": [
+        {
+          "label": "OpenI 数据集",
+          "url": "https://openi.pcl.ac.cn/lijianing/PKU-Vidar-DVS/datasets"
+        },
+        {
+          "label": "实验室原项目页",
+          "url": "https://brain-inspired-lab.github.io/project/pku-vidar-dvs/"
+        },
+        {
+          "label": "PKU-Vidar-DVS 检测示例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-result.png"
+        },
+        {
+          "label": "数据集参数对照",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-compare.png"
+        },
+        {
+          "label": "配对传感器的可视化样例",
+          "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-see-result.png"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "summary": "PKU-Vidar-DVS pairs spikes from a Vidar sensor with asynchronous DVS events for object detection in fast motion and low light.",
+          "body": "The collection contains 490 recordings of about five seconds each. Annotations at 50 Hz yield approximately 215,500 bounding boxes across nine categories. Vidar supplies 400 × 250 spike frames at 20 kHz. DVS events provide the time, location and polarity of brightness changes.",
+          "links": [
+            {
+              "label": "Dataset on OpenI",
+              "url": "https://openi.pcl.ac.cn/lijianing/PKU-Vidar-DVS/datasets"
+            },
+            {
+              "label": "Original lab project page",
+              "url": "https://brain-inspired-lab.github.io/project/pku-vidar-dvs/"
+            },
+            {
+              "label": "PKU-Vidar-DVS detection examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-result.png"
+            },
+            {
+              "label": "Dataset parameter comparison",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-compare.png"
+            },
+            {
+              "label": "Paired sensor examples",
+              "url": "https://brain-inspired-lab.github.io/images/dataset_image/pku-vidar-dvs-see-result.png"
+            }
+          ]
+        }
+      }
+    }
+  }
+]

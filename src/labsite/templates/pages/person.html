@@ -1,0 +1,93 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/person_fields.html' import portrait, position, facts with context %}
+
+{% block title %}{{ record.data.name or tr('未命名成员', 'Unnamed member') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ record.data.bio|default('', true)|truncate(150) or ((record.data.name or '') ~ ' · ' ~ site.name) }}{% endblock %}
+
+{% block page_content %}
+  {% set member = record.data %}
+  <a class="back-link" href="{{ url_for('web.people') }}"><span aria-hidden="true">←</span> {{ tr('返回成员', 'All people') }}</a>
+  <article class="article profile">
+    <header class="profile-header">
+      {{ portrait(member) }}
+      <div class="profile-identity">
+        <p class="meta">
+          {{ position(member) }}
+          {% if member.membership == 'alumni' %} · {{ tr('校友', 'Alumni') }}
+          {% elif member.membership == 'affiliate' %} · {{ tr('关联教师', 'Affiliated faculty') }}
+          {% elif member.role == '负责人' and member.position %} · {{ tr('实验室负责人', 'Principal investigator') }}{% endif %}
+        </p>
+        <h1>{{ member.name or tr('未命名成员', 'Unnamed member') }}</h1>
+        {% if member.english_name and member.english_name != member.name %}<p class="intro" lang="en">{{ member.english_name }}</p>{% endif %}
+      </div>
+      <div class="profile-access">
+        {% set email = email_url(member.email) %}
+        {% set website = external_url(member.website) %}
+        <div class="resource-links" role="group" aria-label="{{ tr('联系方式与论文', 'Contact and publications') }}">
+          {% if email %}<a href="{{ email }}">{{ member.email }}</a>
+          {% else %}<a href="{{ url_for('community.contact') }}">{{ tr('联系实验室', 'Contact the lab') }}</a>{% endif %}
+          {% if website %}<a href="{{ website }}">{{ tr('个人主页', 'Personal website') }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% for link in (member.links or [])|unique(attribute='url', case_sensitive=true) if external_url(link.url) and external_url(link.url) != website %}
+            <a href="{{ external_url(link.url) }}">{{ link.label }} <span aria-hidden="true">↗</span></a>
+          {% endfor %}
+          {% if related_papers %}<a href="#publications">{{ tr('相关论文', 'Publications') }} <span aria-hidden="true">↓</span></a>{% endif %}
+        </div>
+        {% if member.contact_note %}<p class="meta">{{ member.contact_note }}</p>{% endif %}
+      </div>
+    </header>
+    {% if member.bio %}
+      <section id="biography">
+        <h2 class="subheading">{{ tr('个人简介', 'Biography') }}</h2>
+        <div class="body-text">{{ member.bio }}</div>
+      </section>
+    {% endif %}
+    {% if member.interests or resolved_directions %}
+      <section>
+        <h2 class="subheading">{{ tr('研究方向', 'Research interests') }}</h2>
+        {% if member.interests %}<p>{{ member.interests }}</p>{% endif %}
+        {% if resolved_directions %}
+          <div class="resource-links">
+            {% for direction in resolved_directions %}
+              <a href="{{ url_for('web.research', _anchor=direction.slug) }}">{{ direction.data.title }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+    {{ facts(tr('现任职务', 'Appointments'), member.affiliations, 'appointments') }}
+    {{ facts(tr('教育背景', 'Education'), member.education, 'education') }}
+    {{ facts(tr('研究与工作经历', 'Experience'), member.experience, 'experience') }}
+    {{ facts(tr('科研项目', 'Funded research'), member.programs, 'research-program') }}
+    {{ facts(tr('荣誉与奖励', 'Honors and awards'), member.honors, 'honors') }}
+    {% if mentors or member.start_year or (member.membership == 'alumni' and (member.end_year or member.destination)) %}
+      <dl class="fact-list">
+        {% if mentors %}
+          <div><dt>{{ tr('导师', 'Supervisors') }}</dt>
+            <dd>{% for mentor in mentors %}<a href="{{ url_for('web.person', slug=mentor.slug) }}">{{ mentor.data.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}</dd>
+          </div>
+        {% endif %}
+        {% if member.start_year %}<div><dt>{{ tr('入组年份', 'Joined') }}</dt><dd>{{ tr(member.start_year|string ~ ' 年', member.start_year) }}</dd></div>{% endif %}
+        {% if member.membership == 'alumni' %}
+          {% if member.end_year %}<div><dt>{{ tr('离组年份', 'Left') }}</dt><dd>{{ tr(member.end_year|string ~ ' 年', member.end_year) }}</dd></div>{% endif %}
+          {% if member.destination %}<div><dt>{{ tr('毕业去向', 'After graduation') }}</dt><dd>{{ member.destination }}</dd></div>{% endif %}
+        {% endif %}
+      </dl>
+    {% endif %}
+    {% if related_papers %}
+      <section id="publications">
+        <h2 class="subheading">{{ tr('相关论文', 'Publications') }}</h2>
+        <ul class="link-list">
+          {% for paper in related_papers %}
+            <li>
+              <a href="{{ url_for('web.publication', slug=paper.slug) }}">{{ paper.data.title }}</a>
+              <span class="meta">{{ paper.data.venue }}{% if paper.data.year %} · {{ paper.data.year }}{% endif %}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    {% if external_url(member.source_url) %}
+      <p class="resource-links"><a href="{{ external_url(member.source_url) }}">{{ tr('个人资料存档', 'Archived lab profile') }} <span aria-hidden="true">↗</span></a></p>
+    {% endif %}
+  </article>
+{% endblock %}

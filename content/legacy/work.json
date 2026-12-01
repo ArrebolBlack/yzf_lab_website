@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "neuromorphic-computing-paradigms-enhance-robustness-through-spiking-neural-networks",
+    "data": {
+      "order": 1,
+      "title": "利用脉冲神经网络的时序特性提高图像识别的鲁棒性",
+      "summary": "图像中的识别线索可以编码在较早发出的脉冲中。在这些线索出现后就读出分类结果，可以减小后续扰动对判断的影响。",
+      "body": "研究人员分别改变图像编码方式和网络读出时间，观察图像扰动何时开始影响分类。在 CIFAR-10 实验中，三种编码保留了同一图像的不同信息。模型将三组信号合并，在训练时学习脉冲之间的时间关系。",
+      "results": "研究人员用四类对抗扰动测试 CIFAR-10 图像，所有模型采用 ResNet-18 架构。使用融合编码和时序训练时，两种解码方式在受扰图像上的平均准确率为 42.3% 和 48.5%，常规网络为 24.2%。在原始图像上，两种解码方式的准确率分别为 81.9% 和 84.0%，常规网络为 85.8%。",
+      "citation": "Jianhao Ding, Zhaofei Yu, Jian K. Liu, Tiejun Huang. Nature Communications 16, 10175 (2025).",
+      "image_url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/core-method.png",
+      "image_caption": "脉冲网络的训练、图像编码与解码时机。",
+      "source_url": "https://brain-inspired-lab.github.io/recent-work/neuromorphic-computing-paradigms-enhance-robustness-through-spiking-neural-networks/",
+      "topics": ["脉冲神经网络", "对抗鲁棒性", "神经形态计算"],
+      "links": [
+        {"label": "期刊原文", "url": "https://www.nature.com/articles/s41467-025-65197-x"}
+      ],
+      "papers": ["j-6"],
+      "figures": [
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/background-problem.png", "caption": "三组时间曲线显示扰动前后的神经元膜电位，以及恒定扰动与时序高斯噪声的差别。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/core-method.png", "caption": "以犬类图像为例，图中标出脉冲序列的编码、解码所用的时间段及不再参与判断的后续脉冲。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/representative-results.png", "caption": "柱状图比较人工神经网络与三种脉冲网络配置在干净和受扰样本上的分类准确率。"}
+      ],
+      "i18n": {
+        "en": {
+          "title": "Neuromorphic Computing Paradigms Enhance Robustness through Spiking Neural Networks",
+          "summary": "A spiking classifier can receive the visual cues it needs in the first part of a spike train. Reading its prediction at that point reduces the influence of perturbations that arrive later.",
+          "body": "The authors varied the input encoding and the readout time to trace when a perturbation began to affect the predicted class. On CIFAR-10, they combined three encodings of each image and trained the network to use the timing relationships among spikes.",
+          "results": "The experiment tested four types of adversarial perturbation on CIFAR-10. All models used ResNet-18. With fused encoding and temporal training, the two readouts averaged 42.3% and 48.5% accuracy on perturbed images. The conventional network averaged 24.2%. On clean images the two readouts reached 81.9% and 84.0%, compared with 85.8% for the conventional network.",
+          "image_caption": "Training a spiking network and choosing when to read its response to an image.",
+          "topics": ["spiking neural networks", "adversarial robustness", "neuromorphic computing"],
+          "links": [
+            {"label": "Journal article", "url": "https://www.nature.com/articles/s41467-025-65197-x"}
+          ],
+          "figures": [
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/background-problem.png", "caption": "Membrane potential over time before and after perturbation. The panels include constant perturbations and temporal Gaussian noise."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/core-method.png", "caption": "A dog image illustrates how a classifier encodes visual evidence into spikes and reads the response within a limited time window."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/neuromorphic-robustness/representative-results.png", "caption": "Classification accuracy on clean and perturbed inputs for a conventional network and three spiking-network configurations."}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "care-bn-precise-moving-statistics-for-stabilizing-spiking-neural-networks-in-reinforcement-learning",
+    "data": {
+      "order": 2,
+      "title": "CaRe-BN：用更准确的批归一化统计量稳定脉冲强化学习",
+      "summary": "强化学习策略不断更新，脉冲网络各层激活值的均值和方差也随之改变。CaRe-BN 在训练中更新这两个统计量，并定期用经验回放中的样本校准估计值。",
+      "body": "Ca-BN 根据当前估计的可信度，调节每次更新对均值和方差的影响。Re-BN 则定期从经验回放中抽取样本，重新估计归一化所用的统计量。部署时，归一化可以并入网络权重，因此推理无需增加运算。",
+      "results": "论文在 Atari 游戏和 MuJoCo 连续控制任务中评估了该方法。表 1 比较了五项 MuJoCo 任务的最高平均回报，每项使用五个随机种子。采用 TD3 和 CLIF 脉冲神经元时，CaRe-BN 在其中三项超过常规网络，五项的平均相对增益为 5.9%。",
+      "citation": "Zijie Xu, Xinyu Shi, Yiting Dong, Zihan Huang, Zhaofei Yu. International Conference on Learning Representations (ICLR), 2026.",
+      "image_url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/core-method.png",
+      "image_caption": "Ca-BN 持续更新统计量，Re-BN 定期重新校准。",
+      "source_url": "https://brain-inspired-lab.github.io/recent-work/care-bn-precise-moving-statistics-for-stabilizing-spiking-neural-networks-in-reinforcement-learning/",
+      "topics": ["脉冲神经网络", "强化学习", "批归一化"],
+      "links": [
+        {"label": "OpenReview 论文页", "url": "https://openreview.net/forum?id=AaZVrbElhC"},
+        {"label": "ICLR 论文集", "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5321b1dabcd2be188d796c21b733e8c7-Abstract-Conference.html"},
+        {"label": "作者代码", "url": "https://github.com/xuzijie32/CaRe-BN"}
+      ],
+      "papers": ["c-2"],
+      "figures": [
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/background-problem.png", "caption": "三个连续训练步中，实线和虚线分别表示真实与估计的输入激活分布，可比较普通批归一化与 CaRe-BN 的估计偏差。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/core-method.png", "caption": "流程图显示每一步的 Ca-BN 更新如何与周期性的 Re-BN 校准衔接。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/representative-results.png", "caption": "表格列出五项 TD3 连续控制任务的回报，各列汇总五个随机种子的结果。最右列为相对人工神经网络基线的平均性能增益。"}
+      ],
+      "i18n": {
+        "en": {
+          "title": "CaRe-BN: Precise Moving Statistics for Stabilizing Spiking Neural Networks in Reinforcement Learning",
+          "summary": "As a policy changes during reinforcement learning, the mean and variance of a spiking network’s activations can drift. CaRe-BN updates both estimates during training and periodically recalibrates them on samples from the replay buffer.",
+          "body": "The first component weights each update to the running mean and variance by confidence in the estimate. The second periodically draws a larger sample from experience replay to recalibrate the statistics. Normalization can be folded into the network weights for inference.",
+          "results": "The evaluation covered Atari games and continuous control in MuJoCo. Table 1 reports maximum average returns on five MuJoCo tasks, each evaluated with five random seeds. With TD3 and CLIF neurons, CaRe-BN exceeded the conventional network on three of the five tasks. The mean relative gain across all five was 5.9%.",
+          "image_caption": "Per-update estimation in Ca-BN and periodic recalibration in Re-BN.",
+          "topics": ["spiking neural networks", "reinforcement learning", "batch normalization"],
+          "links": [
+            {"label": "OpenReview paper", "url": "https://openreview.net/forum?id=AaZVrbElhC"},
+            {"label": "ICLR proceedings", "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5321b1dabcd2be188d796c21b733e8c7-Abstract-Conference.html"},
+            {"label": "Authors’ code", "url": "https://github.com/xuzijie32/CaRe-BN"}
+          ],
+          "figures": [
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/background-problem.png", "caption": "Solid and dashed curves compare actual and estimated activation distributions over three updates, for standard batch normalization and CaRe-BN."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/core-method.png", "caption": "The estimation diagram shows how consecutive confidence-weighted Ca-BN updates feed into a periodic Re-BN recalibration."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/care-bn-stabilizing-snn-rl/representative-results.png", "caption": "Returns for five continuous-control tasks with TD3, aggregated over five seeds. The final column reports average gain over the conventional network baseline."}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "slug": "usp-gaussian-unifying-spike-based-image-reconstruction-pose-correction-and-gaussian-splatting",
+    "data": {
+      "order": 3,
+      "title": "USP-Gaussian：联合优化脉冲图像重建、相机位姿与三维高斯渲染",
+      "summary": "脉冲图像中的噪声会干扰相机定位，也会影响新视角图像的质量。USP-Gaussian 利用多个视角对同一场景的观测，共同优化图像重建网络、相机位姿和三维场景。",
+      "body": "图像重建网络利用长短两种时间窗的脉冲数据恢复清晰画面。三维高斯渲染分支从估计的相机位姿生成对应视角。对齐两组画面提供了跨视角约束，使图像、相机位姿和三维场景表示得到共同优化。",
+      "results": "在四个合成场景上，作者先从清晰的渲染图像估计准确的初始位姿，再比较新视角图像。USP-Gaussian 的平均 PSNR 为 27.903 dB，SSIM 为 0.843，LPIPS 为 0.217。SpikeGS 的对应均值为 27.196 dB、0.832 和 0.244。",
+      "citation": "Kang Chen, Jiyuan Zhang, Zecheng Hao, Yajing Zheng, Tiejun Huang, Zhaofei Yu. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025, pp. 16609–16618. Highlight.",
+      "image_url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/core-method.png",
+      "image_caption": "脉冲图像重建与三维高斯渲染两条分支的联合训练流程。",
+      "source_url": "https://brain-inspired-lab.github.io/recent-work/usp-gaussian-unifying-spike-based-image-reconstruction-pose-correction-and-gaussian-splatting/",
+      "topics": ["脉冲相机", "三维重建", "高斯泼溅"],
+      "links": [
+        {"label": "CVPR 论文原文", "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_USP-Gaussian_Unifying_Spike-based_Image_Reconstruction_Pose_Correction_and_Gaussian_Splatting_CVPR_2025_paper.html"},
+        {"label": "作者代码与数据说明", "url": "https://github.com/chenkang455/USP-Gaussian"}
+      ],
+      "papers": ["c-14"],
+      "figures": [
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/background-problem.png", "caption": "网络结构、画面局部和训练曲线比较了联合训练与分别训练时的重建表现。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/core-method.png", "caption": "长短脉冲输入 Recon-Net，三维高斯分支渲染相应视角。图右侧标出两组画面的对齐关系。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/representative-results-1.png", "caption": "四个合成场景的定量结果表，列出各方法的 PSNR、SSIM、LPIPS 及其跨场景均值。"},
+        {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/representative-results-2.png", "caption": "合成场景的街道和建筑细节对比，含输入、多种重建方法、参考图及局部放大。"}
+      ],
+      "i18n": {
+        "en": {
+          "title": "USP-Gaussian: Unifying Spike-based Image Reconstruction, Pose Correction and Gaussian Splatting",
+          "summary": "Noise in an image reconstructed from spikes can distort the estimated camera pose and degrade a novel view. USP-Gaussian uses observations of the same scene from several viewpoints to refine the image reconstruction network, camera poses and 3D scene together.",
+          "body": "One branch reconstructs sharp images from long and short windows of spike data. A second renders the same views from a 3D Gaussian scene and estimated camera poses. Aligning the two sets of images gives the model a consistency check across viewpoints.",
+          "results": "For the comparison on four synthetic scenes, the authors estimated accurate initial poses from sharp rendered images. On novel views, USP-Gaussian averaged 27.903 dB PSNR, 0.843 SSIM and 0.217 LPIPS. SpikeGS averaged 27.196 dB, 0.832 and 0.244.",
+          "image_caption": "Joint training of the spike-to-image reconstruction and 3D Gaussian rendering branches.",
+          "topics": ["spike camera", "3D reconstruction", "gaussian splatting"],
+          "links": [
+            {"label": "CVPR paper", "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_USP-Gaussian_Unifying_Spike-based_Image_Reconstruction_Pose_Correction_and_Gaussian_Splatting_CVPR_2025_paper.html"},
+            {"label": "Authors’ code and dataset guide", "url": "https://github.com/chenkang455/USP-Gaussian"}
+          ],
+          "figures": [
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/background-problem.png", "caption": "A model diagram, image crops and PSNR training curves compare joint training with separate optimization of the reconstruction and rendering branches."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/core-method.png", "caption": "Recon-Net receives short and long windows of spikes. Images from that branch are aligned with matching views from the Gaussian renderer."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/representative-results-1.png", "caption": "Quantitative comparison of reconstructions on four synthetic scenes, with per-scene and mean PSNR, SSIM and LPIPS."},
+            {"url": "https://brain-inspired-lab.github.io/images/recent-work/usp-gaussian/representative-results-2.png", "caption": "Synthetic street and building scenes compare the input, reconstructions and reference images. Enlarged regions show differences in local detail."}
+          ]
+        }
+      }
+    }
+  }
+]

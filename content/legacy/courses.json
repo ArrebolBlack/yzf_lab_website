@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "numerical-analysis",
+    "data": {
+      "title": "数值分析",
+      "order": 1,
+      "level": "本科生课程",
+      "term": "第二学期",
+      "period": "2022 年至今",
+      "hours": "48 学时",
+      "summary": "在计算精度有限时，怎样判断一个数值解是否可信？课程通过误差分析与编程实验，比较算法的稳定性、收敛速度和计算代价。",
+      "body": "内容涵盖插值与逼近、数值积分与微分、线性和非线性方程、常微分方程、特征值问题与数值优化。",
+      "cover_url": "https://brain-inspired-lab.github.io/images/%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90.jpg",
+      "links": [{"label": "原站课程介绍", "url": "https://brain-inspired-lab.github.io/education/#numerical-analysis"}],
+      "i18n": {"en": {
+        "title": "Numerical Analysis",
+        "level": "Undergraduate",
+        "term": "Second semester",
+        "period": "2022–present",
+        "hours": "48 class hours",
+        "summary": "How reliable is a numerical solution when arithmetic has finite precision? Programming exercises and error analysis help students compare stability, convergence and cost.",
+        "body": "Topics range from interpolation and quadrature to equation solvers, ordinary differential equations, eigenvalues and numerical optimization.",
+        "links": [{"label": "Original course listing", "url": "https://brain-inspired-lab.github.io/education/#numerical-analysis"}]
+      }}
+    }
+  },
+  {
+    "slug": "neuroai-from-brain-science-to-brain-inspired-intelligence",
+    "data": {
+      "title": "NeuroAI：从脑科学到脑启发智能",
+      "order": 2,
+      "level": "本科生课程",
+      "term": "第一学期",
+      "period": "2025 年至今",
+      "hours": "36 学时",
+      "summary": "从单个神经元到多尺度脑模型，课程用仿真实验考察神经系统如何编码和处理信息，并探讨这些机制对人工智能的启发。",
+      "body": "授课内容包括电生理模型、网络动力学、神经形态计算与类脑网络训练。学生通过实验和小型研究项目联系模型与算法。",
+      "cover_url": "https://brain-inspired-lab.github.io/images/NeuroAI.png",
+      "links": [{"label": "原站课程介绍", "url": "https://brain-inspired-lab.github.io/education/#neuroai-from-brain-science-to-brain-inspired-intelligence"}],
+      "i18n": {"en": {
+        "title": "NeuroAI: From Brain Science to Brain-Inspired Intelligence",
+        "level": "Undergraduate",
+        "term": "First semester",
+        "period": "2025–present",
+        "hours": "36 class hours",
+        "summary": "Students simulate neural computation at scales ranging from individual neurons to brain networks and study how those mechanisms can inform AI.",
+        "body": "Experiments and small research projects connect electrophysiological models, neural coding and network dynamics with neuromorphic computing and the training of brain-inspired networks.",
+        "links": [{"label": "Original course listing", "url": "https://brain-inspired-lab.github.io/education/#neuroai-from-brain-science-to-brain-inspired-intelligence"}]
+      }}
+    }
+  },
+  {
+    "slug": "brain-cognition-and-computing",
+    "data": {
+      "title": "脑、认知与计算",
+      "order": 3,
+      "level": "研究生课程",
+      "term": "第一学期",
+      "period": "2021–2024 年",
+      "hours": "48 学时",
+      "summary": "从知觉、注意到记忆和决策，课程结合行为实验与建模，考察认知能力如何在神经系统中实现。",
+      "body": "学生用神经网络和贝叶斯认知模型解释实验现象，再讨论这些模型可以为智能算法提供哪些设计思路。",
+      "cover_url": "https://brain-inspired-lab.github.io/images/%E8%84%91%E8%AE%A4%E7%9F%A5%E4%B8%8E%E8%AE%A1%E7%AE%97.jpg",
+      "links": [{"label": "原站课程介绍", "url": "https://brain-inspired-lab.github.io/education/#brain-cognition-and-computing"}],
+      "i18n": {"en": {
+        "title": "Brain, Cognition, and Computing",
+        "level": "Graduate",
+        "term": "First semester",
+        "period": "2021–2024",
+        "hours": "48 class hours",
+        "summary": "Behavioral experiments and computational models connect perception, attention, memory and decision-making to their neural mechanisms.",
+        "body": "Students implement neural networks and Bayesian models of cognition, then examine what these accounts of behavior can contribute to the design of intelligent algorithms.",
+        "links": [{"label": "Original course listing", "url": "https://brain-inspired-lab.github.io/education/#brain-cognition-and-computing"}]
+      }}
+    }
+  },
+  {
+    "slug": "principles-of-machine-learning",
+    "data": {
+      "title": "机器学习原理",
+      "order": 4,
+      "level": "研究生课程",
+      "term": "第二学期",
+      "period": "2024 年至今",
+      "hours": "共 48 学时，负责其中 24 学时",
+      "summary": "以监督学习和无监督学习为起点，学生练习准备数据、训练模型、验证结果，并在简单应用中部署模型。",
+      "body": "课程比较逻辑回归、支持向量机、决策树和深度学习流程，讨论模型评估与优化。",
+      "cover_url": "https://brain-inspired-lab.github.io/images/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.jpeg",
+      "links": [{"label": "原站课程介绍", "url": "https://brain-inspired-lab.github.io/education/#principles-of-machine-learning"}],
+      "i18n": {"en": {
+        "title": "Principles of Machine Learning",
+        "level": "Graduate",
+        "term": "Second semester",
+        "period": "2024–present",
+        "hours": "48 class hours, including 24 taught by the instructor",
+        "summary": "Students work through data preparation, training, validation and deployment in supervised and unsupervised learning.",
+        "body": "Logistic regression, support vector machines and decision trees provide points of comparison with deep learning workflows. Practical exercises cover optimization and model evaluation.",
+        "links": [{"label": "Original course listing", "url": "https://brain-inspired-lab.github.io/education/#principles-of-machine-learning"}]
+      }}
+    }
+  }
+]

@@ -1,0 +1,58 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import external_links %}
+{% from 'projects/sample.html' import sample_strip, sample_player with context %}
+{% set item = record.data %}
+{% macro sample(url, caption) %}
+  <details class="dataset-sample" data-project-figure>
+    <summary>{{ caption }}</summary>
+    <figure class="article-image">
+      <template><img src="{{ url }}" alt="{{ caption }}" decoding="async"></template>
+      <p class="meta" role="status" data-loading="{{ tr('正在载入原图…', 'Loading image…') }}" data-error="{{ tr('预览未能载入，可打开原图。', 'The preview could not load. You can open the original image.') }}"></p>
+      <figcaption>{{ caption }} · <a href="{{ url }}">{{ tr('打开原图', 'Open original image') }}</a></figcaption>
+    </figure>
+  </details>
+{% endmacro %}
+{% block title %}{{ item.title or tr('数据集草稿', 'Dataset draft') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ (item.summary or item.title)|truncate(165) }}{% endblock %}
+{% block head %}
+  {% if item.sample_frames or item.sample_video %}<link rel="stylesheet" href="{{ url_for('static', filename='sample-frames.css') }}">{% endif %}
+  <script src="{{ url_for('static', filename='project-figures.js') }}" defer></script>
+{% endblock %}
+{% block page_content %}
+  <a class="back-link" href="{{ url_for('projects.index') }}"><span aria-hidden="true">←</span> {{ tr('全部研究数据集', 'All research datasets') }}</a>
+  <article class="article">
+    <header class="article-head">
+      <h1 class="detail-title">{{ item.title or tr('数据集草稿', 'Dataset draft') }}</h1>
+      {% if item.summary %}<p class="intro">{{ item.summary }}</p>{% endif %}
+      {{ external_links(resources, tr('数据与相关资源', 'Data and related resources'), tr('项目资源', 'Project resource')) }}
+    </header>
+    {% if item.body %}<p class="body-text">{{ item.body }}</p>{% endif %}
+    {% set video = safe_video_url(item.sample_video) %}
+    {% set picture = asset_url(item.sample_image) %}
+    {% if picture or video %}
+      <figure class="article-image">
+        {% if video %}{{ sample_player(video, item, language) }}{% endif %}
+        {% if picture %}{{ sample_strip(picture, item, language) }}{% endif %}
+        {% if item.sample_caption %}<figcaption>{{ item.sample_caption }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+    {% set local_cover = asset_url(item.image) %}
+    {% set preview_cover = cover and not animated and not local_cover %}
+    {% set cover_caption = cover_label or item.title or tr('科研配图', 'Research illustration') %}
+    {% if local_cover %}
+      <figure class="article-image"><img src="{{ local_cover }}" alt="{{ image_alt(item.image) }}" loading="lazy"></figure>
+    {% elif preview_cover %}
+      <figure class="article-image">
+        <img src="{{ cover }}" alt="{{ cover_caption }}" loading="lazy" decoding="async">
+        <figcaption>{{ cover_caption }} · <a href="{{ cover }}">{{ tr('打开原图', 'Open original image') }}</a></figcaption>
+      </figure>
+    {% endif %}
+    {% if figures or (cover and not preview_cover) %}
+      <section>
+        <h2 class="section-title">{{ tr('图表与样例', 'Figures and samples') }}</h2>
+        {% if cover and not preview_cover %}{{ sample(cover, cover_caption) }}{% endif %}
+        {% for figure in figures %}{{ sample(figure.url, figure.label) }}{% endfor %}
+      </section>
+    {% endif %}
+  </article>
+{% endblock %}

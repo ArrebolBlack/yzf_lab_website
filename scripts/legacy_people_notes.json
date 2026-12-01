@@ -1,0 +1,199 @@
+{
+  "baoyue-zhang": {
+    "bio": [
+      "在大连理工大学学习计算机科学后，进入北京大学人工智能研究院和计算机学院攻读博士，研究神经形态视觉与具身智能。",
+      "After studying computer science at Dalian University of Technology, Baoyue Zhang began doctoral research on neuromorphic vision and embodied AI at Peking University's Institute for Artificial Intelligence and School of Computer Science."
+    ]
+  },
+  "bingrui-guo": {
+    "bio": [
+      "在加州大学圣地亚哥分校学习数学与计算机科学。攻读博士期间，研究如何将脉冲相机用于具身智能。",
+      "Bingrui Guo studied mathematics and computer science at UC San Diego. His doctoral work at Peking University explores how spike cameras can be used in embodied AI."
+    ],
+    "experience": [
+      "2022–2025 年在 IBM 担任高级软件工程师。",
+      "2022–2025 · Senior Software Engineer at IBM."
+    ]
+  },
+  "changqing-su": {
+    "bio": [
+      "在余肇飞指导下研究超快速三维成像与脑启发视觉，使用的成像设备包括光场显微镜、事件相机和脉冲相机。参与发表的成果见于 Photonics Research、Optics Express、CVPR 和 ACM MM，并参与了多项已授权专利。",
+      "Changqing Su works with Zhaofei Yu on ultrafast 3D imaging and brain-inspired vision, including light-field microscopy, event cameras and spike cameras. His work includes granted patents and papers in Photonics Research, Optics Express, CVPR and ACM MM."
+    ]
+  },
+  "chunyu-he": {
+    "bio": [
+      "2025 年 9 月进入脉冲实验室，在黄铁军指导下攻读博士。研究如何更高效地将相机记录的脉冲重建成清晰图像。",
+      "Chunyu He joined the Spike Lab in September 2025 for doctoral work with Tiejun Huang. He develops algorithms for recovering sharp images from spike camera recordings."
+    ],
+    "start_year": 2025
+  },
+  "jianhao-ding": {
+    "bio": [
+      "本科就读于华中科技大学，2025 年在北京大学获得博士学位。研究脉冲神经网络及其在人工智能中的应用。",
+      "Jianhao Ding studied at Huazhong University of Science and Technology before earning a doctorate at Peking University in 2025. His research uses spiking networks for artificial intelligence."
+    ],
+    "destination": [
+      "格拉茨工业大学，博士后",
+      "Postdoctoral researcher, Graz University of Technology"
+    ]
+  },
+  "jiyuan-zhang": {
+    "bio": [
+      "在小米相机部负责图像质量基础模型研发，工作涉及图像增强、模型预训练、微调和强化学习后训练。博士期间发表了 19 篇论文，其中 8 篇为第一作者论文。",
+      "Jiyuan Zhang develops a foundation model for image quality at Xiaomi. His work covers image enhancement, pretraining, fine-tuning and reinforcement learning for post-training. His doctoral work yielded 19 papers, eight as first author."
+    ],
+    "honors": [
+      "博士期间获国家奖学金。\n2025 年获评小米“未来之星”。",
+      "National Scholarship during doctoral studies.\nXiaomi Future Star, 2025."
+    ],
+    "destination": [
+      "小米相机部，高级算法工程师",
+      "Senior Algorithm Engineer, Camera Department, Xiaomi"
+    ]
+  },
+  "junwei-zhao": {
+    "bio": [
+      "2024 年 7 月在黄铁军指导下完成博士研究，课题涉及高速运动目标识别与神经形态计算。后续研究关注多模态感知及无人机视觉。",
+      "Junwei Zhao completed his doctorate with Tiejun Huang in July 2024, studying how to recognize fast-moving objects with neuromorphic computing. His subsequent interests include multimodal perception and vision for unmanned aerial vehicles."
+    ],
+    "end_year": 2024
+  },
+  "kang-chen": {
+    "bio": [
+      "2024 年 9 月加入脉冲实验室，在黄铁军指导下研究三维视觉，以及视觉–语言–动作模型的强化学习。",
+      "Kang Chen joined the Spike Lab in September 2024. His doctoral work with Tiejun Huang covers 3D vision and reinforcement learning for vision-language-action models."
+    ],
+    "start_year": 2024
+  },
+  "peng-ma": {
+    "bio": [
+      "2025 年 9 月加入脉冲实验室，在熊瑞勤指导下开展博士研究，目标是提高事件相机数据的目标检测效率。",
+      "Peng Ma joined the Spike Lab in September 2025 to pursue doctoral research with Ruiqin Xiong. His work aims to detect objects more efficiently in event camera data."
+    ],
+    "start_year": 2025
+  },
+  "qichao-ma": {
+    "bio": [
+      "本科毕业于南京大学，在北京大学计算机学院攻读博士。研究神经形态视觉与类脑计算，也关注人工智能模型的高效部署。",
+      "Qichao Ma came to Peking University's School of Computer Science after undergraduate study at Nanjing University. His doctoral research spans neuromorphic vision, brain-inspired computing and efficient deployment of AI models."
+    ]
+  },
+  "shanshan-jia": {
+    "bio": [
+      "研究生物视觉系统如何编码视觉信息、如何从神经信号中解码这些信息，并探索视觉假体和脑机接口中的应用。",
+      "Shanshan Jia studies how the visual system encodes information in neural signals and how to recover it. Her work connects these mechanisms to visual prostheses and brain-computer interfaces."
+    ],
+    "destination": [
+      "香港理工大学，博士后",
+      "Postdoctoral researcher, The Hong Kong Polytechnic University"
+    ]
+  },
+  "shiyan-chen": {
+    "bio": [
+      "2025 年 7 月在余肇飞指导下于北京大学计算机学院获得博士学位。研究用于图像生成的基础模型，以及对多种模态进行统一建模的方法。",
+      "Shiyan Chen earned his doctorate at Peking University in July 2025 under Zhaofei Yu's supervision. He studies foundation models for image generation and models that handle multiple modalities in a single framework."
+    ]
+  },
+  "tiejun-huang": {
+    "bio": [
+      "北京大学计算机学院教授，研究视觉信息处理与类脑智能。实验室成员的个人页记录了他在神经形态视觉方向的博士生指导工作。",
+      "Tiejun Huang is a professor at Peking University's School of Computer Science. His research interests are visual information processing and brain-inspired intelligence. He has supervised doctoral research in neuromorphic vision."
+    ],
+    "honors": [
+      "2010、2012 年国家科学技术进步奖二等奖，分别排名第四、第二。\n2014 年获国家杰出青年科学基金资助，2015 年入选教育部长江学者特聘教授。\n2017 年国家技术发明奖二等奖，排名第一。\n2018 年入选“万人计划”科技创新领军人才。\n2019 年当选中国计算机学会、中国人工智能学会会士，2021 年当选中国图象图形学学会会士。",
+      "National Science and Technology Progress Award, second prize in 2010 and 2012, ranked fourth and second respectively.\nNational Science Fund for Distinguished Young Scholars in 2014 and Changjiang Scholars Distinguished Professor in 2015.\nNational Technological Invention Award, second prize in 2017, ranked first.\nSelected as a leading scientific and technological innovator in the Ten Thousand Talents Program in 2018.\nElected Fellow of CCF and CAAI in 2019 and of CSIG in 2021."
+    ]
+  },
+  "wei-fang": {
+    "bio": [
+      "研究如何用深度学习训练脉冲神经网络，关注这类网络与循环网络、量化网络之间的联系，以及它们在神经形态芯片上进行稀疏计算的特点。",
+      "Wei Fang studies deep learning algorithms for spiking networks. His interests include their relationship to recurrent and quantized networks and the sparse, event-driven computations they enable on neuromorphic chips."
+    ]
+  },
+  "wenxuan-liu": {
+    "bio": [
+      "在北京大学开展博士后研究，探索脉冲如何用于视觉感知和计算。研究还涉及神经形态传感系统、多媒体分析与多模态理解。",
+      "Wenxuan Liu's postdoctoral work at Peking University investigates how spikes can support visual sensing and computation. Her interests also include multimedia analysis and multimodal understanding."
+    ]
+  },
+  "xinyu-shi": {
+    "bio": [
+      "在北京大学计算机学院研究脉冲神经网络，工作集中于网络结构、剪枝方法与神经元模型。",
+      "Xinyu Shi studies how to design and prune spiking networks and how to model their neurons as a doctoral researcher at Peking University's School of Computer Science."
+    ]
+  },
+  "yanqi-chen": {
+    "bio": [
+      "在田永鸿指导下于 2024 年 7 月完成博士学位。研究稀疏脉冲神经网络的学习算法，也研究如何压缩人工神经网络。",
+      "Yanqi Chen completed his doctorate with Yonghong Tian in July 2024. He studies how sparse spiking networks learn and how to compress artificial neural networks."
+    ],
+    "end_year": 2024
+  },
+  "ye-chen": {
+    "bio": [
+      "利用深度学习，从不同物种的脑信号中重建它们所见的自然场景。研究使用功能磁共振、电生理和钙信号，比较视觉皮层、中脑与丘脑的视觉表征。相关第一作者论文发表于 PLOS Computational Biology。",
+      "Ye Chen reconstructs natural scenes from neural recordings across species. His work uses fMRI, electrophysiology and calcium signals to study visual representations in the cortex, midbrain and thalamus. He reported this work as first author in PLOS Computational Biology."
+    ]
+  },
+  "yi-lu": {
+    "bio": [
+      "在北京大学软件与微电子学院攻读硕士，研究高效训练时间编码脉冲神经网络的方法，此前从事过生物启发模型和神经系统行为仿真研究。",
+      "Yi Lu works on efficient training of temporal-coded spiking networks at Peking University's School of Software and Microelectronics. His earlier work included biologically inspired models and simulations of nervous system behavior."
+    ]
+  },
+  "yiting-dong": {
+    "bio": [
+      "在北京大学计算机学院从事博士后研究，研究脉冲神经网络的无监督训练，并探索如何更高效地用这类网络处理时序数据。",
+      "Yiting Dong investigates unsupervised learning for spiking networks and ways to improve their processing of temporal data as a postdoctoral researcher at Peking University's School of Computer Science."
+    ]
+  },
+  "zecheng-hao": {
+    "bio": [
+      "在北京大学视频与视觉技术国家工程研究中心研究如何将人工神经网络转换为脉冲神经网络。他也研究脉冲网络的表征与训练，以及如何将其用于多模态大模型。",
+      "At Peking University’s National Engineering Research Center for Video and Visual Technology, Zecheng Hao studies how to convert artificial neural networks into spiking networks. He also studies how spiking networks learn representations and how to use them in large multimodal models."
+    ],
+    "honors": [
+      "2025 年获北京大学计算机学院“十大优秀学者”及华为奖学金。\n2024 年获北京大学校长奖学金及优秀研究奖。",
+      "2025 · Top Ten Scholars award and Huawei Scholarship, School of Computer Science, Peking University.\n2024 · President's Scholarship and Outstanding Research Award, Peking University."
+    ]
+  },
+  "zhaofei-yu": {
+    "bio": [
+      "在北京大学人工智能研究院指导实验室的研究，关注生物视觉系统如何启发脉冲计算和神经形态视觉模型。研究成果发表于 Nature Biomedical Engineering、Nature Communications、Science Advances 等期刊以及 NeurIPS、ICML 和 CVPR 等会议。",
+      "Zhaofei Yu leads the lab at Peking University's Institute for Artificial Intelligence. He studies brain-inspired computing and neuromorphic vision. His publications include work in Nature Biomedical Engineering, Nature Communications and Science Advances, and at NeurIPS, ICML and CVPR."
+    ],
+    "experience": [
+      "2017–2020 年在北京大学从事博士后研究。\n担任类脑脉冲大模型北京市重点实验室副主任、中国图象图形学学会脉冲视觉专委会秘书长。\n曾任 ICML、NeurIPS、ICLR 和 ACM MM 领域主席，以及 AAAI 高级程序委员。",
+      "2017–2020 · Postdoctoral research at Peking University.\nDeputy director of the Beijing key laboratory for brain-inspired spiking large models and secretary-general of the CSIG technical committee on spike vision.\nArea chair at ICML, NeurIPS, ICLR and ACM MM, and senior program committee member at AAAI."
+    ],
+    "honors": [
+      "中国自动化学会自然科学奖一等奖。\n教育部技术发明奖一等奖。\n北京市科学技术进步奖二等奖。",
+      "Chinese Association of Automation Natural Science Award, first prize.\nMinistry of Education Technological Invention Award, first prize.\nBeijing Science and Technology Progress Award, second prize."
+    ]
+  },
+  "zhiyu-pan": {
+    "bio": [
+      "2024 年从浙江大学数学科学学院毕业，随后在北京大学计算机学院攻读博士，研究脉冲神经网络、计算摄影与神经形态计算。",
+      "Zhiyu Pan came to Peking University's School of Computer Science after studying mathematics at Zhejiang University. His doctoral interests bring together computational photography, spiking networks and neuromorphic computing."
+    ]
+  },
+  "zihan-huang": {
+    "bio": [
+      "2024 年在北京大学取得学士学位，同年进入北京大学计算机学院攻读博士，研究类脑计算。",
+      "After earning a bachelor's degree at Peking University in 2024, Zihan Huang began a doctorate in its School of Computer Science with a focus on brain-inspired computing."
+    ]
+  },
+  "zijie-xu": {
+    "bio": [
+      "本科就读于华中科技大学人工智能与自动化学院，在北京大学人工智能研究院攻读博士。研究兴趣包括强化学习和脉冲神经网络。",
+      "Zijie Xu studied automation at Huazhong University of Science and Technology. At Peking University's Institute for Artificial Intelligence, his doctoral research interests include reinforcement learning and spiking networks."
+    ]
+  },
+  "zirui-chen": {
+    "bio": [
+      "在北京大学信息科学技术学院学习信息与计算科学，关注如何将人工神经网络转换为脉冲神经网络，以及如何对脉冲网络进行剪枝。",
+      "Zirui Chen studies information and computing science at Peking University. His research interests include converting artificial neural networks to spiking networks and pruning spiking models."
+    ]
+  }
+}

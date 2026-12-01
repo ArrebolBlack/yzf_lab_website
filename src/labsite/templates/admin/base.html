@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{% block title %}内容管理{% endblock %} · 网站后台</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='brand-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='brand.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+  <script defer src="{{ url_for('static', filename='admin.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% macro section_nav() %}
+  <div class="nav-group">
+    <div class="nav-caption">内容管理</div>
+    {% for key, label in kinds.items() if key != 'site' %}
+    <a class="section-link" href="{{ url_for('admin.listing', kind=key) }}" {% if kind == key %}aria-current="page"{% endif %}>
+      <span>{{ label }}</span><span class="nav-arrow" aria-hidden="true">›</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="nav-group">
+    <div class="nav-caption">网站管理</div>
+    <a class="section-link" href="{{ url_for('admin.listing', kind='site') }}" {% if kind == 'site' %}aria-current="page"{% endif %}>
+      <span>站点设置</span><span class="nav-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="section-link" href="/admin/media/" {% if kind == 'media' %}aria-current="page"{% endif %}>
+      <span>媒体库</span><span class="nav-arrow" aria-hidden="true">›</span>
+    </a>
+  </div>
+{% endmacro %}
+<a class="skip-link" href="#workspace">跳到主要内容</a>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a href="{{ url_for('admin.index') }}" class="brand">
+      <svg class="lab-brand-mark" width="36" height="36" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='brand-mark.svg') }}#mark"></use></svg>
+      <span class="brand-name">{{ site_title or (site.name if site and site.name else '实验室网站') }}<small>运营后台</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="后台栏目">{{ section_nav() }}</nav>
+    <details class="mobile-nav">
+      <summary>后台栏目</summary>
+      <nav aria-label="后台栏目">{{ section_nav() }}</nav>
+    </details>
+  </aside>
+  <div class="workarea">
+    <header class="utility-bar">
+      <a class="visit-site" href="/" target="_blank" rel="noopener">查看公开网站 <span aria-hidden="true">↗</span></a>
+      <div class="account">
+        {% if session.get('user') %}<span class="account-name">{{ session['user'] }}</span>{% endif %}
+        <form method="post" action="/admin/logout">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="text-button" type="submit">退出登录</button>
+        </form>
+      </div>
+    </header>
+    <main id="workspace" tabindex="-1">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="notice {{ category }}" role="{{ 'alert' if category in ['error','danger'] else 'status' }}">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

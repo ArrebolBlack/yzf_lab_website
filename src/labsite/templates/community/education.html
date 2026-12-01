@@ -1,0 +1,37 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import page_header %}
+{% from 'community/macros.html' import resources %}
+
+{% block title %}{{ tr('教学课程', 'Teaching') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ tr('浏览课程内容、授课学期、开课年份与学时。', 'Explore course topics, semesters, teaching periods and class hours.') }}{% endblock %}
+{% block head %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='community.css') }}">{% endblock %}
+
+{% block page_content %}
+  <div id="-education">{{ page_header('Education', tr('教学课程', 'Teaching')) }}</div>
+  {% for record in courses %}
+    {% set item = record.data %}
+    {% set cover = asset_url(item.cover_url) %}
+    <article class="course-entry{% if cover %} with-cover{% endif %}" id="{{ record.slug }}">
+      {% if cover %}
+        <a class="course-cover" href="{{ url_for('web.people') }}" aria-label="{{ tr('查看团队成员', 'Meet the team') }}">
+          <img src="{{ cover }}" alt="" loading="lazy">
+        </a>
+      {% endif %}
+      <div class="course-copy">
+        <h2>{{ item.title }}</h2>
+        {% if item.level or item.term or item.period or item.hours %}
+          <dl class="course-facts">
+            {% for key, label in [('level', tr('课程类型', 'Level')), ('term', tr('授课学期', 'Semester')), ('period', tr('开课年份', 'Teaching period')), ('hours', tr('课时', 'Class hours'))] if item.get(key) %}
+              <div><dt>{{ label }}</dt><dd>{{ item.get(key) }}</dd></div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+        {% if item.summary %}<p class="course-summary">{{ item.summary }}</p>{% endif %}
+        {% if item.body %}<p class="body-text">{{ item.body }}</p>{% endif %}
+        {{ resources(item.links) }}
+      </div>
+    </article>
+  {% else %}
+    <p class="empty">{{ tr('暂无已公开的课程。', 'No courses have been published yet.') }}</p>
+  {% endfor %}
+{% endblock %}

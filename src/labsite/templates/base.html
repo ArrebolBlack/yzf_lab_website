@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="{{ 'en' if language == 'en' else 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" sizes="16x16 24x24 32x32 48x48" href="/static/favicon.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/static/brand-mark.svg">
+  <title>{% block title %}{{ site.name or 'YZF Lab' }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.intro or site.unit or site.name }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ self.title()|striptags|trim }}">
+  <meta property="og:description" content="{{ self.description()|striptags|trim }}">
+  <link rel="stylesheet" href="/static/brand.css">
+  <link rel="stylesheet" href="/static/site.css">
+  {% if request.path != '/' %}<link rel="stylesheet" href="/static/pages.css">{% endif %}
+  <script src="/static/site.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% macro brand(footer=false) %}
+    {% set compact = not footer %}
+    {% set unit = site.unit or '' %}
+    <a class="lab-brand{% if footer %} lab-brand-footer{% endif %}" href="{{ url_for('web.home') }}" aria-label="{{ site.name or 'YZF Lab' }} · {{ tr('首页', 'Home') }}">
+      <svg class="lab-brand-mark" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <use href="{{ url_for('static', filename='brand-mark.svg') }}#mark"></use>
+      </svg>
+      <span class="lab-brand-type">
+        <span class="lab-brand-name">{{ (site.english_name if compact and language == 'en' else '') or site.name or 'YZF Lab' }}</span>
+        {% if unit and not footer %}
+          <span class="lab-brand-unit">
+            {% if compact and language == 'en' and ',' in unit %}<span class="brand-unit-prefix">{{ unit.rsplit(',', 1)[0] }}, </span>{{ unit.rsplit(',', 1)[1]|trim }}{% else %}{{ unit }}{% endif %}
+          </span>
+        {% endif %}
+      </span>
+    </a>
+  {% endmacro %}
+  <a class="skip-link" href="#main">{{ tr('跳至正文', 'Skip to content') }}</a>
+  <header class="site-header" data-site-header>
+    <div class="container site-nav-row">
+      {{ brand() }}
+      <div class="site-tools">
+        {% set other = 'zh' if language == 'en' else 'en' %}
+        <a class="language-switch" href="{{ switch_language_url(other) }}" hreflang="{{ other }}" lang="{{ other }}">{{ '中文' if other == 'zh' else 'English' }}</a>
+        <button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false" aria-label="{{ tr('深色模式', 'Dark mode') }}" title="{{ tr('深色模式', 'Dark mode') }}">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <button class="site-menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="menu-glyph" aria-hidden="true"></span><span>{{ tr('菜单', 'Menu') }}</span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="{{ tr('主导航', 'Main navigation') }}">
+        {% for endpoint, zh, en in [('web.home', '首页', 'Home'), ('web.research', '研究方向', 'Research'), ('web.people', '成员', 'Team'), ('web.publications', '论文', 'Papers'), ('work.index', '近期工作', 'Recent work'), ('community.education', '授课', 'Teaching'), ('web.news', '动态', 'News'), ('web.join', '申请加入', 'Apply'), ('community.contact', '联系我们', 'Contact')] %}
+          {% set path = url_for(endpoint) %}
+          {% set section = path.split('?')[0].rstrip('/') %}
+          {% set exact = request.path.rstrip('/') == section %}
+          {% set current = exact or (section and request.path.startswith(section ~ '/')) %}
+          <a href="{{ path }}"{% if current %} aria-current="{{ 'page' if exact else 'location' }}"{% endif %}>{{ tr(zh, en) }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-identity">
+          {{ brand(true) }}
+          {% if site.unit %}
+            {% set unit_href = external_url(site.unit_url) %}
+            {% if unit_href %}<a class="footer-unit" href="{{ unit_href }}">{{ site.unit }}</a>{% else %}<span class="footer-unit">{{ site.unit }}</span>{% endif %}
+          {% endif %}
+        </div>
+        <nav class="footer-links" aria-label="{{ tr('页脚导航', 'Footer navigation') }}">
+          <a href="{{ url_for('projects.index') }}">{{ tr('研究数据集', 'Research datasets') }}</a>
+          <a href="{{ url_for('web.join') }}">{{ tr('申请加入', 'Apply') }}</a>
+          <a href="{{ url_for('community.contact') }}">{{ tr('联系我们', 'Contact') }}</a>
+          {% for link in site.footer_links %}
+            {% if external_url(link.url) %}<a href="{{ external_url(link.url) }}">{{ link.label }}</a>{% endif %}
+          {% endfor %}
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© {{ current_year }} {{ site.english_name or site.name or 'YZF Lab' }}</span>
+        {% set mail = site.footer_email or site.email %}
+        {% if email_url(mail) %}<a href="{{ email_url(mail) }}">{{ mail }}</a>{% endif %}
+      </div>
+      {% if site.demo %}<p class="footer-demo">{{ tr('本站展示示例资料，供网站功能与内容维护演示。', 'The sample content on this site demonstrates the website and its editing tools.') }}</p>{% endif %}
+    </div>
+  </footer>
+</body>
+</html>

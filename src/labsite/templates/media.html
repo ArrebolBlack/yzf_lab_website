@@ -1,0 +1,125 @@
+{% extends 'admin/base.html' %}
+{% set kind = 'media' %}
+{% set state_names = {'public':'公开版', 'published':'公开版', 'draft':'草稿', 'trash':'回收站', 'history':'历史版本'} %}
+
+{% macro tokens(item=none) %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if item %}<input type="hidden" name="version" value="{{ item.version }}">{% endif %}
+{% endmacro %}
+
+{% macro file_field(prefix, label) %}
+  <div class="field wide">
+    <label for="{{ prefix }}-file">{{ label }}</label>
+    <input type="file" id="{{ prefix }}-file" name="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="{{ prefix }}-file-help">
+    <p class="field-help" id="{{ prefix }}-file-help">选择单帧 JPEG、PNG 或 WebP，文件最大 8 MiB，图片最多 1600 万像素。保存时，超过 1920 像素的长边会自动缩小。</p>
+  </div>
+{% endmacro %}
+
+{% macro metadata(prefix, values) %}
+  <div class="field wide">
+    <label for="{{ prefix }}-label">名称或用途</label>
+    <input id="{{ prefix }}-label" name="label" value="{{ values.get('label', '') }}" maxlength="160" placeholder="例如，春季组会合影" required>
+  </div>
+  <div class="field wide">
+    <label for="{{ prefix }}-alt">替代文本</label>
+    <input id="{{ prefix }}-alt" name="alt" value="{{ values.get('alt', '') }}" maxlength="500" aria-describedby="{{ prefix }}-alt-help">
+    <p class="field-help" id="{{ prefix }}-alt-help">用一句话说明图片传达的信息。纯装饰图片可留空，并勾选下方选项。</p>
+    <label><input type="checkbox" name="decorative" value="1"{% if values.get('decorative') %} checked{% endif %}> 纯装饰图片</label>
+  </div>
+  <div class="field{% if prefix != 'upload' %} wide{% endif %}">
+    <label for="{{ prefix }}-source">图片来源</label>
+    <input id="{{ prefix }}-source" name="source" value="{{ values.get('source', '') }}" maxlength="1000" placeholder="例如，拍摄者姓名或原图地址" required>
+  </div>
+  <div class="field{% if prefix != 'upload' %} wide{% endif %}">
+    <label for="{{ prefix }}-permission">公开许可</label>
+    <input id="{{ prefix }}-permission" name="permission" value="{{ values.get('permission', '') }}" maxlength="1000" placeholder="例如，摄影者已授权在本站展示" required>
+  </div>
+{% endmacro %}
+
+{% macro reference_list(item) %}
+  {% if item.references %}
+  <details class="panel">
+    <summary>查看引用位置（{{ item.references|length }}）</summary>
+    <ul class="history-list">
+      {% for ref in item.references %}
+      <li><strong>{{ kinds.get(ref.kind, ref.kind) }}</strong> · {% if ref.kind in kinds and ref.slug %}<a href="{{ url_for('admin.edit', kind=ref.kind, slug=ref.slug) }}">{{ ref.title or ref.slug }}</a>{% else %}{{ ref.title or ref.slug }}{% endif %} <span class="muted">{{ state_names.get(ref.state, ref.state) }}</span></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% else %}<p class="muted">尚无内容引用这张图片。</p>{% endif %}
+{% endmacro %}
+
+{% block title %}媒体库{% endblock %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">网站管理</p><h1>媒体库</h1></div></header>
+<div class="stack">
+  <details class="panel" id="upload-image"{% if form_location == 'upload' or not media_items %} open{% endif %}>
+    <summary>上传新图片</summary>
+    <form class="form-grid" method="post" enctype="multipart/form-data" action="{{ url_for('media.upload') }}">
+      {{ tokens() }}
+      {{ file_field('upload', '图片文件') }}
+      {{ metadata('upload', form_values if form_location == 'upload' else {}) }}
+      <div class="button-row wide"><button class="btn primary" type="submit">上传图片</button></div>
+    </form>
+  </details>
+
+  <section class="panel" aria-labelledby="uploaded-heading">
+    <div class="panel-head"><h2 id="uploaded-heading">已上传图片</h2><span class="record-count">{{ media_items|length }} 张</span></div>
+    {% if media_items %}
+    <div class="panel-body form-grid">
+      {% for item in media_items %}
+      <article class="panel" aria-labelledby="title-{{ item.id }}">
+        <div class="panel-head"><h3 id="title-{{ item.id }}">{{ item.label }}</h3></div>
+        <div class="panel-body stack">
+          <div>
+            <img src="{{ item.path }}" alt="{{ item.alt if not item.decorative else '' }}" width="{{ [1, [240, item.width, (160 * item.width / item.height)|round|int]|min]|max }}" loading="lazy">
+            <p class="muted">{{ item.width }} × {{ item.height }} 像素 · {{ item.bytes|filesizeformat(true) }}{% if item.decorative %} · 装饰图{% endif %}</p>
+          </div>
+          {{ reference_list(item) }}
+          <details class="panel"{% if form_location == item.id %} open{% endif %}>
+            <summary>编辑图片信息</summary>
+            <form class="form-grid" method="post" action="{{ url_for('media.edit', asset_id=item.id) }}">
+              {{ tokens(item) }}
+              {{ metadata('edit-' ~ item.id, form_values if form_location == item.id else item) }}
+              <div class="button-row wide"><button class="btn primary" type="submit">保存图片信息</button></div>
+            </form>
+          </details>
+          <details class="panel"{% if form_location == 'replace-' ~ item.id %} open{% endif %}>
+            <summary>替换图片文件</summary>
+            <form class="stack" method="post" enctype="multipart/form-data" action="{{ url_for('media.replace', asset_id=item.id) }}">
+              {{ tokens(item) }}
+              {{ file_field('replace-' ~ item.id, '新图片文件') }}
+              <p class="field-help">所有引用位置都会显示新图片，包括已发布的页面。请核对来源、公开许可和替代文本。</p>
+              <div class="button-row"><button class="btn" type="submit" data-confirm="确定替换图片文件？引用这张图片的页面会同步更新。">确认替换</button></div>
+            </form>
+          </details>
+          {% if not item.references %}
+          <form method="post" action="{{ url_for('media.delete', asset_id=item.id) }}">
+            {{ tokens(item) }}
+            <button class="btn danger" type="submit" data-confirm="确定删除这张图片？删除后将无法在媒体库中找回。">删除图片</button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><h3>还没有上传图片</h3><a href="#upload-image">上传第一张图片</a></div>{% endif %}
+  </section>
+
+  {% if stock_items %}
+  <section class="panel" aria-labelledby="stock-heading">
+    <div class="panel-head"><h2 id="stock-heading">站点内置图片</h2><span class="record-count">只读 · {{ stock_items|length }} 张</span></div>
+    <div class="panel-body form-grid">
+      <p class="field-help wide">由本站程序生成的示例图，需更换时请编辑对应内容。</p>
+      {% for item in stock_items %}
+      <div>
+        <img src="{{ item.path }}" alt="{{ item.alt }}" width="240" loading="lazy">
+        <h3>{{ item.label }}</h3>
+        {{ reference_list(item) }}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

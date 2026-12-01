@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "doctoral-admissions",
+    "data": {
+      "advisory": true,
+      "title": "博士招生",
+      "audience": "有工程学科背景、计划攻读博士学位的同学",
+      "body": "我们希望申请人已取得工程类学位，学业成绩优异。我们也关注你想研究的问题与实验室工作的联系，以及你的研究经历如何帮助你在脉冲神经网络或其应用上提出新思路。",
+      "interests": "实验室近期的课题包括从视网膜神经元的放电重建图像、用视频训练脉冲神经网络，以及用脉冲相机跟踪高速运动的目标。可以从一篇论文入手，谈谈你还想解决什么问题。",
+      "timing": "建议尽早与导师讨论课题。人工智能研究院通过北京大学前沿交叉学科研究院招收博士生。报名时间和材料要求以当年招生简章为准。校内奖学金有单独的申请期限。",
+      "materials": "请用 2–3 页说明你想研究什么、已有工作留下了什么问题，以及你打算怎样着手。简要回顾相关文献和近期进展。介绍自己的 GPA、获奖情况和毕业排名，并结合论文、毕业课题或研究实习说明你做过哪些工作。",
+      "url": "https://admission.pku.edu.cn/index.htm",
+      "links": [
+        {"label": "北京大学博士招生信息", "url": "https://admission.pku.edu.cn/zsxx/bszs/index.htm"},
+        {"label": "人工智能研究院博士招生与导师名单", "url": "https://www.ai.pku.edu.cn/rcpy1/yjszsypy.htm"}
+      ],
+      "i18n": {"en": {
+        "title": "Doctoral admissions",
+        "audience": "Prospective PhD students with a background in engineering",
+        "body": "We look for an engineering degree with a strong academic record. We also consider how your question relates to the lab’s work and how your research experience could help you develop new ideas for spiking networks or their applications.",
+        "interests": "Recent projects reconstruct images from retinal spike trains, train spiking networks on video and track fast-moving objects with spike cameras. You could start with one of these papers and describe a question you would like to pursue.",
+        "timing": "Get in touch early to discuss a research question. The Institute for Artificial Intelligence admits PhD students through PKU’s Academy for Advanced Interdisciplinary Studies. The annual admissions notice sets out deadlines and required documents. Internal scholarships have separate deadlines.",
+        "materials": "Write a 2–3 page research statement. Describe the question you would like to study, what earlier work leaves open and how you would begin. Include a brief review of recent papers. Give your GPA, awards and class rank. Use a paper, thesis or research placement to explain your own contributions.",
+        "links": [
+          {"label": "PKU doctoral admissions", "url": "https://admission.pku.edu.cn/zsxx/bszs/index.htm"},
+          {"label": "Doctoral admissions and supervisors at the Institute for Artificial Intelligence", "url": "https://www.ai.pku.edu.cn/rcpy1/yjszsypy.htm"}
+        ]
+      }}
+    }
+  },
+  {
+    "slug": "postdoctoral-opportunities",
+    "data": {
+      "advisory": true,
+      "title": "博士后",
+      "audience": "希望在实验室继续开展研究的博士毕业生",
+      "body": "请给余肇飞老师写信介绍拟开展的研究，询问组内是否有合适的岗位。",
+      "materials": "具体申请材料和提交方式见相应岗位的招聘公告。确认岗位后，可在北京大学博士后网站查阅进站手续。",
+      "links": [
+        {"label": "北京大学博士后招聘岗位", "url": "https://postdocs.pku.edu.cn/bshzp/zwxx/index.htm"},
+        {"label": "北京大学博士后进站申请", "url": "https://postdocs.pku.edu.cn/bshzp/jzsq/index.htm"}
+      ],
+      "i18n": {"en": {
+        "title": "Postdoctoral research",
+        "audience": "Researchers interested in joining the lab after their PhD",
+        "body": "Email Zhaofei Yu with the question you would like to investigate and ask whether the lab has a suitable position.",
+        "materials": "The vacancy notice lists the documents and submission instructions. The PKU Postdoctoral Office explains the appointment process.",
+        "links": [
+          {"label": "Postdoctoral vacancies at PKU", "url": "https://postdocs.pku.edu.cn/bshzp/zwxx/index.htm"},
+          {"label": "PKU postdoctoral appointment procedures", "url": "https://postdocs.pku.edu.cn/bshzp/jzsq/index.htm"}
+        ]
+      }}
+    }
+  },
+  {
+    "slug": "summer-camp",
+    "data": {
+      "advisory": true,
+      "title": "暑期实习与夏令营",
+      "audience": "实验室暑期科研实习面向北京大学本科生。院系夏令营的报名资格见各院系通知。",
+      "body": "数学、工程、自动化和计算机科学等专业的同学可以来信讨论暑期实习课题。其他专业的同学也可以与我们交流研究想法。",
+      "materials": "申请院系夏令营，请在北京大学研究生招生网找到当年相应院系的通知，按其中的材料清单、报名方式和日期提交申请。",
+      "links": [{"label": "北京大学各院系夏令营通知", "url": "https://admission.pku.edu.cn/xly/index.htm"}],
+      "i18n": {"en": {
+        "title": "Summer internships and summer camp",
+        "audience": "The lab’s summer internships are for PKU undergraduates. Each department sets eligibility for its summer camp.",
+        "body": "Students in mathematics, engineering, automation and computer science can email us to discuss a summer project. Students from other disciplines are welcome to write about their research interests.",
+        "materials": "For a departmental summer camp, find the department’s notice for the application year on the PKU Graduate Admissions website. It lists the documents, dates and instructions for registering.",
+        "links": [{"label": "PKU departmental summer camp notices", "url": "https://admission.pku.edu.cn/xly/index.htm"}]
+      }}
+    }
+  }
+]

@@ -1,0 +1,160 @@
+{% macro related_options(items, value, prompt) -%}
+  <option value="">{{ prompt }}</option>
+  {%- for item in items %}
+    <option value="{{ item.value }}"{% if item.value == value %} selected{% endif %}>{{ item.label }}</option>
+  {%- endfor %}
+  {%- if value and value not in items|map(attribute='value')|list %}
+    <option value="{{ value }}" selected>{{ value }}（当前不可选）</option>
+  {%- endif %}
+{%- endmacro %}
+
+{% macro image_address(name, value, field_id=none, attributes=none) -%}
+  <input{% if field_id %} id="{{ field_id }}"{% endif %} name="{{ name }}" value="{{ value or '' }}"
+         type="text" inputmode="url" dir="ltr" list="media-paths"
+         placeholder="选择媒体库图片或输入图片地址"{{ (attributes or {})|xmlattr }}>
+{%- endmacro %}
+
+{% macro row_controls() -%}
+  <div class="button-row row-actions" hidden data-js-only>
+    <button class="btn" type="button" data-up aria-label="将此项上移">上移</button>
+    <button class="btn" type="button" data-down aria-label="将此项下移">下移</button>
+    <button class="btn" type="button" data-remove aria-label="移除此项">移除</button>
+  </div>
+{%- endmacro %}
+
+{% macro repeat_row(f, item, position) -%}
+  <div class="author-row" data-row>
+    {% if f.type == 'authors' %}
+      <label>第 <span data-position>{{ position }}</span> 位作者署名
+        <input name="{{ f.row_names.name }}" value="{{ item.get('name', '') }}" type="text" placeholder="按原文填写">
+      </label>
+      <label>关联站内成员
+        <select name="{{ f.row_names.member }}">
+          {{ related_options(choices.get('people', []), item.get('member', ''), '不关联成员') }}
+        </select>
+      </label>
+    {% elif f.type in ('links', 'funders') %}
+      <label>第 <span data-position>{{ position }}</span> 项名称
+        <input name="{{ f.row_names.label }}" value="{{ item.get('label', '') }}" type="text">
+      </label>
+      <label>{{ '图片地址' if f.key == 'contact_photos' else '网址' }}
+        {% if f.key == 'contact_photos' %}
+          {{ image_address(f.row_names.url, item.get('url')) }}
+        {% else %}
+          <input name="{{ f.row_names.url }}" value="{{ item.get('url', '') }}" type="text" inputmode="url" dir="ltr">
+        {% endif %}
+      </label>
+      {% if f.type == 'funders' %}
+        <label>标志图片地址
+          {{ image_address(f.row_names.image, item.get('image')) }}
+        </label>
+      {% endif %}
+    {% elif f.type == 'figures' %}
+      <label>第 <span data-position>{{ position }}</span> 张配图地址
+        {{ image_address(f.row_names.url, item.get('url')) }}
+      </label>
+      <label>图注
+        <input name="{{ f.row_names.caption }}" value="{{ item.get('caption', '') }}" type="text">
+      </label>
+    {% else %}
+      <label>第 <span data-position>{{ position }}</span> 项
+        <select name="{{ f.name }}">{{ related_options(choices.get(f.kind, []), item, '请选择') }}</select>
+      </label>
+    {% endif %}
+    {{ row_controls() }}
+  </div>
+{%- endmacro %}
+
+{% macro render_field(f, values=data) -%}
+  {% set field_id = 'field-' ~ f.name %}
+  {% set value = values.get(f.key) %}
+  {% set error = field_errors.get(f.name) %}
+  {% set repeated = f.type in ('authors', 'links', 'figures', 'funders', 'ordered') %}
+  {% set grouped = repeated or f.type == 'multiple' %}
+  {% set description_ids = ((field_id ~ '-help ' if f.get('help') else '') ~ (field_id ~ '-error' if error else ''))|trim %}
+  {% set invalid_attributes = dict() %}
+  {% if description_ids %}{% set _ = invalid_attributes.update({'aria-describedby': description_ids}) %}{% endif %}
+  {% if error %}{% set _ = invalid_attributes.update({'aria-invalid': 'true'}) %}{% endif %}
+  <div class="field{% if f.get('wide') or grouped or f.type in ('textarea', 'lines', 'media') %} wide{% endif %}">
+    {% if grouped %}
+      <fieldset id="{{ field_id }}"{{ invalid_attributes|xmlattr }}{% if repeated %} data-repeater{% if f.get('max') %} data-max="{{ f.max }}"{% endif %}{% endif %}>
+        <legend>{{ f.label }}{% if f.get('required') %} <small>发布必填</small>{% endif %}</legend>
+    {% elif f.type != 'checkbox' %}
+      <label for="{{ field_id }}">{{ f.label }}{% if f.get('required') %} <small>发布必填</small>{% endif %}</label>
+    {% endif %}
+
+    {% if grouped or f.type == 'checkbox' %}
+      <input type="hidden" name="_present" value="{{ f.name }}">
+    {% endif %}
+    {% if f.type == 'lines' %}
+      <textarea id="{{ field_id }}" name="{{ f.name }}" rows="{{ f.get('rows', 4) }}" placeholder="每行一项"{{ invalid_attributes|xmlattr }}>{{ (value or [])|join('\n') }}</textarea>
+    {% elif f.type == 'textarea' %}
+      <textarea id="{{ field_id }}" name="{{ f.name }}" rows="{{ f.get('rows', 4) }}"{{ invalid_attributes|xmlattr }}>{{ value if value is not none else '' }}</textarea>
+    {% elif f.type == 'select' %}
+      <select id="{{ field_id }}" name="{{ f.name }}"{{ invalid_attributes|xmlattr }}>
+        <option value="">请选择</option>
+        {% for opt_value, opt_label in f.options %}
+          <option value="{{ opt_value }}"{% if value == opt_value %} selected{% endif %}>{{ opt_label }}</option>
+        {% endfor %}
+        {% if value and value not in f.options|map(attribute=0)|list %}
+          <option value="{{ value }}" selected>{{ value }}（当前不可选）</option>
+        {% endif %}
+      </select>
+    {% elif f.type == 'reference' %}
+      <select id="{{ field_id }}" name="{{ f.name }}"{{ invalid_attributes|xmlattr }}>
+        {{ related_options(choices.get(f.kind, []), value, '请选择') }}
+      </select>
+    {% elif f.type == 'checkbox' %}
+      <label class="checkbox-label" for="{{ field_id }}">
+        <input id="{{ field_id }}" name="{{ f.name }}" type="checkbox" value="1"{% if value %} checked{% endif %}{{ invalid_attributes|xmlattr }}>
+        {{ f.label }}
+      </label>
+    {% elif repeated %}
+      {% set empty_item = '' if f.type == 'ordered' else {} %}
+      <div class="stack" data-rows>
+        {% for item in value or [empty_item] %}{{ repeat_row(f, item, loop.index) }}{% endfor %}
+      </div>
+      <template data-row-template>{{ repeat_row(f, empty_item, '') }}</template>
+      <button class="btn" type="button" hidden data-js-only data-add>{% if f.type == 'authors' %}添加作者{% elif f.type == 'links' %}添加资源{% else %}添加一项{% endif %}</button>
+    {% elif f.type == 'multiple' %}
+      {% set items = choices.get(f.kind, []) %}
+      {% set selected = value or [] %}
+      <div class="checkbox-list">
+        {% for item in items %}
+          <label class="checkbox-label"><input name="{{ f.name }}" value="{{ item.value }}" type="checkbox"{% if item.value in selected %} checked{% endif %}> {{ item.label }}</label>
+        {% endfor %}
+        {% for previous in selected if previous not in items|map(attribute='value')|list %}
+          <label class="checkbox-label"><input name="{{ f.name }}" value="{{ previous }}" type="checkbox" checked> {{ previous }}（当前不可选）</label>
+        {% endfor %}
+        {% if not items and not selected %}<span class="field-help">暂无可关联的记录。</span>{% endif %}
+      </div>
+    {% elif f.type == 'image_address' %}
+      {{ image_address(f.name, value, field_id, invalid_attributes) }}
+    {% elif f.type == 'media' %}
+      <div data-media-picker>
+        <select id="{{ field_id }}" name="{{ f.name }}" data-media-select{{ invalid_attributes|xmlattr }}>
+          <option value="">不使用图片</option>
+          {% for item in media_items %}
+            <option value="{{ item.path }}"{% if value == item.path %} selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+          {% if value and value not in media_items|map(attribute='path')|list %}
+            <option value="{{ value }}" selected>{{ value }}（当前不可选）</option>
+          {% endif %}
+        </select>
+        <div class="button-row">
+          <a class="btn" href="/admin/media/" target="_blank" rel="noopener">上传或查看图片（新窗口）</a>
+          <button class="btn" type="button" hidden data-js-only data-media-refresh data-url="{{ url_for('admin.media_options') }}">刷新图片列表</button>
+        </div>
+        <span class="field-help" data-media-status aria-live="polite"></span>
+      </div>
+    {% else %}
+      <input id="{{ field_id }}" name="{{ f.name }}" type="{{ f.type if f.type in ('email', 'url', 'date') else 'text' }}"
+             value="{{ value if value is not none else '' }}"{% if f.type in ('number', 'year') %} inputmode="numeric"{% endif %}
+             {% if f.get('placeholder') %}placeholder="{{ f.placeholder }}"{% endif %}{{ invalid_attributes|xmlattr }}>
+    {% endif %}
+
+    {% if f.get('help') %}<p class="field-help" id="{{ field_id }}-help">{{ f.help }}</p>{% endif %}
+    {% if error %}<p class="field-error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
+    {% if grouped %}</fieldset>{% endif %}
+  </div>
+{%- endmacro %}

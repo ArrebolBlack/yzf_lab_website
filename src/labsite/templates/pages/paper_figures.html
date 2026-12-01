@@ -1,0 +1,11 @@
+{% macro paper_image_url(data) -%}
+  {{- asset_url(data.image) or asset_url(data.image_url) -}}
+{%- endmacro %}
+
+{% macro figure_dialog() %}
+  <dialog id="paper-figure" aria-label="{{ tr('论文配图', 'Publication figure') }}">
+    <button type="button" data-close-figure autofocus>{{ tr('关闭', 'Close') }}</button>
+    <img alt="">
+    <p data-dialog-caption hidden></p>
+  </dialog>
+{% endmacro %}

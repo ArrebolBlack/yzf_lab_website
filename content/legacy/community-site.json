@@ -1,0 +1,29 @@
+{
+  "email": "yuzf12@pku.edu.cn",
+  "footer_email": "hcypkuwork@pku.edu.cn",
+  "address": "北京大学燕园校区理科二号楼 2728 室，北京 100871",
+  "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A6%E7%90%86%E7%A7%91%E4%BA%8C%E5%8F%B7%E6%A5%BC",
+  "contact_links": [
+    {"label": "校园地标 · 逸夫苑", "url": "https://maps.app.goo.gl/ahdfwnCyMBeUpZyx9"},
+    {"label": "网站维护者的 GitHub", "url": "https://github.com/hcypkuwork"},
+    {"label": "北京大学官网", "url": "https://www.pku.edu.cn"}
+  ],
+  "contact_photos": [
+    {"label": "燕园校区理科二号楼", "url": "https://brain-inspired-lab.github.io/images/photos/Science%20Building%202.jpg"},
+    {"label": "北京大学西门", "url": "https://brain-inspired-lab.github.io/images/photos/Peking%20University%20West%20Door.jpg"}
+  ],
+  "join_intro": "如果你想来实验室读博、做博士后或参加暑期实习，可以先给余肇飞老师写信，谈谈你想研究的问题。",
+  "i18n": {"en": {
+    "address": "Room 2728, Science Building 2, Yanyuan Campus, Peking University, Beijing 100871, China",
+    "join_intro": "If you are considering a PhD, a postdoc or a summer internship in the lab, email Zhaofei Yu about the question you would like to study.",
+    "contact_links": [
+      {"label": "Campus landmark · Yifu Yuan", "url": "https://maps.app.goo.gl/ahdfwnCyMBeUpZyx9"},
+      {"label": "Website maintainer on GitHub", "url": "https://github.com/hcypkuwork"},
+      {"label": "Peking University", "url": "https://www.pku.edu.cn"}
+    ],
+    "contact_photos": [
+      {"label": "Science Building 2 on the Yanyuan Campus", "url": "https://brain-inspired-lab.github.io/images/photos/Science%20Building%202.jpg"},
+      {"label": "West Gate of Peking University", "url": "https://brain-inspired-lab.github.io/images/photos/Peking%20University%20West%20Door.jpg"}
+    ]
+  }}
+}

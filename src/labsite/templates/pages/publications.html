@@ -1,0 +1,102 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import page_header, pagination, author_list, paper_links, stage_label %}
+{% from 'pages/paper_figures.html' import paper_image_url, figure_dialog with context %}
+
+{% block title %}{{ tr('论文', 'Publications') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ tr('按年份、会刊、主题或作者查找实验室论文和公开资源。', 'Find publications and resources by year, venue, topic or author.') }}{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='papers.css') }}">
+  <script src="{{ url_for('static', filename='papers.js') }}" defer></script>
+{% endblock %}
+
+{% macro filter_select(name, label, placeholder, current, options, labels={}) %}
+  <label class="form-control">
+    <span>{{ label }}</span>
+    <select name="{{ name }}">
+      <option value="">{{ placeholder }}</option>
+      {% if current and current|lower not in options|map('lower')|list %}
+        <option value="{{ current }}" selected>{{ current }}</option>
+      {% endif %}
+      {% for option in options %}
+        <option value="{{ option }}"{% if current|lower == option|lower %} selected{% endif %}>{{ labels.get(option, option) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+{% endmacro %}
+
+{% macro year_button(value, label) -%}
+  <button type="submit" name="year" value="{{ value }}" data-paper-year aria-pressed="{{ 'true' if year == value else 'false' }}">{{ label }}</button>
+{%- endmacro %}
+
+{% block page_content %}
+  {{ page_header('Publications', '论文') }}
+  <form id="paper-search" class="paper-filters" action="{{ url_for('web.publications') }}" method="get" role="search" aria-label="{{ tr('查找论文', 'Search publications') }}">
+    {% if request.args.get('lang') in ('zh', 'en') or language == 'en' %}
+      <input type="hidden" name="lang" value="{{ language }}">
+    {% endif %}
+    <div class="archive-form paper-query">
+      <label class="form-control">
+        <span>{{ tr('关键词', 'Keywords') }}</span>
+        <input type="search" name="q" value="{{ q }}" placeholder="{{ tr('题名、作者、会刊或主题', 'Title, author, venue or topic') }}">
+      </label>
+      {{ filter_select('venue', tr('会刊', 'Venue'), tr('全部会刊', 'All venues'), venue, venues, venue_labels) }}
+      {{ filter_select('topic', tr('主题', 'Topic'), tr('全部主题', 'All topics'), topic, topics, topic_labels) }}
+      <button class="btn-filter" type="submit" name="year" value="{{ year }}" data-apply-papers>{{ tr('检索', 'Search') }}</button>
+    </div>
+    <div class="paper-years" role="group" aria-label="{{ tr('按发表年份浏览', 'Browse by publication year') }}">
+      {{ year_button('', tr('全部年份', 'All years')) }}
+      {% for item in years[:6] %}{{ year_button(item, item) }}{% endfor %}
+      {% if years[6:] %}
+        <details{% if year in years[6:] %} open{% endif %}>
+          <summary>{{ tr('更早年份', 'Earlier years') }}</summary>
+          <div class="paper-earlier-years">{% for item in years[6:] %}{{ year_button(item, item) }}{% endfor %}</div>
+        </details>
+      {% endif %}
+    </div>
+  </form>
+
+  <section id="publications" aria-label="{{ tr('论文检索结果', 'Publication results') }}">
+    <div id="paper-results">
+      <div class="paper-results-heading">
+        <p class="archive-count" role="status">
+          {{ tr('共 ' ~ pager.total ~ ' 篇论文', pager.total ~ (' publication' if pager.total == 1 else ' publications')) }}{% if q %} · {{ tr('关键词“' ~ q ~ '”', '“' ~ q ~ '”') }}{% endif %}{% if year %} · {{ year }}{% endif %}{% if venue %} · {{ venue_labels.get(venue, venue) }}{% endif %}{% if topic %} · {{ topic_labels.get(topic, topic) }}{% endif %}
+        </p>
+        <a class="clear-link" data-clear-papers href="{{ url_for('web.publications') }}"{% if not (q or year or venue or topic) %} hidden{% endif %}>{{ tr('清除筛选', 'Clear filters') }}</a>
+      </div>
+      {% for group_year, rows in groups %}
+        <section class="archive-section" aria-labelledby="year-{{ group_year }}">
+          <h2 class="archive-year" id="year-{{ group_year }}">{{ group_year }}</h2>
+          <div class="archive-items">
+            {% for paper in rows %}
+              {% set data = paper.data %}
+              {% set image = paper_image_url(data) %}
+              <article class="archive-row paper-row">
+                {% if image %}
+                  <a class="paper-thumb" href="{{ image }}" data-paper-figure aria-label="{{ tr('放大论文配图', 'Enlarge figure') }} · {{ data.title }}">
+                    <img src="{{ image }}" alt="{{ image_alt(data.image) if data.image else data.title }}" loading="lazy" decoding="async">
+                  </a>
+                {% endif %}
+                <div class="paper-body">
+                  <p class="record-meta">
+                    {% if data.venue_short %}<span>{{ data.venue_short }}</span>{% endif %}
+                    {% if data.topic %}<span class="tag">{{ paper_topic_label(data.topic) }}</span>{% endif %}
+                    {% if data.stage %}<span class="tag">{{ stage_label(data.stage) }}</span>{% endif %}
+                  </p>
+                  <h3 class="record-title"><a href="{{ detail_url(paper) }}">{{ data.title }}</a></h3>
+                  <p class="authors">{{ author_list(paper, people_by_slug) }}</p>
+                  {% if data.venue %}<p class="record-meta">{{ data.venue }}</p>{% endif %}
+                  {% if image and data.image_caption %}<p class="record-meta" data-paper-caption>{{ data.image_caption }}</p>{% endif %}
+                  {{ paper_links(paper, citation=true) }}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% else %}
+        <p class="empty">{% if q or year or venue or topic %}{{ tr('没有符合当前筛选条件的论文。', 'No publications match these filters.') }}{% else %}{{ tr('还没有已公开论文。', 'No publications have been published here yet.') }}{% endif %}</p>
+      {% endfor %}
+      {{ pagination(pager) }}
+    </div>
+  </section>
+  {{ figure_dialog() }}
+{% endblock %}

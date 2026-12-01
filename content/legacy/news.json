@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "tiejun-huang-baai-interview",
+    "data": {
+      "title": "AI浪潮录丨黄铁军：孵化AI公司是副产品，智源要在国际拔尖",
+      "date": "2025-05-21",
+      "category": "媒体采访",
+      "summary": "黄铁军接受新京报AI研究院专访，谈北京智源人工智能研究院如何选择科研难题，以及他如何看待从研究院走出的创业团队。",
+      "body": "为什么一家以原创研究为目标的机构，会走出这么多创业者？黄铁军在采访中解释，智源希望给研究者时间和条件，去探索高校或企业难以长期投入的问题。创业团队从这些研究中成长，是研究院发展带来的结果。\n\n谈到北京的人才环境时，他说，希望来到北京的人工智能研究者能把智源作为第一站。新京报于 2025 年 5 月 20 日刊发专访，实验室于次日收录这则动态。",
+      "links": [
+        {"label": "新京报专访全文", "url": "https://www.bjnews.com.cn/detail/1747706914129050.html"},
+        {"label": "实验室原动态", "url": "https://brain-inspired-lab.github.io/news/"},
+        {"label": "更早的实验室动态", "url": "https://spikecv.github.io/zh/index.html"}
+      ],
+      "i18n": {
+        "en": {
+          "title": "Huang Tiejun: Incubating AI companies is a by-product. The Beijing Academy of Artificial Intelligence aims to become internationally top-notch.",
+          "category": "Media interview",
+          "summary": "In an interview with The Beijing News, Tiejun Huang discussed how the Beijing Academy of Artificial Intelligence chooses research problems and why some of its researchers go on to found companies.",
+          "body": "Asked about the start-ups that have come out of the Beijing Academy of Artificial Intelligence, Huang traced their origins to the academy’s research. Its aim, he said, is to give researchers room to investigate questions that universities and companies find difficult to pursue.\n\nHuang also described the role he would like the academy to play for AI researchers coming to Beijing. He wants them to see it as a place to begin their work in the city. The Beijing News published the interview on May 20, 2025. The lab featured it the following day.",
+          "links": [
+            {"label": "Full interview in The Beijing News (Chinese)", "url": "https://www.bjnews.com.cn/detail/1747706914129050.html"},
+            {"label": "Original lab news item", "url": "https://brain-inspired-lab.github.io/news/"},
+            {"label": "Earlier lab news (Chinese)", "url": "https://spikecv.github.io/zh/index.html"}
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,47 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import external_links %}
+{% set item = record.data %}
+{% set title = item.title or tr('动态草稿', 'News draft') %}
+
+{% block title %}{{ title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ (item.summary or item.body or item.title)|truncate(165) }}{% endblock %}
+
+{% block page_content %}
+  <a class="back-link" href="{{ list_url }}"><span aria-hidden="true">←</span> {{ tr('返回动态列表', 'Back to news') }}</a>
+  <article class="article">
+    <header class="article-head">
+      <p class="record-meta">
+        {% if item.date %}<time class="article-date" datetime="{{ item.date }}">{{ item.date }}</time>{% endif %}
+        {% if item.category %}<span class="tag">{{ item.category }}</span>{% endif %}
+      </p>
+      <h1 class="detail-title">{{ title }}</h1>
+    </header>
+    {% if item.body or item.summary %}<p class="body-text">{{ item.body or item.summary }}</p>{% endif %}
+    {% set picture = asset_url(item.image) or asset_url(item.image_url) %}
+    {% if picture %}
+      <figure class="article-image">
+        <img src="{{ picture }}" alt="{{ item.image_alt or image_alt(picture) }}" loading="lazy">
+        {% if item.image_caption %}<figcaption>{{ item.image_caption }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+    {% if item.links %}
+      {% set links = external_links(item.links, tr('相关链接', 'Related links'), tr('相关链接', 'Related link')) %}
+      {% if links|trim %}
+        <section>
+          <h2 class="section-title">{{ tr('相关链接', 'Related links') }}</h2>
+          {{ links }}
+        </section>
+      {% endif %}
+    {% endif %}
+    {% if related_papers %}
+      <section>
+        <h2 class="section-title">{{ tr('关联论文', 'Related publications') }}</h2>
+        <ul class="link-list">
+          {% for paper in related_papers %}
+            <li><a href="{{ url_for('web.publication', slug=paper.slug) }}">{{ paper.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </article>
+{% endblock %}

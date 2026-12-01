@@ -1,0 +1,89 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/macros.html' import author_list %}
+{% set work = record.data %}
+{% block title %}{{ work.title or tr('专题草稿', 'Draft highlight') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ (work.summary or work.title)|truncate(165) }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='work.css') }}">{% endblock %}
+{% block page_content %}
+  <a href="{{ url_for('work.index', **filters) }}" class="back-link"><span aria-hidden="true">←</span> {{ tr('返回近期工作', 'Back to recent work') }}</a>
+  <article class="article work-detail">
+    <header class="article-head">
+      <h1 class="detail-title">{{ work.title or tr('专题草稿', 'Draft highlight') }}</h1>
+      {% if work.date %}<time class="meta" datetime="{{ work.date }}">{{ work.date }}</time>{% endif %}
+      {% if work.citation %}<p class="work-citation">{{ work.citation }}</p>{% endif %}
+      <div class="work-inline-tags">
+        {% for topic in work.topics %}<a href="{{ url_for('work.index', tag=topic) }}">{{ topic }}</a>{% endfor %}
+      </div>
+    </header>
+    {% if work.summary %}
+      <section id="research-background-and-problem">
+        <span id="section"></span><span id="section-1"></span><span id="background"></span>
+        <span id="section-2"></span><span id="limitation-of-existing-methods"></span>
+        <h2 class="section-title">{{ tr('研究问题', 'Research question') }}</h2>
+        <p class="body-text">{{ work.summary }}</p>
+      </section>
+    {% endif %}
+    {% if work.body %}
+      <section id="core-method">
+        <span id="section-3"></span><span id="our-perspective"></span><span id="contributions"></span>
+        <span id="section-4"></span><span id="section-5"></span>
+        <h2 class="section-title">{{ tr('研究方法', 'Method') }}</h2>
+        <p class="body-text">{{ work.body }}</p>
+      </section>
+    {% endif %}
+    {% if work.results %}
+      <section id="representative-results">
+        <span id="section-6"></span>
+        <h2 class="section-title">{{ tr('代表性结果', 'Results') }}</h2>
+        <p class="body-text">{{ work.results }}</p>
+      </section>
+    {% endif %}
+    {% set cover = asset_url(work.image) or asset_url(work.image_url) %}
+    {% set figure_urls = (work.figures or [])|map(attribute='url')|list %}
+    {% if work.figures or cover %}
+      <section>
+        <h2 class="section-title">{{ tr('研究图示', 'Research figures') }}</h2>
+        <div class="work-figures">
+          {% if cover and (work.image or work.image_url) not in figure_urls %}
+            <figure><a href="{{ cover }}"><img src="{{ cover }}" alt="{{ work.image_caption or tr('研究配图', 'Research figure') }}" loading="lazy"></a>
+              {% if work.image_caption %}<figcaption>{{ work.image_caption }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+          {% for figure in work.figures %}
+            {% set image = asset_url(figure.url) %}
+            {% if image %}
+              <figure>
+                <a href="{{ image }}"><img src="{{ image }}" alt="{{ figure.caption or tr('研究图', 'Research figure') }}" loading="lazy"></a>
+                {% if figure.caption %}<figcaption>{{ figure.caption }}</figcaption>{% endif %}
+              </figure>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    {% if papers %}
+      <section>
+        <h2 class="section-title">{{ tr('关联论文', 'Related publications') }}</h2>
+        <ul class="link-list">
+          {% for paper in papers %}
+            <li>
+              <a href="{{ url_for('web.publication', slug=paper.slug) }}">{{ paper.data.title }}</a>
+              {% if paper.data.authors %}<p class="authors">{{ author_list(paper, people) }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    {% if work.links or external_url(work.source_url) %}
+      <section>
+        <h2 class="section-title">{{ tr('原文与资源', 'Sources and resources') }}</h2>
+        <div class="resource-links">
+          {% for link in work.links %}
+            {% if external_url(link.url) %}<a href="{{ link.url }}">{{ link.label or link.url }}</a>{% endif %}
+          {% endfor %}
+          {% if external_url(work.source_url) %}<a href="{{ work.source_url }}">{{ tr('旧站专题', 'Original lab feature') }}</a>{% endif %}
+        </div>
+      </section>
+    {% endif %}
+  </article>
+{% endblock %}

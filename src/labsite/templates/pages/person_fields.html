@@ -1,0 +1,23 @@
+{% macro portrait(member) -%}
+  {% set src = asset_url(member.image) or asset_url(member.portrait_url) %}
+  {% if src %}
+    <img class="portrait" src="{{ src }}" alt="{{ image_alt(src) }}"
+         loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  {% endif %}
+{%- endmacro %}
+
+{% macro position(member) -%}
+  {% set role_names = {'负责人':'Principal investigator', '教师':'Faculty', '研究人员':'Research staff',
+                       '博士后':'Postdoctoral researcher', '博士生':'Doctoral student',
+                       '硕士生':"Master's student", '本科生':'Undergraduate', '其他':'Member'} %}
+  {% if member.position %}{{ member.position }}{% else %}{{ tr(member.role, role_names.get(member.role, member.role)) }}{% endif %}
+{%- endmacro %}
+
+{% macro facts(title, lines, anchor) %}
+  {% if lines %}
+    <section id="{{ anchor }}">
+      <h2 class="subheading">{{ title }}</h2>
+      <ul>{% for line in lines.splitlines() if line|trim %}<li>{{ line }}</li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+{% endmacro %}

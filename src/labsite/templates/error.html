@@ -1,0 +1,37 @@
+{% extends 'pages/layout.html' %}
+{% set messages = {
+  400: ('Request could not be completed', 'Return to the previous page, refresh it and try again.'),
+  403: ('Please confirm your request', 'Refresh the form or sign in again, then retry.'),
+  404: ('Page not found', 'This page may be unpublished or the address may be incorrect.'),
+  413: ('File too large', 'Reduce the image size and upload it again.')
+} %}
+{% set en_title, en_message = messages.get(status, ('Request could not be completed', 'Please try again.')) %}
+{% block title %}{{ tr(error_title, en_title) }} · {{ site.name }}{% endblock %}
+{% block description %}{{ tr(message, en_message) }}{% endblock %}
+{% block page_content %}
+  <section class="article">
+    <header class="article-head">
+      <p class="record-meta">{{ status }}</p>
+      <h1 class="detail-title">{{ tr(error_title, en_title) }}</h1>
+      <p class="intro">{{ tr(message, en_message) }}</p>
+    </header>
+    <div class="resource-links">
+      {% set section = request.path.split('/')[1] %}
+      {% set archives = {
+        'news': ('web.news', '返回动态列表', 'Back to news'),
+        'people': ('web.people', '返回成员列表', 'Back to people'),
+        'publications': ('web.publications', '返回论文列表', 'Back to publications'),
+        'recent-work': ('work.index', '返回近期工作', 'Back to recent work'),
+        'project': ('projects.index', '返回项目列表', 'Back to projects')
+      } %}
+      {% if status == 404 and section in archives %}
+        {% set endpoint, zh, en = archives[section] %}
+        <a href="{{ url_for(endpoint) }}">{{ tr(zh, en) }}</a>
+      {% endif %}
+      <a href="{{ url_for('web.home') }}">{{ tr('返回首页', 'Back to home') }}</a>
+      {% if status == 404 %}
+        <a href="{{ url_for('community.contact') }}">{{ tr('联系实验室，反馈失效链接', 'Contact the lab to report a broken link') }}</a>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'pages/layout.html' %}
+{% block title %}{{ tr('近期工作', 'Recent work') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ tr('按研究主题查找实验室的近期工作、代表性结果和关联论文。', 'Explore research highlights, figures, and publications by topic.') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='work.css') }}">{% endblock %}
+{% block page_content %}
+  <header class="page-head work-heading">
+    <h1 id="recent-work">{{ tr('近期工作', 'Recent work') }}</h1>
+    <div class="resource-links"><a href="{{ url_for('projects.index') }}">{{ tr('浏览研究数据集', 'Browse research datasets') }} <span aria-hidden="true">→</span></a></div>
+  </header>
+  <form class="work-search" action="{{ url_for('work.index') }}" method="get" role="search">
+    <label for="work-q">{{ tr('搜索专题', 'Search highlights') }}</label>
+    <div>
+      <input id="work-q" type="search" name="q" value="{{ query }}" placeholder="{{ tr('题名、作者或关键词', 'Title, author, or keyword') }}">
+      {% if tag %}<input type="hidden" name="tag" value="{{ filters.tag }}">{% endif %}
+      {% if tr('zh', 'en') == 'en' %}<input type="hidden" name="lang" value="en">{% endif %}
+      <button type="submit">{{ tr('搜索', 'Search') }}</button>
+    </div>
+  </form>
+  {% if options or tag %}
+    <nav class="work-tags" aria-label="{{ tr('按研究主题筛选', 'Filter by research topic') }}">
+      <a class="work-tag" href="{{ url_for('work.index', q=query or none) }}"{% if not tag %} aria-current="true"{% endif %}>{{ tr('全部主题', 'All topics') }}</a>
+      {% for key, label in options.items() %}
+        <a class="work-tag" href="{{ url_for('work.index', tag=label, q=query or none) }}"{% if tag == key %} aria-current="true"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      {% if tag and tag not in options %}<span class="work-tag" aria-current="true">{{ filters.tag }}</span>{% endif %}
+    </nav>
+  {% endif %}
+  <div class="work-count">
+    <p>{{ tr('共 ' ~ (results|length) ~ ' 项工作', (results|length) ~ (' highlight' if results|length == 1 else ' highlights')) }}</p>
+    {% if filters %}<a href="{{ url_for('work.index') }}">{{ tr('清除筛选', 'Clear filters') }}</a>{% endif %}
+  </div>
+  {% for item in results %}
+    {% set work = item.record.data %}
+    {% set target = url_for('work.detail', slug=item.record.slug, **filters) %}
+    {% set thumbnail = asset_url(work.image) or asset_url(work.image_url) %}
+    <article class="work-row" id="{{ item.anchor }}">
+      {% if thumbnail %}
+        <a href="{{ target }}" class="work-thumbnail" tabindex="-1" aria-hidden="true"><img src="{{ thumbnail }}" alt="" loading="lazy"></a>
+      {% endif %}
+      <div class="work-row-copy">
+        {% if work.date %}<time class="meta" datetime="{{ work.date }}">{{ work.date }}</time>{% endif %}
+        <h2><a href="{{ target }}">{{ work.title }}</a></h2>
+        {% if work.summary %}<p>{{ work.summary }}</p>{% endif %}
+        <div class="work-inline-tags">
+          {% for topic in item.topics %}
+            <a href="{{ url_for('work.index', tag=topic) }}">{{ topic }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+  {% else %}
+    <p class="empty">{{ tr('没有找到符合条件的工作。', 'No highlights match your search.') if filters else tr('近期工作尚待发布。', 'No research highlights have been published yet.') }}</p>
+  {% endfor %}
+  <p class="work-all-papers"><a class="text-link" href="{{ url_for('web.publications') }}">{{ tr('浏览全部论文', 'Browse all publications') }}</a></p>
+{% endblock %}

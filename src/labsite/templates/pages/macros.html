@@ -1,0 +1,70 @@
+{% macro page_header(english, title) %}
+  <header class="page-head">
+    <h1>{{ tr(title, english) }}</h1>
+  </header>
+{% endmacro %}
+
+{% macro empty(message, english=none) %}
+  <p class="empty">{{ tr(message, english) if english else message }}</p>
+{% endmacro %}
+
+{% macro stage_label(stage) -%}
+  {{ tr(stage, {'预印本': 'Preprint', '已录用': 'Accepted', '已发表': 'Published'}.get(stage, stage)) }}
+{%- endmacro %}
+
+{% macro author_list(record, people_by_slug) -%}
+  {%- for author in record.data.authors -%}
+    {% if author.member and author.member in people_by_slug -%}
+      <a href="{{ url_for('web.person', slug=author.member) }}">{{ author.name }}</a>
+    {%- else -%}{{ author.name }}{%- endif -%}
+    {{- ', ' if not loop.last else '' -}}
+  {%- endfor -%}
+{%- endmacro %}
+
+{% set resource_labels = {
+  '研究资源': 'Research resource', '原文': 'Full text', '论文': 'Paper',
+  '代码': 'Code', '项目': 'Project', '项目主页': 'Project website',
+  '数据': 'Data', '数据集': 'Dataset', '预印本': 'Preprint'
+} %}
+{% macro external_links(resources, group_label, fallback, citation_url=none) %}
+  {% set links %}
+    {% for item in resources %}
+      {% set href = external_url(item.url) %}
+      {% if href %}
+        {% set label = item.label or fallback %}
+        <a href="{{ href }}">{{ tr(label, resource_labels.get(label, label)) }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    {% endfor %}
+    {% if citation_url %}
+      <a href="{{ citation_url }}" download>{{ tr('下载 BibTeX', 'Download BibTeX') }}</a>
+    {% endif %}
+  {% endset %}
+  {% if links|trim %}
+    <div class="resource-links" role="group" aria-label="{{ group_label }}">{{ links }}</div>
+  {% endif %}
+{% endmacro %}
+
+{% macro paper_links(record, citation=false) %}
+  {% set bibtex = url_for('web.publication_citation', slug=record.slug) if citation else none %}
+  {{ external_links(publication_resources(record), tr('论文资源', 'Publication resources'), tr('研究资源', 'Research resource'), bibtex) }}
+{% endmacro %}
+
+{% macro pagination(pager) %}
+  {% if pager.pages > 1 %}
+    <nav class="archive-pager" aria-label="{{ tr('结果分页', 'Results pages') }}">
+      {% if pager.page > 1 %}<a href="{{ pager.url(pager.page - 1) }}" rel="prev">{{ tr('上一页', 'Previous') }}</a>{% endif %}
+      {% for n in pager.numbers %}
+        {% if not loop.first and n > pager.numbers[loop.index0 - 1] + 1 %}
+          <span class="pager-gap" aria-hidden="true">…</span>
+        {% endif %}
+        {% set page_label = tr('第 ' ~ n ~ ' 页', 'Page ' ~ n) %}
+        {% if n == pager.page %}
+          <span class="pager-current" aria-current="page" aria-label="{{ page_label }}">{{ n }}</span>
+        {% else %}
+          <a href="{{ pager.url(n) }}" aria-label="{{ page_label }}">{{ n }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if pager.page < pager.pages %}<a href="{{ pager.url(pager.page + 1) }}" rel="next">{{ tr('下一页', 'Next') }}</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endmacro %}

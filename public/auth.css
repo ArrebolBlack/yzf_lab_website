@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+  color: #191d25;
+  background: #f3f4f6;
+  font: 16px "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.login-panel {
+  width: min(100%, 27rem);
+  background: #fff;
+  border: 1px solid #d7dbe2;
+  padding: clamp(1.75rem, 5vw, 3rem);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.26rem;
+  font-weight: 700;
+  color: var(--brand-field);
+  text-decoration: none;
+}
+
+h1 { margin: 2rem 0 .5rem; font-size: 1.9rem; }
+p { color: #525966; line-height: 1.6; }
+form { display: grid; gap: .55rem; margin: 1.5rem 0; }
+label { font-weight: 600; }
+
+input, button {
+  font: inherit;
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid #838a95;
+  border-radius: .18rem;
+}
+
+input { margin-bottom: .65rem; }
+button { color: var(--brand-field-ink); background: var(--brand-field); border: 0; cursor: pointer; font-weight: 650; }
+.return { color: var(--brand-field); text-underline-offset: .18em; }
+.error { color: #a13027; }
+:focus-visible { outline: 3px solid var(--brand-field); outline-offset: 2px; }

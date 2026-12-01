@@ -1,0 +1,361 @@
+{
+  "research": [
+    {
+      "slug": "perception",
+      "data": {
+        "title": "三维视觉与感知",
+        "english_title": "3D Vision & Perception",
+        "summary": "从稀疏点云和多视角图像中恢复场景几何，辨别哪些表面有观测支持，哪些仍有不确定性。",
+        "body": "同一段地形从坡顶和坡脚看去，会留下截然不同的点云。这个方向研究如何对齐不同位置的观测，并估计表面的位置、朝向和连续性。我们特别关注遮挡边缘与低密度区域，这些位置的几何误差往往会被全局平均值掩盖。\n\n在示例课题中，研究者可以从已知表面的合成地形出发，逐步减少视角或采样点，按局部坡度和点密度记录重建误差。由此可以判断，一处看似平滑的坡面有多少部分真正受到了观测约束。",
+        "image": "/static/imagery/perception.webp",
+        "order": 1,
+        "links": []
+      }
+    },
+    {
+      "slug": "learning",
+      "data": {
+        "title": "表征与机器学习",
+        "english_title": "Representation & Machine Learning",
+        "summary": "研究光照、视角和采样条件变化时，模型保留了哪些与任务相关的信息，以及这些信息如何迁移。",
+        "body": "一张图像改变曝光后，人通常仍能认出同一处场景。模型也可能把两个视图判得很相近，却只依赖背景纹理。这个方向借助成对观测和可控干预，分析模型表征对哪些变化敏感，以及这种敏感性对下游任务有何影响。\n\n示例课题采用具有场景标识的多视角样本，将同一场景的所有视图分到同一个数据子集。研究者分别检查检索近邻、线性分类结果和错配样本，追踪亮度变化与观察角度的影响。",
+        "image": "/static/imagery/learning.webp",
+        "order": 2,
+        "links": []
+      }
+    },
+    {
+      "slug": "systems",
+      "data": {
+        "title": "智能系统与计算",
+        "english_title": "Intelligent Systems & Computing",
+        "summary": "面向算力与内存受限的设备，测量感知系统从输入到输出的时延、精度与资源消耗。",
+        "body": "一次模型推理只占感知流程的一部分。输入解码、数据搬运和后处理都会影响设备给出结果的时刻。这个方向以完整工作负载为对象，研究系统在连续运行和输入规模变化时的表现。\n\n在示例课题中，同一批序列按照固定顺序回放。研究者记录每一帧的处理耗时、峰值内存与几何误差，再检查超过时限的帧集中在哪些场景。这样的记录可以帮助解释模型精简后，整条流程的时延为什么仍然波动。",
+        "image": "/static/imagery/systems.webp",
+        "order": 3,
+        "links": []
+      }
+    }
+  ],
+  "people": [
+    {
+      "slug": "lin-yuwei",
+      "data": {
+        "name": "林予微",
+        "english_name": "Yuwei Lin",
+        "role": "负责人",
+        "membership": "current",
+        "start_year": 2021,
+        "end_year": null,
+        "bio": "关注三维场景中的可观测性，研究如何将几何误差与产生误差的采样条件联系起来。在示例团队中指导点云重建和表征学习课题。",
+        "image": "",
+        "email": "",
+        "website": "",
+        "directions": ["perception", "learning"],
+        "destination": ""
+      }
+    },
+    {
+      "slug": "chen-zhixu",
+      "data": {
+        "name": "陈知序",
+        "english_name": "Zhixu Chen",
+        "role": "教师",
+        "membership": "current",
+        "start_year": 2022,
+        "end_year": null,
+        "bio": "研究连续传感器输入下的推理性能，尤其关注预处理、内存访问和输入大小对端到端时延的影响。",
+        "image": "",
+        "email": "",
+        "website": "",
+        "directions": ["systems"],
+        "destination": ""
+      }
+    },
+    {
+      "slug": "shen-yining",
+      "data": {
+        "name": "沈亦宁",
+        "english_name": "Yining Shen",
+        "role": "博士后",
+        "membership": "current",
+        "start_year": 2024,
+        "end_year": null,
+        "bio": "使用成对观测研究视觉表征，分析场景划分、相机视角与曝光条件如何影响跨视图检索。",
+        "image": "",
+        "email": "",
+        "website": "",
+        "directions": ["learning", "perception"],
+        "destination": ""
+      }
+    },
+    {
+      "slug": "xu-jinghe",
+      "data": {
+        "name": "徐景禾",
+        "english_name": "Jinghe Xu",
+        "role": "博士生",
+        "membership": "current",
+        "start_year": 2023,
+        "end_year": null,
+        "bio": "以合成地形为研究对象，比较不同点密度下的表面估计，记录坡面、边缘和遮挡区的重建误差。",
+        "image": "",
+        "email": "",
+        "website": "",
+        "directions": ["perception"],
+        "destination": ""
+      }
+    },
+    {
+      "slug": "luo-xingyuan",
+      "data": {
+        "name": "罗星远",
+        "english_name": "Xingyuan Luo",
+        "role": "硕士生",
+        "membership": "current",
+        "start_year": 2025,
+        "end_year": null,
+        "bio": "关注设备端视觉推理，使用逐帧回放记录时延分布，并观察少数慢帧与输入复杂度的关系。",
+        "image": "",
+        "email": "",
+        "website": "",
+        "directions": ["systems", "perception"],
+        "destination": ""
+      }
+    },
+    {
+      "slug": "zhou-wentan",
+      "data": {
+        "name": "周闻檀",
+        "english_name": "Wentan Zhou",
+        "role": "硕士生",
+        "membership": "alumni",
+        "start_year": 2022,
+        "end_year": 2025,
+        "bio": "在组期间研究多传感器时间戳对齐，设计过采用固定输入回放、逐步调整时间偏移量的对照实验。",
+        "image": "",
+        "email": "",
+        "website": "",
+        "directions": ["systems", "perception"],
+        "destination": "毕业后继续攻读博士学位（示例去向）"
+      }
+    }
+  ],
+  "publications": [
+    {
+      "slug": "sparse-terrain",
+      "data": {
+        "title": "Surface Uncertainty in Sparse Terrain Point Clouds",
+        "authors": [
+          {"name": "Jinghe Xu", "member": "xu-jinghe"},
+          {"name": "Yining Shen", "member": "shen-yining"},
+          {"name": "Yuwei Lin", "member": "lin-yuwei"}
+        ],
+        "year": 2026,
+        "venue": "实验室技术报告（示例）",
+        "stage": "预印本",
+        "summary": "当坡面上的采样点逐渐减少时，哪些位置的重建仍值得信赖？这份示例报告以已知曲面的合成地形为参照，按坡度、点密度与到遮挡边缘的距离分析误差。",
+        "contribution": "给出按局部条件分层评估重建误差的方案，并用覆盖率检验模型报告的不确定区间。",
+        "doi": "",
+        "links": [],
+        "directions": ["perception"],
+        "image": "/static/imagery/perception.webp"
+      }
+    },
+    {
+      "slug": "views-under-shift",
+      "data": {
+        "title": "View Consistency under Controlled Appearance Shifts",
+        "authors": [
+          {"name": "Yining Shen", "member": "shen-yining"},
+          {"name": "Yuwei Lin", "member": "lin-yuwei"}
+        ],
+        "year": 2026,
+        "venue": "实验室研究札记（示例）",
+        "stage": "已发表",
+        "summary": "两个视角的表示相似，可能来自共同的场景结构，也可能来自相近的亮度。示例研究分别控制曝光和相机姿态，比较检索结果和错配样本。",
+        "contribution": "以场景为单位划分样本，分别记录单一条件变化及组合变化时的匹配顺序，便于检查近邻变化的原因。",
+        "doi": "",
+        "links": [],
+        "directions": ["learning", "perception"],
+        "image": "/static/imagery/learning.webp"
+      }
+    },
+    {
+      "slug": "latency-budget",
+      "data": {
+        "title": "Measuring Tail Latency in Streaming Perception",
+        "authors": [
+          {"name": "Xingyuan Luo", "member": "luo-xingyuan"},
+          {"name": "Zhixu Chen", "member": "chen-zhixu"}
+        ],
+        "year": 2026,
+        "venue": "系统测量专题文集（示例）",
+        "stage": "已录用",
+        "summary": "连续感知中的偶发慢帧容易被平均时延掩盖。示例研究以固定顺序回放输入序列，追踪数据搬运、模型推理和输出整理各环节的耗时。",
+        "contribution": "设计逐帧计时记录，将慢帧与输入规模、队列等待及内存分配情况对应，并区分冷启动与稳定运行阶段。",
+        "doi": "",
+        "links": [],
+        "directions": ["systems"],
+        "image": "/static/imagery/systems.webp"
+      }
+    },
+    {
+      "slug": "sensor-offsets",
+      "data": {
+        "title": "Tracing Timestamp Offsets in Paired Sensor Streams",
+        "authors": [
+          {"name": "Wentan Zhou", "member": "zhou-wentan"},
+          {"name": "Ke An", "member": ""},
+          {"name": "Zhixu Chen", "member": "chen-zhixu"},
+          {"name": "Yuwei Lin", "member": "lin-yuwei"}
+        ],
+        "year": 2025,
+        "venue": "实验室技术报告（示例）",
+        "stage": "已发表",
+        "summary": "为成对传感器序列注入已知的时间偏移，观察静止、匀速移动和转向片段中配准残差的变化。报告讨论了何时能从几何误差辨认时间差。",
+        "contribution": "提供分运动类型的对照设计和偏移扫描方案，便于区分标定误差与时间戳误差的影响。",
+        "doi": "",
+        "links": [],
+        "directions": ["systems", "perception"],
+        "image": ""
+      }
+    },
+    {
+      "slug": "scene-splits",
+      "data": {
+        "title": "Scene-Level Splits for Evaluating Visual Retrieval",
+        "authors": [
+          {"name": "Yining Shen", "member": "shen-yining"},
+          {"name": "Jinghe Xu", "member": "xu-jinghe"}
+        ],
+        "year": 2024,
+        "venue": "实验室方法笔记（示例）",
+        "stage": "已发表",
+        "summary": "相邻视频帧的高度相似会影响检索评估。示例笔记比较按图像、拍摄序列和场景划分样本时，测试集能够回答的不同问题。",
+        "contribution": "整理可重复执行的样本分组步骤，并记录跨集合重复视图与场景重叠的检查方法。",
+        "doi": "",
+        "links": [],
+        "directions": ["learning"],
+        "image": ""
+      }
+    }
+  ],
+  "news": [
+    {
+      "slug": "terrain-reading-session",
+      "data": {
+        "title": "从点云看坡面：一次重建误差读图会",
+        "date": "2026-11-24",
+        "category": "学术交流",
+        "summary": "通过同一处合成地形的三组采样，讨论平均误差之外的局部重建质量。",
+        "body": "示例研讨记录选取一处同时包含缓坡、陡坎和遮挡边缘的合成地形。讨论从三张误差图开始，比较采样点变少后，表面偏差首先出现在哪些位置。\n\n同一组重建结果按照坡度和点密度重新分组后，可以逐项检查误差是否集中于局部区域。相关示例技术报告给出了分组评估与区间覆盖率的记录方法。",
+        "image": "/static/imagery/hero.webp",
+        "image_caption": "合成山地表面的点云图。不同部位的点线排列呈现坡面起伏。",
+        "papers": ["sparse-terrain"]
+      }
+    },
+    {
+      "slug": "latency-measurement-notes",
+      "data": {
+        "title": "感知流水线的逐帧时延记录",
+        "date": "2026-10-30",
+        "category": "研究进展",
+        "summary": "系统组的示例记录展示了从输入解码到输出整理的计时方式，以及如何定位偶发慢帧。",
+        "body": "这份示例测量记录把一帧输入的处理过程分为解码、数据搬运、模型推理和结果整理四个阶段。同一段序列重复回放，初次运行和稳定运行的统计分别保留。\n\n逐帧记录可以和输入点数并排查看。检查时先找出耗时最长的一组帧，再回到各阶段的计时值，判断额外耗时究竟集中在哪一步。",
+        "image": "/static/imagery/systems.webp",
+        "image_caption": "分层节点与层间连接，计算流程的概念配图。",
+        "papers": ["latency-budget"]
+      }
+    },
+    {
+      "slug": "cross-view-seminar",
+      "data": {
+        "title": "跨视角检索中的亮度与几何线索",
+        "date": "2026-09-18",
+        "category": "学术交流",
+        "summary": "本期示例讨论用成对图像观察曝光变化和视角变化怎样影响检索近邻。",
+        "body": "示例材料为每个查询视图保留两组对照，一组固定相机位置并改变曝光，另一组保持曝光并移动相机。讨论先看匹配顺序，再对错配候选逐一读图。\n\n材料也对照了两种数据划分方式。只有清楚训练与评估样本共享了哪些场景，才能判断一次检索成功说明了什么。",
+        "image": "/static/imagery/learning.webp",
+        "image_caption": "折叠曲面上的多组轨迹，视觉表征的概念配图。",
+        "papers": ["views-under-shift", "scene-splits"]
+      }
+    },
+    {
+      "slug": "field-notebook",
+      "data": {
+        "title": "研究手记：为复现实验保存哪些信息",
+        "date": "2026-08-21",
+        "category": "实验室动态",
+        "summary": "一份组会练习把实验问题、数据划分、随机种子和失败样本放进同一份记录。",
+        "body": "这份示例练习从一个常见问题开始：几周后回看同一张图，能否找到生成它的输入和参数？练习材料包含数据版本、样本划分、运行环境和评价脚本的记录位置。\n\n参加者还需选出一个未达到预期的样本，说明它能支持什么判断，哪些解释仍需要新的观测。这样整理出的笔记可以供下一次组会继续讨论。",
+        "image": "",
+        "papers": []
+      }
+    },
+    {
+      "slug": "sensor-stream-replay",
+      "data": {
+        "title": "用传感器回放理解时间对齐",
+        "date": "2025-12-12",
+        "category": "研究进展",
+        "summary": "示例实验重访时间戳偏移，比较静止和转向片段对同一偏移量的响应。",
+        "body": "材料选择两段运动状态不同的轨迹，以同样的步长调整成对序列间的时间偏移。每次回放都保留相同的标定参数，便于将几何残差的变化与时间差对应。\n\n讨论环节将残差曲线与轨迹片段一起查看，标注仅凭当前观测很难分辨偏移的区间，以及可以追加的对照观测。",
+        "image": "",
+        "papers": ["sensor-offsets"]
+      }
+    }
+  ],
+  "join": [
+    {
+      "slug": "graduate-research",
+      "data": {
+        "title": "研究生课题交流",
+        "audience": "拟申请硕士或博士的同学",
+        "body": "可以从一个具体问题开始交流。例如，描述一组有缺失的点云，说明想比较哪两种重建方法，以及如何判断差异。对表征学习或设备端感知感兴趣的同学也可以从自己的观察出发。\n\n这是一则演示条目，未开放真实申请。",
+        "materials": "一页个人简历\n一段研究兴趣说明，可附一个已完成项目的公开链接",
+        "email": "lab@example.org",
+        "subject": "研究生课题交流",
+        "url": "",
+        "start_date": "",
+        "end_date": ""
+      }
+    },
+    {
+      "slug": "undergraduate-project",
+      "data": {
+        "title": "本科生研究项目",
+        "audience": "希望初次参与科研的本科生",
+        "body": "示例项目从读取一小段观测序列开始，依次完成可视化、基线复现和误差分析。可选择与几何重建、图像检索或系统测量相关的一项任务。\n\n这是一则演示条目，所列材料用于展示项目交流流程。",
+        "materials": "简短自我介绍和可投入的时间\n一项课程作业或小项目的说明",
+        "email": "lab@example.org",
+        "subject": "本科生研究项目交流",
+        "url": "",
+        "start_date": "2026-11-10",
+        "end_date": "2026-12-31"
+      }
+    }
+  ],
+  "site": [
+    {
+      "slug": "lab",
+      "data": {
+        "name": "YZF Lab",
+        "english_name": "Intelligent Perception & Learning Laboratory",
+        "unit": "智能感知与学习实验室",
+        "headline": "探索智能感知\n与机器学习",
+        "intro": "我们研究机器如何从点云、图像和传感器序列中理解三维世界，关注数据稀疏、观测条件变化和计算资源受限时，感知与学习方法的表现及其原因。",
+        "email": "lab@example.org",
+        "address": "",
+        "unit_url": "",
+        "timezone": "Asia/Shanghai",
+        "hero_image": "/static/imagery/hero.webp",
+        "hero_caption": "多尺度地形的三维点云 · 合成数据示意",
+        "featured_directions": ["perception", "learning", "systems"],
+        "featured_papers": ["sparse-terrain", "views-under-shift", "latency-budget"],
+        "join_intro": "从感兴趣的研究问题出发，了解研究生课题和本科生研究项目各自需要准备的材料。本页为网站演示，项目、联系人与邮箱均为示例。",
+        "demo": true
+      }
+    }
+  ]
+}

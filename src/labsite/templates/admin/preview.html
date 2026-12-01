@@ -1,0 +1,66 @@
+{% extends "admin/base.html" %}
+{% from 'projects/sample.html' import sample_strip, sample_player with context %}
+{% block head %}
+  {% if sample and (sample.sample_frames or sample.sample_video) %}<link rel="stylesheet" href="{{ url_for('static', filename='sample-frames.css') }}">{% endif %}
+{% endblock %}
+{% block title %}内容预览{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <a class="eyebrow" href="{{ url_for('admin.edit', kind=kind, slug=record.slug) }}">← 返回编辑</a>
+    <h1>内容预览</h1>
+  </div>
+  {% if record.status != 'trash' %}
+  <form method="post" action="{{ url_for('admin.change_state', kind=kind, slug=record.slug) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="revision" value="{{ record.revision }}">
+    <button class="btn primary" type="submit" name="action" value="publish">发布此版本</button>
+  </form>
+  {% endif %}
+</header>
+<section class="panel" data-preview aria-label="已保存的内容预览">
+  <div class="panel-head">
+    <div><h2>{{ record_title(record) }}</h2><p class="field-help">第 {{ record.revision }} 版 · 仅登录后可查看</p></div>
+    <nav class="button-row" aria-label="预览语言">
+      <a class="btn" href="{{ url_for('admin.preview', kind=kind, slug=record.slug) }}" {% if preview_lang == 'zh' %}aria-current="page"{% endif %}>中文</a>
+      <a class="btn" href="{{ url_for('admin.preview', kind=kind, slug=record.slug, lang='en') }}" lang="en" {% if preview_lang == 'en' %}aria-current="page"{% endif %}>English</a>
+    </nav>
+    <div class="button-row" hidden data-js-only>
+      <button class="btn" type="button" data-preview-width="desktop" aria-pressed="true">桌面</button>
+      <button class="btn" type="button" data-preview-width="mobile" aria-pressed="false">手机</button>
+    </div>
+  </div>
+  {% if direction_highlight %}
+    {% set direction = direction_highlight.direction.data %}
+    <div class="panel" aria-label="方向与代表论文预览">
+      <h3>首页方向卡预览</h3>
+      <p lang="{{ preview_lang }}"><strong>{{ direction.short_title or direction.title }}</strong></p>
+      {% if not direction.representative_paper %}
+        <p>此方向尚未选定代表论文。</p>
+      {% elif not paper_is_public %}
+        <p>所选论文尚未公开或已撤回。发布论文后再核对此处。</p>
+      {% elif not direction_highlight.paper %}
+        <p>所选论文的公开版未关联此方向。请更新论文的研究方向或另选成果。</p>
+      {% else %}
+        {% set paper = direction_highlight.paper.data %}
+        <p lang="{{ preview_lang }}"><a href="{{ url_for('web.publication', slug=direction_highlight.paper.slug, lang=preview_lang) }}">{{ paper.display_title or paper.title }}</a>{% if paper.venue_short %} · {{ paper.venue_short }}{% endif %}{% if paper.year %} · {{ paper.year }}{% endif %}</p>
+        {% if paper.contribution %}<p lang="{{ preview_lang }}">{{ paper.contribution }}</p>{% endif %}
+        <p class="field-help">方向入选首页并发布此版本后，会配对展示这篇公开论文。</p>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if sample and (sample.sample_image or sample.sample_caption or sample.sample_video) %}
+    <section class="panel" aria-label="数据样例预览">
+      <h3>首页数据样例预览</h3>
+      {% set picture = asset_url(sample.sample_image) %}
+      {% set video = safe_video_url(sample.sample_video) %}
+      <figure lang="{{ preview_lang }}">
+        {% if video %}{{ sample_player(video, sample, preview_lang) }}{% endif %}
+        {% if picture %}{{ sample_strip(picture, sample, preview_lang) }}{% endif %}
+        {% if sample.sample_caption %}<figcaption>{{ sample.sample_caption }}</figcaption>{% endif %}
+      </figure>
+    </section>
+  {% endif %}
+  <iframe class="preview-frame" title="{{ '英文' if preview_lang == 'en' else '中文' }}预览 · {{ record_title(record) }}" src="{{ url_for('admin.preview_content', kind=kind, slug=record.slug, lang=preview_lang) }}" data-preview-frame></iframe>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'pages/layout.html' %}
+{% from 'pages/person_fields.html' import portrait, position with context %}
+
+{% block title %}{{ tr('成员', 'People') }} · {{ site.name }}{% endblock %}
+{% block description %}{{ tr('实验室负责人、在组成员与校友。', 'Meet the principal investigator, current members and alumni.') }}{% endblock %}
+
+{% set group_names = {'负责人及教师':'Principal investigator and faculty', '研究人员':'Research staff',
+                      '博士后':'Postdoctoral researchers', '博士生':'Doctoral students',
+                      '硕士生':"Master’s students", '本科生':'Undergraduates',
+                      '其他成员':'Other members', '校友':'Alumni'} %}
+{% macro group_label(label, people) -%}
+  {% if label == '负责人及教师' and people|length == 1 and people[0].data.role == '负责人' -%}
+    {{ tr('负责人', 'Principal investigator') }}
+  {%- else -%}{{ tr(label, group_names.get(label, label)) }}{%- endif %}
+{%- endmacro %}
+
+{% block page_content %}
+  <div class="member-directory">
+    <header class="member-index">
+      <h1>{{ tr('成员', 'People') }}</h1>
+      {% if groups|length > 1 %}
+        <nav aria-label="{{ tr('成员分组', 'Member groups') }}">
+          <ul>{% for label, people in groups %}
+            <li><a href="#group-{{ loop.index }}">{{ group_label(label, people) }}</a></li>
+          {% endfor %}</ul>
+        </nav>
+      {% endif %}
+      <a class="member-join" href="{{ url_for('web.join') }}">{{ tr('加入实验室', 'Join the lab') }} <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="member-groups">
+      {% set directory = namespace(current_started=false) %}
+      {% for label, people in groups %}
+        {% set faculty = label == '负责人及教师' %}
+        {% set alumni = label == '校友' %}
+        {% set anchor = 'members-' ~ loop.index %}
+        {% if faculty %}{% set anchor = 'principal-investigator' %}
+        {% elif alumni %}{% set anchor = 'graduated-students' %}
+        {% elif not directory.current_started %}{% set anchor = 'team' %}{% set directory.current_started = true %}
+        {% endif %}
+        <section class="member-group{% if faculty %} member-faculty{% endif %}" id="{{ anchor }}" aria-labelledby="group-{{ loop.index }}">
+          <h2 id="group-{{ loop.index }}">{{ group_label(label, people) }}</h2>
+          <div class="member-list">
+            {% for person in people %}
+              {% set item = person.data %}
+              {% set url = url_for('web.person', slug=person.slug) %}
+              <article class="member-entry">
+                {% set photo = portrait(item)|trim %}
+                {% if photo %}<a class="member-photo" href="{{ url }}" aria-hidden="true" tabindex="-1">{{ photo }}</a>{% endif %}
+                <div class="member-copy">
+                  <h3><a href="{{ url }}">{{ item.name }}</a></h3>
+                  {% if item.english_name and item.english_name != item.name %}<p class="member-alt-name" lang="en">{{ item.english_name }}</p>{% endif %}
+                  {% if faculty or alumni or (item.position and item.position != label) %}
+                    <p class="member-position">{{ position(item) }}{% if alumni and item.end_year %} · {{ tr(item.end_year|string ~ ' 年离组', 'Left in ' ~ item.end_year) }}{% endif %}</p>
+                  {% endif %}
+                  {% if item.role == '负责人' and item.affiliations %}
+                    <p class="member-affiliations">{{ item.affiliations.splitlines()|reject('equalto', item.position)|join(' · ') }}</p>
+                  {% endif %}
+                  {% if item.interests %}<p class="member-research">{{ item.interests }}</p>
+                  {% elif item.directions %}<p class="member-research">{% for slug in item.directions if slug in direction_map %}{{ direction_map[slug].data.title }}{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
+                  {% if item.role == '负责人' %}
+                    <div class="member-contact">
+                      {% if email_url(item.email) %}<a href="{{ email_url(item.email) }}">{{ item.email }}</a>{% endif %}
+                      {% if external_url(item.website) %}<a href="{{ external_url(item.website) }}">{{ tr('个人主页', 'Personal website') }}</a>{% endif %}
+                      {% for link in item.links or [] if external_url(link.url) and link.url != item.website %}<a href="{{ external_url(link.url) }}">{{ link.label }}</a>{% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% else %}
+        <p class="empty">{{ tr('暂无已公开的成员资料。', 'No member profiles have been published yet.') }}</p>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,4314 @@
+[
+  {
+    "slug": "j-3",
+    "data": {
+      "title": "SNNTracker: Online High-speed Multi-Object Tracking with Spike Camera",
+      "authors": [
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Chengen Li",
+          "member": ""
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2026,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence. 2026, 48(1): 624-638.",
+      "venue_short": "TPAMI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TPAMI.2025.3610696"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/Zyj061/snnTracker"
+        }
+      ],
+      "doi": "10.1109/tpami.2025.3610696",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/SNN-TRACKER.png",
+      "display_title": "SNNTracker",
+      "contribution": "网络直接从相机脉冲中定位多个运动目标，再随新脉冲更新各自的轨迹。",
+      "i18n": {
+        "en": {
+          "display_title": "SNNTracker",
+          "contribution": "The network locates moving objects in a camera's spike stream and updates their tracks as new spikes arrive.",
+          "summary": "Reconstructing a frame from camera spikes takes time. SNNTracker operates on the incoming spike stream. A dynamic neural field detects objects, and a second network uses spike timing to learn their trajectories online. The authors tested the tracker on real recordings that included rapid rotation, occlusion and changing illumination."
+        }
+      },
+      "summary": "从脉冲相机的信号重建一帧图像需要时间。SNNTracker 直接在原始脉冲流上运行，用动态神经场检测目标，并根据脉冲到达的时刻在线学习各自的运动轨迹。作者用实拍序列测试了多目标跟踪，其中涵盖目标快速旋转、相互遮挡和光照变化的情形。"
+    }
+  },
+  {
+    "slug": "j-5",
+    "data": {
+      "title": "Aberrant Neural Activity in the Peritumoral Cortex underlies the Progression of Tumor-associated Seizures",
+      "authors": [
+        {
+          "name": "Bibi LJ Bouwen",
+          "member": ""
+        },
+        {
+          "name": "Anne Bolleboom",
+          "member": ""
+        },
+        {
+          "name": "Yuanhong Tang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Anna Van Der Stap",
+          "member": ""
+        },
+        {
+          "name": "Jort A Van Rij",
+          "member": ""
+        },
+        {
+          "name": "Vera Van Dis",
+          "member": ""
+        },
+        {
+          "name": "Clemens MF Dirven",
+          "member": ""
+        },
+        {
+          "name": "Chris I De Zeeuw",
+          "member": ""
+        },
+        {
+          "name": "Olaf Van Tellingen",
+          "member": ""
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        },
+        {
+          "name": "Arnaud JPE Vincent*",
+          "member": ""
+        },
+        {
+          "name": "Zhenyu Gao*",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "Nature Communications. 2025, 16(1): 10846.",
+      "venue_short": "Nat. Commun.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.nature.com/articles/s41467-025-66226-5"
+        }
+      ],
+      "doi": "10.1038/s41467-025-66226-5",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/Aberrant%20neural%20activity%20in%20the%20peritumoral%20cortex%20underlies%20the%20progression%20of%20tumor-associated%20seizures.png"
+    }
+  },
+  {
+    "slug": "j-6",
+    "data": {
+      "title": "Neuromorphic Computing Paradigms Enhance Robustness through Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K. Liu",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2025,
+      "venue": "Nature Communications. 2025, 16(1): 10175.",
+      "venue_short": "Nat. Commun.",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.nature.com/articles/s41467-025-65197-x"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/DingJianhao/SNNEnhancingRobustness"
+        }
+      ],
+      "doi": "10.1038/s41467-025-65197-x",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-6%20robust%20snn.png"
+    }
+  },
+  {
+    "slug": "j-9",
+    "data": {
+      "title": "Decoding Natural Visual Scenes via Learnable Representations of Neural Spiking Sequences",
+      "authors": [
+        {
+          "name": "Jing Peng†",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia†",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Yongxing Wang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K Liu*",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "Neural Networks. 2025, 192: 107863.",
+      "venue_short": "Neural Netw.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0893608025007439"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/jiankliu/WISA"
+        }
+      ],
+      "doi": "10.1016/j.neunet.2025.107863",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-9%20Decoding%20natural%20visual%20scenes%20NN.png",
+      "display_title": "WISA",
+      "contribution": "用小波分解视网膜神经元的放电序列，从不同时间尺度的信号重建视频画面。",
+      "i18n": {
+        "en": {
+          "display_title": "WISA",
+          "contribution": "Wavelets separate retinal spike trains into time scales that a decoder uses to reconstruct video frames.",
+          "summary": "Counting spikes discards their timing. WISA separates a spike train into several time scales, learns to enhance the signal at each scale, and passes it to a convolutional decoder. On recordings made during the salamander and tiger videos, mean structural similarity (SSIM) rose from 0.532 to 0.729 and from 0.232 to 0.546, respectively, compared with the convolutional decoder alone.",
+          "result_image": "/static/imagery/wisa-ssim-en.webp",
+          "result_caption": "Mean reconstruction SSIM for two stimulus clips. Data from Table 1 of Peng et al., Neural Networks (2025)."
+        }
+      },
+      "summary": "只统计放电次数，会丢失脉冲出现的先后信息。WISA 用小波将放电序列分解到不同时间尺度，学习增强各尺度的信号，再交给卷积网络重建图像。在蝾螈和老虎两段视频的实验中，相比单用卷积网络，重建画面的平均结构相似度（SSIM）分别从 0.532 升至 0.729、从 0.232 升至 0.546。",
+      "result_image": "/static/imagery/wisa-ssim-zh.webp",
+      "result_caption": "两段刺激影片的平均重建相似度（SSIM）。数据取自 Peng 等，Neural Networks，2025，表 1。"
+    }
+  },
+  {
+    "slug": "j-11",
+    "data": {
+      "title": "Assisting Training of Deep Spiking Neural Networks with Parameter Initialization",
+      "authors": [
+        {
+          "name": "Jianhao Ding†",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Jiyuan Zhang†",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems. 2025, 36(8): 15015-15028.",
+      "venue_short": "TNNLS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TNNLS.2025.3547774"
+        }
+      ],
+      "doi": "10.1109/tnnls.2025.3547774",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-11%20assisting%20training.png"
+    }
+  },
+  {
+    "slug": "j-13",
+    "data": {
+      "title": "Ultrafast Probabilistic Neuron in an Artificial Spin Ice for Robust Deep Neural Networks",
+      "authors": [
+        {
+          "name": "Zhongyu Liang†",
+          "member": ""
+        },
+        {
+          "name": "Tong Bu†",
+          "member": ""
+        },
+        {
+          "name": "Zijian Lyu†",
+          "member": ""
+        },
+        {
+          "name": "Zhentao Liu",
+          "member": ""
+        },
+        {
+          "name": "Aleš Hrabec",
+          "member": ""
+        },
+        {
+          "name": "Leran Wang",
+          "member": ""
+        },
+        {
+          "name": "Yankun Dou",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Peipei Ge",
+          "member": ""
+        },
+        {
+          "name": "Wenyun Yang",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jinbo Yang",
+          "member": ""
+        },
+        {
+          "name": "Laura J Heyderman*",
+          "member": ""
+        },
+        {
+          "name": "Yunquan Liu*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Zhaochu Luo*",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "Advanced Functional Materials. 2025, 35(11): 2417334.",
+      "venue_short": "Adv. Funct. Mater.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1002/adfm.202417334"
+        }
+      ],
+      "doi": "10.1002/adfm.202417334",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-13%20Ultrafast%20Probabilistic%20Neuron.png"
+    }
+  },
+  {
+    "slug": "j-14",
+    "data": {
+      "title": "Spiking Variational Policy Gradient for Brain Inspired Reinforcement Learning",
+      "authors": [
+        {
+          "name": "Zhile Yang",
+          "member": ""
+        },
+        {
+          "name": "Shangqi Guo*",
+          "member": ""
+        },
+        {
+          "name": "Ying Fang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence. 2025, 47(3): 1975-1990.",
+      "venue_short": "TPAMI",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TPAMI.2024.3511936"
+        }
+      ],
+      "doi": "10.1109/tpami.2024.3511936",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-14%20Spiking%20Variational%20Policy%20Gradient.png"
+    }
+  },
+  {
+    "slug": "j-19",
+    "data": {
+      "title": "Decoding Dynamic Visual Scenes across the Brain Hierarchy",
+      "authors": [
+        {
+          "name": "Ye Chen",
+          "member": "ye-chen"
+        },
+        {
+          "name": "Peter Beech",
+          "member": ""
+        },
+        {
+          "name": "Ziwei Yin",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Jiayi Zhang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K Liu*",
+          "member": ""
+        }
+      ],
+      "year": 2024,
+      "venue": "PLOS Computational Biology. 2024, 20(8): e1012297.",
+      "venue_short": "PLoS Comput. Biol.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1012297"
+        }
+      ],
+      "doi": "10.1371/journal.pcbi.1012297",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-19%20Decoding%20dynamic%20visual%20scenes%20across%20the%20brain%20hierarchy.png"
+    }
+  },
+  {
+    "slug": "j-21",
+    "data": {
+      "title": "Assessment of Visual Function in Blind Mice and Monkeys with Subretinally Implanted Nanowire Arrays as Artificial Photoreceptors",
+      "authors": [
+        {
+          "name": "Ruyi Yang",
+          "member": ""
+        },
+        {
+          "name": "Peng Zhao",
+          "member": ""
+        },
+        {
+          "name": "Liyang Wang",
+          "member": ""
+        },
+        {
+          "name": "Chenli Feng",
+          "member": ""
+        },
+        {
+          "name": "Chen Peng",
+          "member": ""
+        },
+        {
+          "name": "Zhexuan Wang",
+          "member": ""
+        },
+        {
+          "name": "Yingying Zhang",
+          "member": ""
+        },
+        {
+          "name": "Minqian Shen",
+          "member": ""
+        },
+        {
+          "name": "Kaiwen Shi",
+          "member": ""
+        },
+        {
+          "name": "Shijun Weng",
+          "member": ""
+        },
+        {
+          "name": "Chunqiong Dong",
+          "member": ""
+        },
+        {
+          "name": "Fu Zeng",
+          "member": ""
+        },
+        {
+          "name": "Tianyun Zhang",
+          "member": ""
+        },
+        {
+          "name": "Xingdong Chen",
+          "member": ""
+        },
+        {
+          "name": "Shuiyuan Wang",
+          "member": ""
+        },
+        {
+          "name": "Yiheng Wang",
+          "member": ""
+        },
+        {
+          "name": "Yuanyuan Luo",
+          "member": ""
+        },
+        {
+          "name": "Qingyuan Chen",
+          "member": ""
+        },
+        {
+          "name": "Yuqing Chen",
+          "member": ""
+        },
+        {
+          "name": "Chengyong Jiang",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian Liu",
+          "member": ""
+        },
+        {
+          "name": "Fei Wang",
+          "member": ""
+        },
+        {
+          "name": "Su Jiang",
+          "member": ""
+        },
+        {
+          "name": "Wendong Xu",
+          "member": ""
+        },
+        {
+          "name": "Liang Li",
+          "member": ""
+        },
+        {
+          "name": "Gang Wang",
+          "member": ""
+        },
+        {
+          "name": "Xiaofen Mo",
+          "member": ""
+        },
+        {
+          "name": "Gengfeng Zheng",
+          "member": ""
+        },
+        {
+          "name": "Aihua Chen",
+          "member": ""
+        },
+        {
+          "name": "Xingtao Zhou",
+          "member": ""
+        },
+        {
+          "name": "Chunhui Jiang*",
+          "member": ""
+        },
+        {
+          "name": "Yuanzhi Yuan*",
+          "member": ""
+        },
+        {
+          "name": "Biao Yan*",
+          "member": ""
+        },
+        {
+          "name": "Jiayi Zhang*",
+          "member": ""
+        }
+      ],
+      "year": 2024,
+      "venue": "Nature Biomedical Engineering. 2024, 8(8): 1018-1039.",
+      "venue_short": "Nat. Biomed. Eng.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.nature.com/articles/s41551-023-01137-8"
+        }
+      ],
+      "doi": "10.1038/s41551-023-01137-8",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-21%20Assessment%20of%20visual%20function%20in%20blind%20mice.png"
+    }
+  },
+  {
+    "slug": "j-22",
+    "data": {
+      "title": "Regulating Temporal Neural Coding via Fast and Slow Synaptic Dynamics",
+      "authors": [
+        {
+          "name": "Yuanhong Tang",
+          "member": ""
+        },
+        {
+          "name": "Lingling An",
+          "member": ""
+        },
+        {
+          "name": "Xingyu Zhang",
+          "member": ""
+        },
+        {
+          "name": "Huiling Huang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "IEEE Transactions on Cognitive and Developmental Systems. 2025, 17(1): 102-114.",
+      "venue_short": "TCDS",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TCDS.2024.3417477"
+        }
+      ],
+      "doi": "10.1109/tcds.2024.3417477",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-22%20Regulating%20Temporal%20Neural%20Coding.png"
+    }
+  },
+  {
+    "slug": "j-23",
+    "data": {
+      "title": "Robust Decoding of Rich Dynamical Visual Scenes with Retinal Spikes",
+      "authors": [
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tong Bu*",
+          "member": ""
+        },
+        {
+          "name": "Yijun Zhang",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems. 2025, 36(2): 3396-3409.",
+      "venue_short": "TNNLS",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TNNLS.2024.3351120"
+        }
+      ],
+      "doi": "10.1109/tnnls.2024.3351120",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-23%20Rich%20Dynamical%20Visual.png"
+    }
+  },
+  {
+    "slug": "j-26",
+    "data": {
+      "title": "Converting Artificial Neural Networks to Ultra-Low-Latency Spiking Neural Networks for Action Recognition",
+      "authors": [
+        {
+          "name": "Hong You",
+          "member": ""
+        },
+        {
+          "name": "Xian Zhong*",
+          "member": ""
+        },
+        {
+          "name": "Wenxuan Liu",
+          "member": "wenxuan-liu"
+        },
+        {
+          "name": "Qi Wei",
+          "member": ""
+        },
+        {
+          "name": "Wenxin Huang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Cognitive and Developmental Systems. 2024, 16(4): 1533-1545.",
+      "venue_short": "TCDS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TCDS.2024.3375620"
+        }
+      ],
+      "doi": "10.1109/tcds.2024.3375620",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-26%20Converting%20Artificial%20Neural%20Networks%20to.png"
+    }
+  },
+  {
+    "slug": "j-27",
+    "data": {
+      "title": "SpiReco: Fast and Efficient Recognition of High-Speed Moving Objects with Spike Camera",
+      "authors": [
+        {
+          "name": "Junwei Zhao",
+          "member": "junwei-zhao"
+        },
+        {
+          "name": "Shiliang Zhang*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Circuits and Systems for Video Technology. 2024, 34(7): 5856-5867.",
+      "venue_short": "TCSVT",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TCSVT.2023.3272375"
+        }
+      ],
+      "doi": "10.1109/tcsvt.2023.3272375",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-27%20SpiReco.png"
+    }
+  },
+  {
+    "slug": "j-29",
+    "data": {
+      "title": "Protocol for Dissecting Cascade Computational Components in Neural Networks of a Visual System",
+      "authors": [
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "STAR Protocols. 2023, 4(4): 102722.",
+      "venue_short": "STAR Protoc.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2666166723006895"
+        }
+      ],
+      "doi": "10.1016/j.xpro.2023.102722",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-29%202021-Dissecting%20cascade%20computational.png"
+    }
+  },
+  {
+    "slug": "j-31",
+    "data": {
+      "title": "SpikingJelly: An Open-Source Machine Learning Infrastructure Platform for Spike-based Intelligence",
+      "authors": [
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Yanqi Chen",
+          "member": "yanqi-chen"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Timothée Masquelier",
+          "member": ""
+        },
+        {
+          "name": "Ding Chen",
+          "member": ""
+        },
+        {
+          "name": "Liwei Huang",
+          "member": ""
+        },
+        {
+          "name": "Huihui Zhou",
+          "member": ""
+        },
+        {
+          "name": "Guoqi Li*",
+          "member": ""
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        }
+      ],
+      "year": 2023,
+      "venue": "Science Advances, 2023, 9(40):eadi1480.",
+      "venue_short": "Sci. Adv.",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.science.org/doi/10.1126/sciadv.adi1480"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.science.org/doi/pdf/10.1126/sciadv.adi1480"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/fangwei123456/spikingjelly"
+        },
+        {
+          "label": "项目",
+          "url": "https://spikingjelly.readthedocs.io/"
+        }
+      ],
+      "doi": "10.1126/sciadv.adi1480",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-31%202023-SpikingJelly.png"
+    }
+  },
+  {
+    "slug": "j-33",
+    "data": {
+      "title": "1000× Faster Camera and Machine Vision with Ordinary Devices",
+      "authors": [
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Yajing Zheng",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Rui Chen",
+          "member": ""
+        },
+        {
+          "name": "Yuan Li",
+          "member": ""
+        },
+        {
+          "name": "Ruiqin Xiong",
+          "member": ""
+        },
+        {
+          "name": "Lei Ma",
+          "member": ""
+        },
+        {
+          "name": "Junwei Zhao",
+          "member": "junwei-zhao"
+        },
+        {
+          "name": "Siwei Dong",
+          "member": ""
+        },
+        {
+          "name": "Lin Zhu",
+          "member": ""
+        },
+        {
+          "name": "Jianing Li",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Yihua Fu",
+          "member": ""
+        },
+        {
+          "name": "Boxin Shi",
+          "member": ""
+        },
+        {
+          "name": "Si Wu",
+          "member": ""
+        },
+        {
+          "name": "Yonghong Tian",
+          "member": ""
+        }
+      ],
+      "year": 2023,
+      "venue": "Engineering. 2023, 25:110-119.",
+      "venue_short": "Engineering",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://pure.bit.edu.cn/en/publications/1000-faster-camera-and-machine-vision-with-ordinary-devices/"
+        }
+      ],
+      "doi": "10.1016/j.eng.2022.01.012",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-33.jpg"
+    }
+  },
+  {
+    "slug": "j-34",
+    "data": {
+      "title": "Diverse Role of NMDA Receptors For Dendritic Integration of Neural Dynamics",
+      "authors": [
+        {
+          "name": "Yuanhong Tang",
+          "member": ""
+        },
+        {
+          "name": "Xingyu Zhang",
+          "member": ""
+        },
+        {
+          "name": "Lingling An*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        }
+      ],
+      "year": 2023,
+      "venue": "PLOS Computational Biology. 2023, 19(4): e1011019.",
+      "venue_short": "PLoS Comput. Biol.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1011019"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/jiankliu/Dendritic-NMDA"
+        },
+        {
+          "label": "Fig. 1",
+          "url": "https://doi.org/10.1371/journal.pcbi.1011019.g001"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "doi": "10.1371/journal.pcbi.1011019",
+      "image_url": "https://journals.plos.org/ploscompbiol/article/figure/image?size=medium&id=10.1371/journal.pcbi.1011019.g001",
+      "image_caption": "图 1 · NMDA 受体的树突位置与胞体响应。© 2023 Yuanhong Tang, Xingyu Zhang, Lingling An, Zhaofei Yu, Jian K Liu. PLOS Computational Biology · CC BY 4.0.",
+      "i18n": {
+        "en": {
+          "image_caption": "Fig. 1 · Dendritic NMDA receptor location and somatic responses. © 2023 Yuanhong Tang, Xingyu Zhang, Lingling An, Zhaofei Yu, Jian K Liu. PLOS Computational Biology · CC BY 4.0."
+        }
+      }
+    }
+  },
+  {
+    "slug": "j-35",
+    "data": {
+      "title": "Meta Reinforcement Learning for Multi-Task Offloading in Vehicular Edge Computing",
+      "authors": [
+        {
+          "name": "Penglin Dai*",
+          "member": ""
+        },
+        {
+          "name": "Yaorong Huang",
+          "member": ""
+        },
+        {
+          "name": "Kaiwen Hu",
+          "member": ""
+        },
+        {
+          "name": "Xiao Wu",
+          "member": ""
+        },
+        {
+          "name": "Huanlai Xing",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Mobile Computing. 2023, 23(3): 2123-2138.",
+      "venue_short": "TMC",
+      "topic": "Others",
+      "directions": [],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TMC.2023.3247579"
+        }
+      ],
+      "doi": "10.1109/tmc.2023.3247579",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/j-35%202023-Meta%20Reinforcement.png"
+    }
+  },
+  {
+    "slug": "j-36",
+    "data": {
+      "title": "Capture the Moment: High-Speed Imaging with Spiking Cameras through Short-Term Plasticity",
+      "authors": [
+        {
+          "name": "Yajing Zheng",
+          "member": ""
+        },
+        {
+          "name": "Lingxiao Zheng",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Song Wang",
+          "member": ""
+        }
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence. 2023, 45(7): 8127-8142.",
+      "venue_short": "TPAMI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TPAMI.2023.3237856"
+        }
+      ],
+      "doi": "10.1109/tpami.2023.3237856",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-36%202023-Capture%20the%20Moment.png"
+    }
+  },
+  {
+    "slug": "j-40",
+    "data": {
+      "title": "Spike-based Motion Estimation for Object Tracking through Bio-Inspired Unsupervised Learning",
+      "authors": [
+        {
+          "name": "Yajing Zheng",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Song Wang",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "IEEE Transactions on Image Processing. 2022, 32:335-349.",
+      "venue_short": "TIP",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://dblp.org/rec/journals/tip/ZhengYWH23"
+        }
+      ],
+      "doi": "10.1109/tip.2022.3228168",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-40%202022-Spike-Based%20Motion%20Estimation.png"
+    }
+  },
+  {
+    "slug": "j-41",
+    "data": {
+      "title": "Neural Decoding of Visual Information across Different Neural Recording Modalities and Approaches",
+      "authors": [
+        {
+          "name": "Yijun Zhang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "Machine Intelligence Research. 2022, 19(5): 350-365.",
+      "venue_short": "Mach. Intell. Res.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://link.springer.com/article/10.1007/s11633-022-1335-2"
+        }
+      ],
+      "doi": "10.1007/s11633-022-1335-2",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-41%202022-Neural%20Decoding%20of%20Visual%20Information.png"
+    }
+  },
+  {
+    "slug": "j-43",
+    "data": {
+      "title": "Zooming in on the Brain via Data Science",
+      "authors": [
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2022,
+      "venue": "Patterns. 2022, 3(3): 100463.",
+      "venue_short": "Patterns",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2666389922000435"
+        }
+      ],
+      "doi": "10.1016/j.patter.2022.100463",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/j-43.jpg"
+    }
+  },
+  {
+    "slug": "j-44",
+    "data": {
+      "title": "Representing the Dynamics of High-Dimensional Data with Non-Redundant Wavelets",
+      "authors": [
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Xingyi Li",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K. Liu*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2022,
+      "venue": "Patterns (Cell Press). 2022.",
+      "venue_short": "Patterns",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.sciencedirect.com/science/article/pii/S266638992100307X"
+        }
+      ],
+      "doi": "10.1016/j.patter.2021.100424",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-44%202022-Representing%20the%20dynamics.png"
+    }
+  },
+  {
+    "slug": "j-45",
+    "data": {
+      "title": "Decoding Pixel-Level Image Features from Two-Photon Calcium Signals of Macaque Visual Cortex",
+      "authors": [
+        {
+          "name": "Yijun Zhang",
+          "member": ""
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Shiming Tang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K. Liu",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "Neural Computation. 2022.",
+      "venue_short": "Neural Comput.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://direct.mit.edu/neco/article/34/6/1369/110649/Decoding-Pixel-Level-Image-Features-From-Two"
+        }
+      ],
+      "doi": "10.1162/neco_a_01498",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/j-45.jpg"
+    }
+  },
+  {
+    "slug": "j-47",
+    "data": {
+      "title": "Neural System Identification with Spike-Triggered Non-Negative Matrix Factorization",
+      "authors": [
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Arno Onken",
+          "member": ""
+        },
+        {
+          "name": "Yonghong Tian",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K Liu*",
+          "member": ""
+        }
+      ],
+      "year": 2022,
+      "venue": "IEEE Transactions on Cybernetics. 2022, 52(6): 4772-4783.",
+      "venue_short": "TCYB",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TCYB.2020.3042513"
+        }
+      ],
+      "doi": "10.1109/tcyb.2020.3042513",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/2022-Neural%20System%20Identification.png"
+    }
+  },
+  {
+    "slug": "j-48",
+    "data": {
+      "title": "Revealing Fine Structures of the Retinal Receptive Field by Deep Learning Networks",
+      "authors": [
+        {
+          "name": "Qi Yan†",
+          "member": ""
+        },
+        {
+          "name": "Yajing Zheng†",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Feng Chen",
+          "member": ""
+        },
+        {
+          "name": "Yonghong Tian",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K. Liu*",
+          "member": ""
+        }
+      ],
+      "year": 2022,
+      "venue": "IEEE Transactions on Cybernetics. 2022, 52(1): 39-50.",
+      "venue_short": "TCYB",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1109/TCYB.2020.2972983"
+        }
+      ],
+      "doi": "10.1109/tcyb.2020.2972983",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/J-48%202022-Revealing%20Fine%20Structures.png"
+    }
+  },
+  {
+    "slug": "j-52",
+    "data": {
+      "title": "Dissecting Cascade Computational Components in Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Dajun Xing",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K. Liu*",
+          "member": ""
+        }
+      ],
+      "year": 2021,
+      "venue": "PLoS Computational Biology. 2021, 17(11): e1009640.",
+      "venue_short": "PLoS Comput. Biol.",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1009640"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/jiankliu/STNMF-SNN"
+        },
+        {
+          "label": "Fig. 1",
+          "url": "https://doi.org/10.1371/journal.pcbi.1009640.g001"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "doi": "10.1371/journal.pcbi.1009640",
+      "image_url": "https://journals.plos.org/ploscompbiol/article/figure/image?size=medium&id=10.1371/journal.pcbi.1009640.g001",
+      "image_caption": "图 1 · 脉冲触发非负矩阵分解的流程。© 2021 Shanshan Jia, Dajun Xing, Zhaofei Yu, Jian K. Liu. PLOS Computational Biology · CC BY 4.0.",
+      "i18n": {
+        "en": {
+          "image_caption": "Fig. 1 · Spike-triggered non-negative matrix factorization. © 2021 Shanshan Jia, Dajun Xing, Zhaofei Yu, Jian K. Liu. PLOS Computational Biology · CC BY 4.0."
+        }
+      }
+    }
+  },
+  {
+    "slug": "j-53",
+    "data": {
+      "title": "Unraveling Neural Coding of Dynamic Natural Visual Scenes via Convolutional Recurrent Neural Networks",
+      "authors": [
+        {
+          "name": "Yajing Zheng",
+          "member": ""
+        },
+        {
+          "name": "Shanshan Jia",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jian K. Liu*",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2021,
+      "venue": "Patterns (Cell Press). 2021, 2(10): 100350.",
+      "venue_short": "Patterns",
+      "topic": "Retinal Encoding/Decoding",
+      "directions": [
+        "retinal-encoding"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2666389921002051"
+        }
+      ],
+      "doi": "10.1016/j.patter.2021.100350",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/j-53%202021-Unraveling%20neural%20coding.png"
+    }
+  },
+  {
+    "slug": "c-1",
+    "data": {
+      "title": "Training Deep Normalization-Free Spiking Neural Networks with Lateral Inhibition",
+      "authors": [
+        {
+          "name": "Peiyu Liu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2026,
+      "venue": "The Fourteenth International Conference on Learning Representations (ICLR), 2026.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=U8preGvn5G"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-1%20training%20deep.png"
+    }
+  },
+  {
+    "slug": "c-2",
+    "data": {
+      "title": "CaRe-BN: Precise Moving Statistics for Stabilizing Spiking Neural Networks in Reinforcement Learning",
+      "authors": [
+        {
+          "name": "Zijie Xu",
+          "member": "zijie-xu"
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Yiting Dong",
+          "member": "yiting-dong"
+        },
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2026,
+      "venue": "The Fourteenth International Conference on Learning Representations (ICLR), 2026.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=AaZVrbElhC"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/xuzijie32/CaRe-BN"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-2%20carebn.png"
+    }
+  },
+  {
+    "slug": "c-3",
+    "data": {
+      "title": "PredNext: Explicit Cross-View Temporal Prediction for Unsupervised Learning in Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Yiting Dong",
+          "member": "yiting-dong"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zijie Xu",
+          "member": "zijie-xu"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2026,
+      "venue": "The Fourteenth International Conference on Learning Representations (ICLR), 2026.",
+      "venue_short": "ICLR",
+      "topic": "Others",
+      "directions": [],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=LjugJFmItY"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-3.png",
+      "display_title": "PredNext",
+      "contribution": "让脉冲网络预测另一视图的后续特征，从无标注视频中学习。",
+      "i18n": {
+        "en": {
+          "display_title": "PredNext",
+          "contribution": "Predicting future features across views lets spiking networks learn from unlabelled video."
+        }
+      }
+    }
+  },
+  {
+    "slug": "c-4",
+    "data": {
+      "title": "Generalized Threshold Optimization with Harmony Multi-Threshold Neurons for Accurate ANN-to-SNN Conversion",
+      "authors": [
+        {
+          "name": "Wenhan Zhang",
+          "member": ""
+        },
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2026,
+      "venue": "The Fortieth AAAI Conference on Artificial Intelligence (AAAI), 2026. (Oral)",
+      "venue_short": "AAAI",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://doi.org/10.1609/aaai.v40i3.37206"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/faizwh/H-MT"
+        }
+      ],
+      "doi": "10.1609/aaai.v40i3.37206",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-4.png",
+      "display_title": "H-MT",
+      "contribution": "ResNet-34 转为脉冲网络后，用八个优化阈值和两个时间步在 ImageNet 上达到 76.28% 的准确率。转换前为 76.42%。",
+      "i18n": {
+        "en": {
+          "display_title": "H-MT",
+          "contribution": "With eight optimised thresholds, a spiking ResNet-34 reached 76.28% accuracy on ImageNet in two time steps. The original network reached 76.42%.",
+          "summary": "When a trained network is converted to spikes, membrane potential can build up faster than neurons can discharge it. H-MT assigns each neuron several firing thresholds and optimises their values to reduce conversion error. On ImageNet, a converted ResNet-34 with eight optimised thresholds reached 76.28% accuracy in two time steps. The original network reached 76.42%."
+        }
+      },
+      "summary": "将人工神经网络转为脉冲网络时，神经元在有限的时间步内可能积累未释放的膜电位。H-MT 为每个神经元设置多个发放阈值，并优化阈值以减小转换误差。在 ImageNet 上，使用八个优化阈值的 ResNet-34 用两个时间步取得 76.28% 的分类准确率，转换前为 76.42%。"
+    }
+  },
+  {
+    "slug": "c-6",
+    "data": {
+      "title": "Activity Pruning for Efficient Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "The Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS), 2025.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=zjOXZEXQKZ"
+        }
+      ],
+      "doi": "10.52202/085713-5700",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-6%20activity%20prune.png"
+    }
+  },
+  {
+    "slug": "c-7",
+    "data": {
+      "title": "Proxy Target: Bridging the Gap between Discrete Spiking Neural Networks and Continuous Control",
+      "authors": [
+        {
+          "name": "Zijie Xu",
+          "member": "zijie-xu"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "The Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS), 2025.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=RRBve5GwjS"
+        }
+      ],
+      "doi": "10.52202/085713-5316",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-7%20proxy%20target.png"
+    }
+  },
+  {
+    "slug": "c-8",
+    "data": {
+      "title": "SpiLiFormer: Enhancing Spiking Transformers with Lateral Inhibition",
+      "authors": [
+        {
+          "name": "Zeqi Zheng†",
+          "member": ""
+        },
+        {
+          "name": "Yanchen Huang†",
+          "member": ""
+        },
+        {
+          "name": "Yingchao Yu",
+          "member": ""
+        },
+        {
+          "name": "Zizheng Zhu",
+          "member": ""
+        },
+        {
+          "name": "Junfeng Tang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Yaochu Jin*",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2025",
+      "venue_short": "ICCV",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Zheng_SpiLiFormer_Enhancing_Spiking_Transformers_with_Lateral_Inhibition_ICCV_2025_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zheng_SpiLiFormer_Enhancing_Spiking_Transformers_with_Lateral_Inhibition_ICCV_2025_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/iccv51701.2025.02275",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-8%20SpiLiFormer.png"
+    }
+  },
+  {
+    "slug": "c-9",
+    "data": {
+      "title": "TTFSFormer: A TTFS-based Lossless Conversion of Spiking Transformer",
+      "authors": [
+        {
+          "name": "Lusen Zhao",
+          "member": ""
+        },
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "Forty-second International Conference on Machine Learning (ICML), 2025.",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.mlr.press/v267/zhao25n.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhao25n/zhao25n.pdf"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/ForestOnTheLand/TTFSFormer"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-9%20TTFSFormer.png"
+    }
+  },
+  {
+    "slug": "c-10",
+    "data": {
+      "title": "Faster and Stronger: When ANN-SNN Conversion Meets Parallel Spiking Calculation",
+      "authors": [
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Qichao Ma",
+          "member": "qichao-ma"
+        },
+        {
+          "name": "Kang Chen",
+          "member": "kang-chen"
+        },
+        {
+          "name": "Yi Zhang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2025,
+      "venue": "Forty-second International Conference on Machine Learning (ICML), 2025.",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.mlr.press/v267/hao25c.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hao25c/hao25c.pdf"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/hzc1208/Parallel_Conversion"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-10%20faster%20and%20stronger.png"
+    }
+  },
+  {
+    "slug": "c-11",
+    "data": {
+      "title": "Differential Coding for Training-Free ANN-to-SNN Conversion",
+      "authors": [
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Wei Fang*",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Peng Xue",
+          "member": ""
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Wenxuan Liu",
+          "member": "wenxuan-liu"
+        },
+        {
+          "name": "Yuanhong Tang*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2025,
+      "venue": "Forty-second International Conference on Machine Learning (ICML), 2025.",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.mlr.press/v267/huang25i.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/huang25i/huang25i.pdf"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/h-z-h-cell/ANN-to-SNN-DCGS"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-11%20differential%20coding.png"
+    }
+  },
+  {
+    "slug": "c-13",
+    "data": {
+      "title": "Inference-Scale Complexity in ANN-SNN Conversion for High-Performance and Low-Power Applications",
+      "authors": [
+        {
+          "name": "Tong Bu†",
+          "member": ""
+        },
+        {
+          "name": "Maohua Li†",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2025.",
+      "venue_short": "CVPR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Bu_Inference-Scale_Complexity_in_ANN-SNN_Conversion_for_High-Performance_and_Low-Power_Applications_CVPR_2025_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr52734.2025.02271",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-13%20inference-scale%20complexity.png"
+    }
+  },
+  {
+    "slug": "c-14",
+    "data": {
+      "title": "USP-Gaussian: Unifying Spike-based Image Reconstruction, Pose Correction and Gaussian Splatting",
+      "authors": [
+        {
+          "name": "Kang Chen",
+          "member": "kang-chen"
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Yajing Zheng",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2025. (Highlight)",
+      "venue_short": "CVPR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chen_USP-Gaussian_Unifying_Spike-based_Image_Reconstruction_Pose_Correction_and_Gaussian_Splatting_CVPR_2025_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_USP-Gaussian_Unifying_Spike-based_Image_Reconstruction_Pose_Correction_and_Gaussian_Splatting_CVPR_2025_paper.pdf"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/chenkang455/USP-Gaussian"
+        }
+      ],
+      "doi": "10.1109/cvpr52734.2025.01548",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-14%20uspgaussian.png"
+    }
+  },
+  {
+    "slug": "c-16",
+    "data": {
+      "title": "SpikeDiff: Zero-shot High-Quality Video Reconstruction from Chromatic Spike Camera and Sub-millisecond Spike Streams",
+      "authors": [
+        {
+          "name": "Siqi Yang",
+          "member": ""
+        },
+        {
+          "name": "Jinxiu Liang",
+          "member": ""
+        },
+        {
+          "name": "Zhaojun Huang",
+          "member": ""
+        },
+        {
+          "name": "Yeliduosi Xiaokaiti",
+          "member": ""
+        },
+        {
+          "name": "Yakun Chang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Boxin Shi*",
+          "member": ""
+        }
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2025, pp. 7905–7914.",
+      "venue_short": "ICCV",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Yang_SpikeDiff_Zero-shot_High-Quality_Video_Reconstruction_from_Chromatic_Spike_Camera_and_ICCV_2025_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Yang_SpikeDiff_Zero-shot_High-Quality_Video_Reconstruction_from_Chromatic_Spike_Camera_and_ICCV_2025_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/iccv51701.2025.00741",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-16%20spikediffusion.png"
+    }
+  },
+  {
+    "slug": "c-17",
+    "data": {
+      "title": "Rethinking High-speed Image Reconstruction Framework with Spike Camera",
+      "authors": [
+        {
+          "name": "Kang Chen",
+          "member": "kang-chen"
+        },
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2025,
+      "venue": "The Thirty-Ninth AAAI Conference on Artificial Intelligence (AAAI), 2025.",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/32207"
+        }
+      ],
+      "doi": "10.1609/aaai.v39i2.32207",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-17%20rethinking.png"
+    }
+  },
+  {
+    "slug": "c-18",
+    "data": {
+      "title": "LM-HT SNN: Enhancing the Performance of SNN to ANN Counterpart through Learnable Multi-hierarchical Threshold Model",
+      "authors": [
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Yujia Liu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth Annual Conference on Neural Information Processing Systems (NeurIPS), 2024.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/b8bf2c0dd0b48511889b7d3b2c5fc8f5-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/b8bf2c0dd0b48511889b7d3b2c5fc8f5-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/079017-3233",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-18%20LM-HT%20SNN.png"
+    }
+  },
+  {
+    "slug": "c-19",
+    "data": {
+      "title": "Continuous Spatiotemporal Events Decoupling through Spike-based Bayesian Computation",
+      "authors": [
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth Annual Conference on Neural Information Processing Systems (NeurIPS), 2024.",
+      "venue_short": "NeurIPS",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4fe1859112230a032c7143a9adc3be78-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/4fe1859112230a032c7143a9adc3be78-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/079017-1437",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-19%20Continuous%20Spatiotemporal%20Events%20Decoupling.png"
+    }
+  },
+  {
+    "slug": "c-20",
+    "data": {
+      "title": "Spiking Transformer with Experts Mixture",
+      "authors": [
+        {
+          "name": "Zhaokun Zhou†",
+          "member": ""
+        },
+        {
+          "name": "Yijie Lu†",
+          "member": ""
+        },
+        {
+          "name": "Yanhao Jia",
+          "member": ""
+        },
+        {
+          "name": "Kaiwei Che",
+          "member": ""
+        },
+        {
+          "name": "Jun Niu",
+          "member": ""
+        },
+        {
+          "name": "Liwei Huang",
+          "member": ""
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Yuesheng Zhu",
+          "member": ""
+        },
+        {
+          "name": "Guoqi Li",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Li Yuan*",
+          "member": ""
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth Annual Conference on Neural Information Processing Systems (NeurIPS), 2024.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/137101016144540ed3191dc2b02f09a5-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/137101016144540ed3191dc2b02f09a5-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/079017-0322",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-20%20Spiking%20Transformer%20with%20Experts%20Mixture.png"
+    }
+  },
+  {
+    "slug": "c-21",
+    "data": {
+      "title": "Spikereveal: Unlocking Temporal Sequences from Real Blurry Inputs with Spike Streams",
+      "authors": [
+        {
+          "name": "Kang Chen†",
+          "member": "kang-chen"
+        },
+        {
+          "name": "Shiyan Chen†",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Baoyue Zhang",
+          "member": "baoyue-zhang"
+        },
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth Annual Conference on Neural Information Processing Systems (NeurIPS), 2024. (Spotlight)",
+      "venue_short": "NeurIPS",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/7280f65ed571b7b28321f2c7cf4c60c8-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7280f65ed571b7b28321f2c7cf4c60c8-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/079017-2004",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-21%20Spikereveal.png"
+    }
+  },
+  {
+    "slug": "c-22",
+    "data": {
+      "title": "SpikeGS: 3D Gaussian Splatting from Spike Streams with High-speed Camera Motion",
+      "authors": [
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Kang Chen",
+          "member": "kang-chen"
+        },
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Yajing Zheng",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the 32nd ACM International Conference on Multimedia (ACM MM), 2024.",
+      "venue_short": "ACM MM",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://dl.acm.org/doi/10.1145/3664647.3680996"
+        }
+      ],
+      "doi": "10.1145/3664647.3680996",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-22%20SpikeGS.png"
+    }
+  },
+  {
+    "slug": "c-23",
+    "data": {
+      "title": "Towards High-performance Spiking Transformers from ANN to SNN Conversion",
+      "authors": [
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the 32nd ACM International Conference on Multimedia (ACM MM), 2024.",
+      "venue_short": "ACM MM",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://dl.acm.org/doi/10.1145/3664647.3680620"
+        }
+      ],
+      "doi": "10.1145/3664647.3680620",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-23%20Towards%20High-performance%20Spiking%20Transformers%20from%20ANN%20to%20SNN.png"
+    }
+  },
+  {
+    "slug": "c-27",
+    "data": {
+      "title": "Autaptic Synaptic Circuit Enhances Spatio-Temporal Predictive Learning of Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Lihao Wang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "Forty-First International Conference on Machine Learning (ICML), 2024.",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.mlr.press/v235/wang24ci.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/wang24ci/wang24ci.pdf"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-27%20Autaptic%20Synaptic%20Circuit%20Enhances%20Spatio-temporal%20Predictive%20Learning.png"
+    }
+  },
+  {
+    "slug": "c-28",
+    "data": {
+      "title": "Robust Stable Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhiyu Pan",
+          "member": "zhiyu-pan"
+        },
+        {
+          "name": "Yujia Liu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "Forty-First International Conference on Machine Learning (ICML), 2024.",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.mlr.press/v235/ding24e.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/ding24e/ding24e.pdf"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-28%20Robust%20Stable%20Spiking%20Neural%20Networks.png"
+    }
+  },
+  {
+    "slug": "c-29",
+    "data": {
+      "title": "Enhancing Adversarial Robustness in SNNs with Sparse Gradients",
+      "authors": [
+        {
+          "name": "Yujia Liu",
+          "member": ""
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "Forty-First International Conference on Machine Learning (ICML), 2024.",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24f/liu24f.pdf"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-29%20Enhancing%20Adversarial%20Robustness%20in%20SNNs%20with%20Sparse%20Gradients.png"
+    }
+  },
+  {
+    "slug": "c-30",
+    "data": {
+      "title": "Exploring Efficient Asymmetric Blind-Spots for Self-Supervised Denoising in Real-World Scenarios",
+      "authors": [
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2024.",
+      "venue_short": "CVPR",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Chen_Exploring_Efficient_Asymmetric_Blind-Spots_for_Self-Supervised_Denoising_in_Real-World_Scenarios_CVPR_2024_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr52733.2024.00272",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-30%20Exploring%20Efficient%20Asymmetric%20Blind-Spots%20for%20Self-Supervised%20Denoising.png"
+    }
+  },
+  {
+    "slug": "c-31",
+    "data": {
+      "title": "SpikingResformer: Bridging ResNet and Vision Transformer in Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2024.",
+      "venue_short": "CVPR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Shi_SpikingResformer_Bridging_ResNet_and_Vision_Transformer_in_Spiking_Neural_Networks_CVPR_2024_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr52733.2024.00536",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-31%20spikingresformer.png"
+    }
+  },
+  {
+    "slug": "c-33",
+    "data": {
+      "title": "Spike-guided Motion Deblurring with Unknown Modal Spatiotemporal Alignment",
+      "authors": [
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2024.",
+      "venue_short": "CVPR",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Zhang_Spike-guided_Motion_Deblurring_with_Unknown_Modal_Spatiotemporal_Alignment_CVPR_2024_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr52733.2024.02366",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-33%20Spike-guided%20Motion%20Deblurring"
+    }
+  },
+  {
+    "slug": "c-36",
+    "data": {
+      "title": "One Forward is Enough for Neural Network Training via Likelihood Ratio Method",
+      "authors": [
+        {
+          "name": "Jinyang Jiang†",
+          "member": ""
+        },
+        {
+          "name": "Zeliang Zhang†",
+          "member": ""
+        },
+        {
+          "name": "Chenliang Xu*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Yijie Peng*",
+          "member": ""
+        }
+      ],
+      "year": 2024,
+      "venue": "The Twelfth International Conference on Learning Representations (ICLR), 2024.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openreview.net/pdf?id=ALGFFPXWSi"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-36%20one-forward.png"
+    }
+  },
+  {
+    "slug": "c-37",
+    "data": {
+      "title": "Online Stabilization of Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Yaoyu Zhu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Xiaodong Xie",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Twelfth International Conference on Learning Representations (ICLR), 2024. (Spotlight)",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=CIj1CVbkpr"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-37%20Online%20Stabilization%20of%20Spiking%20Neural%20Networks.png"
+    }
+  },
+  {
+    "slug": "c-38",
+    "data": {
+      "title": "Towards Energy Efficient Spiking Neural Networks: An Unstructured Pruning Framework",
+      "authors": [
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Twelfth International Conference on Learning Representations (ICLR), 2024. (Spotlight)",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=eoSeaK4QJo"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-38%20TOWARDS%20ENERGY%20EFFICIENT%20SPIKING%20NEURAL%20NET.png"
+    }
+  },
+  {
+    "slug": "c-39",
+    "data": {
+      "title": "Threaten Spiking Neural Networks through Combining Rate and Temporal Information",
+      "authors": [
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Twelfth International Conference on Learning Representations (ICLR), 2024.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=xv8iGxENyI"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-39%20Threaten.png"
+    }
+  },
+  {
+    "slug": "c-40",
+    "data": {
+      "title": "A Progressive Training Framework for Spiking Neural Networks with Learnable Multi-hierarchical Model",
+      "authors": [
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Xinyu Shi",
+          "member": "xinyu-shi"
+        },
+        {
+          "name": "Zihan Huang",
+          "member": "zihan-huang"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Twelfth International Conference on Learning Representations (ICLR), 2024.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=g52tgL8jy6"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-40%20PROGRESSIVE.png"
+    }
+  },
+  {
+    "slug": "c-41",
+    "data": {
+      "title": "Enhancing the Robustness of Spiking Neural Networks with Stochastic Gating Mechanisms",
+      "authors": [
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K Liu",
+          "member": ""
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth AAAI Conference on Artificial Intelligence (AAAI), 2024.",
+      "venue_short": "AAAI",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/27804"
+        }
+      ],
+      "doi": "10.1609/aaai.v38i1.27804",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-41%20enhacning%20robust%20of%20snn%20AAAI.png"
+    }
+  },
+  {
+    "slug": "c-42",
+    "data": {
+      "title": "Transient Glimpses: Unveiling Occluded Backgrounds through the Spike Camera",
+      "authors": [
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth AAAI Conference on Artificial Intelligence (AAAI), 2024.",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/27820"
+        }
+      ],
+      "doi": "10.1609/aaai.v38i1.27820",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-42%20Transient%20Glimpses.png"
+    }
+  },
+  {
+    "slug": "c-43",
+    "data": {
+      "title": "Recognizing Ultra-High-Speed Moving Objects with Bio-Inspired Spike Camera",
+      "authors": [
+        {
+          "name": "Junwei Zhao",
+          "member": "junwei-zhao"
+        },
+        {
+          "name": "Shiliang Zhang*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2024,
+      "venue": "The Thirty-Eighth AAAI Conference on Artificial Intelligence (AAAI), 2024.",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/28579"
+        }
+      ],
+      "doi": "10.1609/aaai.v38i7.28579",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-43%20Recognizing%20Ultra-High-Speed%20Moving%20Objects.png"
+    }
+  },
+  {
+    "slug": "c-45",
+    "data": {
+      "title": "Exploring Loss Functions for Time-based Training Strategy in Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Yaoyu Zhu",
+          "member": ""
+        },
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Xiaodong Xie",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "The Thirty-Seventh Annual Conference on Neural Information Processing Systems (NeurIPS), 2023. (Spotlight)",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/cde874a797a8300da693d5e412b7fdc0-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/cde874a797a8300da693d5e412b7fdc0-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/075280-2851",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-45%202023-Exploring%20Loss%20Functions.png"
+    }
+  },
+  {
+    "slug": "c-48",
+    "data": {
+      "title": "Enhancing Motion Deblurring in High-Speed Scenes with Spike Streams",
+      "authors": [
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Yajing Zheng*",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "The Thirty-Seventh Annual Conference on Neural Information Processing Systems (NeurIPS), 2023.",
+      "venue_short": "NeurIPS",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=cAyLnMxiTl"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-48%202023-Enhancing%20Motion%20Deblurring.png"
+    }
+  },
+  {
+    "slug": "c-49",
+    "data": {
+      "title": "Recognizing High-Speed Moving Objects with Spike Camera",
+      "authors": [
+        {
+          "name": "Junwei Zhao",
+          "member": "junwei-zhao"
+        },
+        {
+          "name": "Jianming Ye",
+          "member": ""
+        },
+        {
+          "name": "Shiliang Zhang*",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2023,
+      "venue": "Proceedings of the 31st ACM International Conference on Multimedia (ACM MM), 2023.",
+      "venue_short": "ACM MM",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://dl.acm.org/doi/10.1145/3581783.3612054"
+        }
+      ],
+      "doi": "10.1145/3581783.3612054",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-49%202023-Recognizing%20High-Speed.png"
+    }
+  },
+  {
+    "slug": "c-50",
+    "data": {
+      "title": "Rate Gradient Approximation Attack Threats Deep Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2023.",
+      "venue_short": "CVPR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Bu_Rate_Gradient_Approximation_Attack_Threats_Deep_Spiking_Neural_Networks_CVPR_2023_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr52729.2023.00763",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-50%202023-Rate%20Gradient%20Approximation.png"
+    }
+  },
+  {
+    "slug": "c-51",
+    "data": {
+      "title": "Complementary Intrinsics from Neural Radiance Fields and CNNs for Outdoor Scene Relighting",
+      "authors": [
+        {
+          "name": "Siqi Yang",
+          "member": ""
+        },
+        {
+          "name": "Xuanning Cui",
+          "member": ""
+        },
+        {
+          "name": "Yongjie Zhu",
+          "member": ""
+        },
+        {
+          "name": "Jiajun Tang",
+          "member": ""
+        },
+        {
+          "name": "Si Li",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Boxin Shi*",
+          "member": ""
+        }
+      ],
+      "year": 2023,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR), 2023.",
+      "venue_short": "CVPR",
+      "topic": "Others",
+      "directions": [],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Yang_Complementary_Intrinsics_From_Neural_Radiance_Fields_and_CNNs_for_Outdoor_CVPR_2023_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr52729.2023.01593",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-51%202023-Complementary%20Intrinsics.png"
+    }
+  },
+  {
+    "slug": "c-52",
+    "data": {
+      "title": "Bridging the Gap between ANNs and SNNs by Calibrating Offset Spikes",
+      "authors": [
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "The Eleventh International Conference on Learning Representations (ICLR), 2023.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://arxiv.org/abs/2302.10685"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2302.10685"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/hzc1208/ANN2SNN_COS"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-52%202023-BRIDGING%20THE%20GAP.png"
+    }
+  },
+  {
+    "slug": "c-53",
+    "data": {
+      "title": "A Unified Framework for Soft Threshold Pruning",
+      "authors": [
+        {
+          "name": "Yanqi Chen",
+          "member": "yanqi-chen"
+        },
+        {
+          "name": "Zhengyu Ma*",
+          "member": ""
+        },
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Xiawu Zheng",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        }
+      ],
+      "year": 2023,
+      "venue": "The Eleventh International Conference on Learning Representations (ICLR), 2023.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://arxiv.org/abs/2302.13019"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2302.13019"
+        },
+        {
+          "label": "代码",
+          "url": "https://github.com/Yanqi-Chen/LATS"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-53%202023-A%20UNIFIED%20FRAMEWORK.png"
+    }
+  },
+  {
+    "slug": "c-54",
+    "data": {
+      "title": "Self-Supervised Joint Dynamic Scene Reconstruction and Optical Flow Estimation for Spiking Camera",
+      "authors": [
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2023,
+      "venue": "The Thirty-Seventh AAAI Conference on Artificial Intelligence (AAAI), 2023.",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/25108"
+        }
+      ],
+      "doi": "10.1609/aaai.v37i1.25108",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-54%202023-Self-Supervised%20Joint%20Dynamic.png"
+    }
+  },
+  {
+    "slug": "c-55",
+    "data": {
+      "title": "Learning Temporal-ordered Representation for Spike Streams Based on Discrete Wavelet Transforms",
+      "authors": [
+        {
+          "name": "Jiyuan Zhang†",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Shanshan Jia†",
+          "member": "shanshan-jia"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2023,
+      "venue": "The Thirty-Seventh AAAI Conference on Artificial Intelligence (AAAI), 2023.",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/25085"
+        }
+      ],
+      "doi": "10.1609/aaai.v37i1.25085",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-55%202023-Learning%20Temporal-Ordered%20Representation.png"
+    }
+  },
+  {
+    "slug": "c-56",
+    "data": {
+      "title": "Reducing ANN-SNN Conversion Error through Residual Membrane Potential",
+      "authors": [
+        {
+          "name": "Zecheng Hao",
+          "member": "zecheng-hao"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        }
+      ],
+      "year": 2023,
+      "venue": "The Thirty-Seventh AAAI Conference on Artificial Intelligence, 2023. (oral)",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/25071"
+        }
+      ],
+      "doi": "10.1609/aaai.v37i1.25071",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-56%202023-Reducing%20ANN-SNN%20Conversion.png"
+    }
+  },
+  {
+    "slug": "c-57",
+    "data": {
+      "title": "SNN-RAT: Robustness-enhanced Spiking Neural Network through Regularized Adversarial Training",
+      "authors": [
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Jian K. Liu",
+          "member": ""
+        }
+      ],
+      "year": 2022,
+      "venue": "Thirty-Sixth Conference on Neural Information Processing Systems (NeurIPS), 2022.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/9cf904c86cc5f9ac95646c07d2cfa241-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/9cf904c86cc5f9ac95646c07d2cfa241-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/068431-1797",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-57%202022-SNN-RAT.png"
+    }
+  },
+  {
+    "slug": "c-58",
+    "data": {
+      "title": "Training Spiking Neural Networks with Event-driven Backpropagation",
+      "authors": [
+        {
+          "name": "Yaoyu Zhu",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Xiaodong Xie",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Timothée Masquelier",
+          "member": ""
+        }
+      ],
+      "year": 2022,
+      "venue": "Thirty-Sixth Conference on Neural Information Processing Systems (NeurIPS), 2022. (Spotlight)",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=d4JmP1T45WE"
+        }
+      ],
+      "doi": "10.52202/068431-2213",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-58%202022-Training%20Spiking%20Neural%20Networks.png"
+    }
+  },
+  {
+    "slug": "c-59",
+    "data": {
+      "title": "Temporal Effective Batch Normalization in Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Chaoteng Duan†",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding†",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "Thirty-Sixth Conference on Neural Information Processing Systems (NeurIPS), 2022.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/de2ad3ed44ee4e675b3be42aa0b615d0-Abstract-Conference.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/de2ad3ed44ee4e675b3be42aa0b615d0-Paper-Conference.pdf"
+        }
+      ],
+      "doi": "10.52202/068431-2491",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-59%202022-Temporal%20Effective%20Batch%20Normalization.png"
+    }
+  },
+  {
+    "slug": "c-61",
+    "data": {
+      "title": "Spike Transformer: Monocular Depth Estimation for Spiking Camera",
+      "authors": [
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Lulu Tang",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Jiwen Lu",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "European Conference on Computer Vision (ECCV), 2022",
+      "venue_short": "ECCV",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-20071-7_3"
+        }
+      ],
+      "doi": "10.1007/978-3-031-20071-7_3",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-61%202022-Spike%20Transformer.png"
+    }
+  },
+  {
+    "slug": "c-62",
+    "data": {
+      "title": "State Transition of Dendritic Spines Improves Learning of Sparse Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Yanqi Chen",
+          "member": "yanqi-chen"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Zhengyu Ma*",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        }
+      ],
+      "year": 2022,
+      "venue": "Thirty-ninth International Conference on Machine Learning (ICML), 2022",
+      "venue_short": "ICML",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.mlr.press/v162/chen22ac.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.mlr.press/v162/chen22ac/chen22ac.pdf"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-62%202022-State%20Transition%20of%20Dendritic%20Spines.png"
+    }
+  },
+  {
+    "slug": "c-63",
+    "data": {
+      "title": "Self-Supervised Mutual Learning for Dynamic Scene Reconstruction of Spiking Camera",
+      "authors": [
+        {
+          "name": "Shiyan Chen",
+          "member": "shiyan-chen"
+        },
+        {
+          "name": "Chaoteng Duan",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Ruiqin Xiong",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "Proceedings of the Thirtieth International Joint Conference on Artificial Intelligence (IJCAI), 2022",
+      "venue_short": "IJCAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.ijcai.org/proceedings/2022/396"
+        },
+        {
+          "label": "PDF",
+          "url": "https://ijcai.org/proceedings/2022/0396.pdf"
+        }
+      ],
+      "doi": "10.24963/ijcai.2022/396",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/c-63%202022-Self-Supervised%20Mutual%20Learning.png"
+    }
+  },
+  {
+    "slug": "c-64",
+    "data": {
+      "title": "Optimal ANN-SNN Conversion for High-accuracy and Ultra-low-latency Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Penglin Dai",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "Tenth International Conference on Learning Representations (ICLR), 2022.",
+      "venue_short": "ICLR",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openreview.net/forum?id=7B3IJMM1k_M"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-64%202022-OPTIMAL%20ANN-SNN%20CONVERSION.png"
+    }
+  },
+  {
+    "slug": "c-67",
+    "data": {
+      "title": "Optimized Potential Initialization for Low-latency Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Tong Bu",
+          "member": ""
+        },
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "The Thirty-sixth AAAI Conference on Artificial Intelligence (AAAI), 2022.",
+      "venue_short": "AAAI",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/19874"
+        }
+      ],
+      "doi": "10.1609/aaai.v36i1.19874",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-67%202022-Optimized%20Potential%20Initialization.png"
+    }
+  },
+  {
+    "slug": "c-68",
+    "data": {
+      "title": "Spatio-Temporal Recurrent Networks for Event-Based Optical Flow Estimation",
+      "authors": [
+        {
+          "name": "Ziluo Ding",
+          "member": ""
+        },
+        {
+          "name": "Rui Zhao",
+          "member": ""
+        },
+        {
+          "name": "Jiyuan Zhang",
+          "member": "jiyuan-zhang"
+        },
+        {
+          "name": "Tianxiao Gao",
+          "member": ""
+        },
+        {
+          "name": "Ruiqin Xiong",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2022,
+      "venue": "The Thirty-sixth AAAI Conference on Artificial Intelligence (AAAI), 2022.",
+      "venue_short": "AAAI",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/19931"
+        }
+      ],
+      "doi": "10.1609/aaai.v36i1.19931",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-68%202022-Spatio-Temporal%20Recurrent%20Networks.png"
+    }
+  },
+  {
+    "slug": "c-69",
+    "data": {
+      "title": "Deep Residual Learning in Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Yanqi Chen",
+          "member": "yanqi-chen"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Timothee Masquelier",
+          "member": ""
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        }
+      ],
+      "year": 2021,
+      "venue": "Thirty-Fifth Conference on Neural Information Processing Systems (NeurIPS), 2021.",
+      "venue_short": "NeurIPS",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://proceedings.neurips.cc/paper/2021/hash/afe434653a898da20044041262b3ac74-Abstract.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/afe434653a898da20044041262b3ac74-Paper.pdf"
+        }
+      ],
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-69%202021-Deep%20Residual%20Learning.png"
+    }
+  },
+  {
+    "slug": "c-70",
+    "data": {
+      "title": "Incorporating Learnable Membrane Time Constant to Enhance Learning of Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Yanqi Chen",
+          "member": "yanqi-chen"
+        },
+        {
+          "name": "Timothee Masquelier",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        }
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2021: 2661-2671.",
+      "venue_short": "ICCV",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Fang_Incorporating_Learnable_Membrane_Time_Constant_To_Enhance_Learning_of_Spiking_ICCV_2021_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Fang_Incorporating_Learnable_Membrane_Time_Constant_To_Enhance_Learning_of_Spiking_ICCV_2021_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/iccv48922.2021.00266",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-70%202021-Incorporating%20Learnable%20Membrane%20Time.png"
+    }
+  },
+  {
+    "slug": "c-71",
+    "data": {
+      "title": "High-Speed Image Reconstruction Through Short-Term Plasticity for Spiking Cameras",
+      "authors": [
+        {
+          "name": "Yajing Zheng†",
+          "member": ""
+        },
+        {
+          "name": "Lingxiao Zheng†",
+          "member": ""
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Boxin Shi",
+          "member": ""
+        },
+        {
+          "name": "Yonghong Tian",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2021: 6358-6367.",
+      "venue_short": "CVPR",
+      "topic": "Neuromorphic camera",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Zheng_High-Speed_Image_Reconstruction_Through_Short-Term_Plasticity_for_Spiking_Cameras_CVPR_2021_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Zheng_High-Speed_Image_Reconstruction_Through_Short-Term_Plasticity_for_Spiking_Cameras_CVPR_2021_paper.pdf"
+        }
+      ],
+      "doi": "10.1109/cvpr46437.2021.00629",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-71%202021-High-speed%20Image%20Reconstruction.png"
+    }
+  },
+  {
+    "slug": "c-72",
+    "data": {
+      "title": "Optimal ANN-SNN Conversion for Fast and Accurate Inference in Deep Spiking Neural Networks",
+      "authors": [
+        {
+          "name": "Jianhao Ding",
+          "member": "jianhao-ding"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        }
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the Thirtieth International Joint Conference on Artificial Intelligence (IJCAI), 2021: 2328-2336.",
+      "venue_short": "IJCAI",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.ijcai.org/proceedings/2021/321"
+        },
+        {
+          "label": "PDF",
+          "url": "https://ijcai.org/proceedings/2021/0321.pdf"
+        }
+      ],
+      "doi": "10.24963/ijcai.2021/321",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-72%202021-Optimal%20ANN-SNN%20Conversion.png"
+    }
+  },
+  {
+    "slug": "c-73",
+    "data": {
+      "title": "Pruning of Deep Spiking Neural Networks through Gradient Rewiring",
+      "authors": [
+        {
+          "name": "Yanqi Chen",
+          "member": "yanqi-chen"
+        },
+        {
+          "name": "Zhaofei Yu*",
+          "member": "zhaofei-yu"
+        },
+        {
+          "name": "Wei Fang",
+          "member": "wei-fang"
+        },
+        {
+          "name": "Tiejun Huang",
+          "member": "tiejun-huang"
+        },
+        {
+          "name": "Yonghong Tian*",
+          "member": ""
+        }
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the Thirtieth International Joint Conference on Artificial Intelligence (IJCAI), 2021: 1713-1721.",
+      "venue_short": "IJCAI",
+      "topic": "Spiking Neural Networks",
+      "directions": [
+        "spiking-networks"
+      ],
+      "stage": "已发表",
+      "links": [
+        {
+          "label": "原文",
+          "url": "https://www.ijcai.org/proceedings/2021/236"
+        },
+        {
+          "label": "PDF",
+          "url": "https://ijcai.org/proceedings/2021/0236.pdf"
+        }
+      ],
+      "doi": "10.24963/ijcai.2021/236",
+      "image_url": "https://brain-inspired-lab.github.io/images/papers/C-73%202021-Pruning%20of%20Deep%20Spiking%20Neural.png"
+    }
+  }
+]

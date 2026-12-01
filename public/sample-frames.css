@@ -1,0 +1,27 @@
+.frame-strip img,
+.article-image .frame-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.sample-video {
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  height: auto;
+  margin-bottom: 1rem;
+}
+.frame-strip .frame-numbers {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: .3rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: .8rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}

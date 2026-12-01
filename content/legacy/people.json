@@ -1,0 +1,845 @@
+[
+  {
+    "slug": "tiejun-huang",
+    "data": {
+      "name": "黄铁军",
+      "position": "教授",
+      "interests": "视觉信息处理、类脑智能",
+      "education": "1995–1998 · 华中理工大学，模式识别与智能系统博士\n1992–1995 · 武汉工业大学，工业自动化硕士\n1988–1992 · 武汉工业大学，计算机应用学士",
+      "affiliations": "北京智源人工智能研究院院长\n北京大学数字媒体研究所所长\n视频与视觉技术国家工程研究中心常务副主任",
+      "bio": "北京大学计算机学院教授，研究视觉信息处理与类脑智能。实验室成员的个人页记录了他在神经形态视觉方向的博士生指导工作。",
+      "honors": "2010、2012 年国家科学技术进步奖二等奖，分别排名第四、第二。\n2014 年获国家杰出青年科学基金资助，2015 年入选教育部长江学者特聘教授。\n2017 年国家技术发明奖二等奖，排名第一。\n2018 年入选“万人计划”科技创新领军人才。\n2019 年当选中国计算机学会、中国人工智能学会会士，2021 年当选中国图象图形学学会会士。",
+      "english_name": "Tiejun Huang",
+      "role": "教师",
+      "membership": "affiliate",
+      "directions": [],
+      "source_url": "https://brain-inspired-lab.github.io/members/tiejun-huang.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/tiejun-huang.png",
+      "website": "https://idm.pku.edu.cn/tjhuang",
+      "email": "tjhuang@pku.edu.cn",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?user=knvEK4AAAAAJ"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Tiejun Huang",
+          "position": "Professor",
+          "interests": "Visual information processing and brain-inspired intelligence",
+          "education": "1995–1998 · Doctorate in pattern recognition and intelligent systems, Huazhong University of Science and Technology\n1992–1995 · Master's degree in industrial automation, Wuhan University of Technology\n1988–1992 · Bachelor's degree in computer applications, Wuhan University of Technology",
+          "affiliations": "President, Beijing Academy of Artificial Intelligence\nDirector, Institute of Digital Media, Peking University\nExecutive Deputy Director, National Engineering Research Center for Video and Visual Technology",
+          "bio": "Tiejun Huang is a professor at Peking University's School of Computer Science. His research interests are visual information processing and brain-inspired intelligence. He has supervised doctoral research in neuromorphic vision.",
+          "honors": "National Science and Technology Progress Award, second prize in 2010 and 2012, ranked fourth and second respectively.\nNational Science Fund for Distinguished Young Scholars in 2014 and Changjiang Scholars Distinguished Professor in 2015.\nNational Technological Invention Award, second prize in 2017, ranked first.\nSelected as a leading scientific and technological innovator in the Ten Thousand Talents Program in 2018.\nElected Fellow of CCF and CAAI in 2019 and of CSIG in 2021."
+        }
+      }
+    }
+  },
+  {
+    "slug": "zhaofei-yu",
+    "data": {
+      "name": "余肇飞",
+      "position": "预聘助理教授",
+      "interests": "脉冲神经网络、脑启发计算与神经形态视觉",
+      "education": "清华大学：工程博士（2012-2017）\n重庆大学：光学工程学士（2008-2012）",
+      "affiliations": "预聘助理教授\n北京大学人工智能研究院\n通用人工智能全国重点实验室",
+      "programs": "脑启发视觉计算 · 01/2025-12/2027 · 项目负责人 · 国家自然科学基金（NSFC）优秀青年科学基金\n基于神经形态视觉的超高速目标检测与识别方法研究 · 01/2025-12/2028 · 项目负责人 · 国家自然科学基金（NSFC）联合基金项目\n脑神经编码与解码原理及技术研究 · 09/2025-08/2030 · 项目负责人 · 科技部“科技创新2030—脑科学与类脑研究”重大项目\n脑启发具身多模态模型 · 12/2025-12/2026 · 项目负责人 · 北京市科学技术委员会科技计划项目\n异构集成脑启发计算研究平台 · 12/2021-11/2026 · 课题负责人 · 科技部“科技创新2030—脑科学与类脑研究”重大项目\n基于脉冲神经网络的脑启发视觉编解码模型 · 01/2022-12/2025 · 项目负责人 · 国家自然科学基金（NSFC）面上项目\n脉冲神经网络学习理论及其在高速视觉中的应用 · 09/2023-09/2025 · 项目负责人 · 北京市科委科技新星计划创新新星项目",
+      "bio": "在北京大学人工智能研究院指导实验室的研究，关注生物视觉系统如何启发脉冲计算和神经形态视觉模型。研究成果发表于 Nature Biomedical Engineering、Nature Communications、Science Advances 等期刊以及 NeurIPS、ICML 和 CVPR 等会议。",
+      "experience": "2017–2020 年在北京大学从事博士后研究。\n担任类脑脉冲大模型北京市重点实验室副主任、中国图象图形学学会脉冲视觉专委会秘书长。\n曾任 ICML、NeurIPS、ICLR 和 ACM MM 领域主席，以及 AAAI 高级程序委员。",
+      "honors": "中国自动化学会自然科学奖一等奖。\n教育部技术发明奖一等奖。\n北京市科学技术进步奖二等奖。",
+      "english_name": "Zhaofei Yu",
+      "role": "负责人",
+      "membership": "current",
+      "directions": [
+        "spiking-networks",
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/zhaofei-yu.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/zhaofei-yu.jpeg",
+      "email": "yuzf12@pku.edu.cn",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?user=qaUgD50AAAAJ"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Zhaofei Yu",
+          "position": "Tenure-track Assistant Professor",
+          "interests": "Spiking neural networks, brain-inspired computing and neuromorphic vision",
+          "education": "Tsinghua University: Doctor of Engineering (2012-2017)\nChongqing University: Bachelor of Optoelectronic Engineering (2008-2012)",
+          "affiliations": "Tenure-track Assistant Professor\nInstitute for Artificial Intelligence, Peking University\nNational Key Laboratory of General Artificial Intelligence",
+          "programs": "Brain-inspired Visual Computing · 01/2025-12/2027 · Principal Investigator · National Natural Science Foundation of China (NSFC) Excellent Young Scientists Fund\nResearch on Ultra-Fast Object Detection and Recognition Methods Based on Neuromorphic Vision · 01/2025-12/2028 · Principal Investigator · National Natural Science Foundation of China (NSFC) Program for Joint Funds\nResearch on Principles and Technologies of Brain Neural Encoding and Decoding · 09/2025-08/2030 · Principal Investigator · Ministry of Science and Technology Science and Technology Innovation 2030 - Brain Science and Brain-Inspired Intelligence\nBrain-Inspired Embodied Multimodal Models · 12/2025-12/2026 · Principal Investigator · Science and Technology Program of the Beijing Municipal Science and Technology Commission\nHeterogeneous Integration Brain-Inspired Computing Research Platform · 12/2021-11/2026 · Task Leader · Ministry of Science and Technology Science and Technology Innovation 2030 - Brain Science and Brain-Inspired Intelligence\nBrain-Inspired Visual Encoding and Decoding Model Based on Spiking Neural Networks · 01/2022-12/2025 · Principal Investigator · National Natural Science Foundation of China (NSFC) General Program\nSpiking Neural Network Learning Theory and Its Applications in High-Speed Vision · 09/2023-09/2025 · Principal Investigator · Innovation Nova Project of the Science and Technology Nova Program (Beijing Municipal Science and Technology Commission)",
+          "bio": "Zhaofei Yu leads the lab at Peking University's Institute for Artificial Intelligence. He studies brain-inspired computing and neuromorphic vision. His publications include work in Nature Biomedical Engineering, Nature Communications and Science Advances, and at NeurIPS, ICML and CVPR.",
+          "experience": "2017–2020 · Postdoctoral research at Peking University.\nDeputy director of the Beijing key laboratory for brain-inspired spiking large models and secretary-general of the CSIG technical committee on spike vision.\nArea chair at ICML, NeurIPS, ICLR and ACM MM, and senior program committee member at AAAI.",
+          "honors": "Chinese Association of Automation Natural Science Award, first prize.\nMinistry of Education Technological Invention Award, first prize.\nBeijing Science and Technology Progress Award, second prize."
+        }
+      }
+    }
+  },
+  {
+    "slug": "baoyue-zhang",
+    "data": {
+      "name": "张宝月",
+      "position": "博士生",
+      "interests": "神经形态视觉、具身智能",
+      "education": "北京大学：博士（2024-至今）\n大连理工大学：计算机科学学士（2020-2024）",
+      "bio": "在大连理工大学学习计算机科学后，进入北京大学人工智能研究院和计算机学院攻读博士，研究神经形态视觉与具身智能。",
+      "english_name": "Baoyue Zhang",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/baoyue-zhang.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/baoyue-zhang.jpg",
+      "website": "https://zby715.github.io/",
+      "email": "byzhang@stu.pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Baoyue Zhang",
+          "position": "PhD Student",
+          "interests": "Neuromorphic Vision and Embodied AI",
+          "education": "Peking University: PhD Student (2024-Present)\nDalian University of Technology: B.S. in Computer Science (2020-2024)",
+          "bio": "After studying computer science at Dalian University of Technology, Baoyue Zhang began doctoral research on neuromorphic vision and embodied AI at Peking University's Institute for Artificial Intelligence and School of Computer Science."
+        }
+      }
+    }
+  },
+  {
+    "slug": "bingrui-guo",
+    "data": {
+      "name": "郭秉睿",
+      "position": "博士生",
+      "interests": "脉冲相机在具身智能中的应用",
+      "education": "加州大学圣地亚哥分校数学与计算机科学学士（2022）",
+      "bio": "在加州大学圣地亚哥分校学习数学与计算机科学。攻读博士期间，研究如何将脉冲相机用于具身智能。",
+      "experience": "2022–2025 年在 IBM 担任高级软件工程师。",
+      "english_name": "Bingrui Guo",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/bingrui-guo.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/bingrui-guo.jpg",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bguo9894"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Bingrui Guo",
+          "position": "PhD Student",
+          "interests": "Application of Spike Camera in Embodied AI",
+          "education": "Bachelor of Science in Mathematics and Computer Science, UC San Diego, 2022.",
+          "bio": "Bingrui Guo studied mathematics and computer science at UC San Diego. His doctoral work at Peking University explores how spike cameras can be used in embodied AI.",
+          "experience": "2022–2025 · Senior Software Engineer at IBM."
+        }
+      }
+    }
+  },
+  {
+    "slug": "changqing-su",
+    "data": {
+      "name": "苏长青",
+      "position": "博士生",
+      "interests": "超快速3D成像、脑启发视觉",
+      "education": "湘潭大学：自动化学士（2016-2020）\n山东大学：计算机科学硕士（2020-2023）\n北京大学：计算机科学与技术博士（2023-至今）",
+      "bio": "在余肇飞指导下研究超快速三维成像与脑启发视觉，使用的成像设备包括光场显微镜、事件相机和脉冲相机。参与发表的成果见于 Photonics Research、Optics Express、CVPR 和 ACM MM，并参与了多项已授权专利。",
+      "english_name": "Changqing Su",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/changqing-su.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/changqing-su.jpg",
+      "email": "cqsu25@stu.pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Onetism"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Changqing Su",
+          "position": "PhD Student",
+          "interests": "Ultra-fast 3D Imaging, Brain-inspired Vision",
+          "education": "Xiangtan University: Bachelor of Automation (2016-2020)\nShandong University: Master of Computer Science (2020-2023)\nPeking University: PhD Candidate in Computer Science and Technology (2023-Present)",
+          "bio": "Changqing Su works with Zhaofei Yu on ultrafast 3D imaging and brain-inspired vision, including light-field microscopy, event cameras and spike cameras. His work includes granted patents and papers in Photonics Research, Optics Express, CVPR and ACM MM."
+        }
+      },
+      "mentors": [
+        "zhaofei-yu"
+      ]
+    }
+  },
+  {
+    "slug": "chunyu-he",
+    "data": {
+      "name": "何纯宇",
+      "position": "博士生",
+      "interests": "脉冲图像重建、神经形态视觉",
+      "education": "中国科学技术大学：计算机科学与技术学士（2021-2025）",
+      "bio": "2025 年 9 月进入脉冲实验室，在黄铁军指导下攻读博士。研究如何更高效地将相机记录的脉冲重建成清晰图像。",
+      "start_year": 2025,
+      "english_name": "Chunyu He",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/chunyu-he.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/chunyu-he.jpg",
+      "i18n": {
+        "en": {
+          "name": "Chunyu He",
+          "position": "PhD Student",
+          "interests": "Spike image reconstruction and neuromorphic vision",
+          "education": "University of Science and Technology of China: Bachelor of Computer Science and Technology (2021-2025)",
+          "bio": "Chunyu He joined the Spike Lab in September 2025 for doctoral work with Tiejun Huang. He develops algorithms for recovering sharp images from spike camera recordings."
+        }
+      },
+      "mentors": [
+        "tiejun-huang"
+      ]
+    }
+  },
+  {
+    "slug": "jianhao-ding",
+    "data": {
+      "name": "丁健豪",
+      "position": "格拉茨工业大学博士后",
+      "interests": "脉冲神经网络、脑启发计算",
+      "education": "北京大学：博士（2020-2025）\n华中科技大学：学士（2016-2020）",
+      "bio": "本科就读于华中科技大学，2025 年在北京大学获得博士学位。研究脉冲神经网络及其在人工智能中的应用。",
+      "destination": "格拉茨工业大学，博士后",
+      "english_name": "Jianhao Ding",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/jianhao-ding.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/jianhao-ding.jpg",
+      "website": "https://dingjianhao.github.io/",
+      "email": "djh02998@pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Jianhao Ding",
+          "position": "Postdoctoral in TU Graz",
+          "interests": "Spiking Neural Networks, Brain-inspired Computing",
+          "education": "Peking University: PhD (2020-2025)\nHuazhong University of Science and Technology: Bachelor (2016-2020)",
+          "bio": "Jianhao Ding studied at Huazhong University of Science and Technology before earning a doctorate at Peking University in 2025. His research uses spiking networks for artificial intelligence.",
+          "destination": "Postdoctoral researcher, Graz University of Technology"
+        }
+      }
+    }
+  },
+  {
+    "slug": "jiyuan-zhang",
+    "data": {
+      "name": "张济远",
+      "position": "高级算法工程师",
+      "interests": "神经形态视觉 / 底层视觉 / AIGC / 多模态大模型",
+      "education": "北京大学：计算机学院博士",
+      "bio": "在小米相机部负责图像质量基础模型研发，工作涉及图像增强、模型预训练、微调和强化学习后训练。博士期间发表了 19 篇论文，其中 8 篇为第一作者论文。",
+      "honors": "博士期间获国家奖学金。\n2025 年获评小米“未来之星”。",
+      "destination": "小米相机部，高级算法工程师",
+      "english_name": "Jiyuan Zhang",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/jiyuan-zhang.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/jiyuan-zhang.JPG",
+      "email": "leozhangjiyuan@gmail.com",
+      "links": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?user=ukHrw0IAAAAJ&hl=zh-CN"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Jiyuan Zhang",
+          "position": "Senior Algorithm Engineer",
+          "interests": "Neuromorphic Vision / Low-level Vision / AIGC / Multimodal Large Models",
+          "education": "Peking University: Ph.D. in School of Computer Science",
+          "bio": "Jiyuan Zhang develops a foundation model for image quality at Xiaomi. His work covers image enhancement, pretraining, fine-tuning and reinforcement learning for post-training. His doctoral work yielded 19 papers, eight as first author.",
+          "honors": "National Scholarship during doctoral studies.\nXiaomi Future Star, 2025.",
+          "destination": "Senior Algorithm Engineer, Camera Department, Xiaomi"
+        }
+      }
+    }
+  },
+  {
+    "slug": "junwei-zhao",
+    "data": {
+      "name": "赵君伟",
+      "position": "研究员",
+      "interests": "计算机视觉",
+      "education": "北京科技大学：工程学学士（2013-2017）\n北京大学：理学硕士（2017-2020）\n北京大学：理学博士（2020-2024）",
+      "bio": "2024 年 7 月在黄铁军指导下完成博士研究，课题涉及高速运动目标识别与神经形态计算。后续研究关注多模态感知及无人机视觉。",
+      "end_year": 2024,
+      "english_name": "Junwei Zhao",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/junwei-zhao.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/junwei-zhao.jpg",
+      "email": "jwz@pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Junwei Zhao",
+          "position": "Researcher",
+          "interests": "Computer Vision",
+          "education": "University of Science and Technology Beijing: Bachelor of Engineering (2013-2017)\nPeking University: Master of Science (2017-2020)\nPeking University: Doctor of Science (2020-2024)",
+          "bio": "Junwei Zhao completed his doctorate with Tiejun Huang in July 2024, studying how to recognize fast-moving objects with neuromorphic computing. His subsequent interests include multimodal perception and vision for unmanned aerial vehicles."
+        }
+      },
+      "mentors": [
+        "tiejun-huang"
+      ]
+    }
+  },
+  {
+    "slug": "kang-chen",
+    "data": {
+      "name": "陈康",
+      "position": "博士生",
+      "interests": "神经形态视觉、3D视觉、视觉-语言-动作模型的强化学习",
+      "education": "武汉大学，学士\n北京大学，博士在读",
+      "bio": "2024 年 9 月加入脉冲实验室，在黄铁军指导下研究三维视觉，以及视觉–语言–动作模型的强化学习。",
+      "start_year": 2024,
+      "english_name": "Kang Chen",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/kang-chen.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/kang-chen.jpg",
+      "i18n": {
+        "en": {
+          "name": "Kang Chen",
+          "position": "PhD Student",
+          "interests": "Neuromorphic Vision, 3D Vision, Reinforcement Learning for Vision-Language-Action Models",
+          "education": "Wuhan University, bachelor's degree\nPeking University, doctoral studies",
+          "bio": "Kang Chen joined the Spike Lab in September 2024. His doctoral work with Tiejun Huang covers 3D vision and reinforcement learning for vision-language-action models."
+        }
+      },
+      "mentors": [
+        "tiejun-huang"
+      ]
+    }
+  },
+  {
+    "slug": "peng-ma",
+    "data": {
+      "name": "马鹏",
+      "position": "博士生",
+      "interests": "基于神经形态相机的视觉下游任务",
+      "education": "中南大学：自动化学士（2021-2025）",
+      "bio": "2025 年 9 月加入脉冲实验室，在熊瑞勤指导下开展博士研究，目标是提高事件相机数据的目标检测效率。",
+      "start_year": 2025,
+      "english_name": "Peng Ma",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/peng-ma.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/peng-ma.jpg",
+      "i18n": {
+        "en": {
+          "name": "Peng Ma",
+          "position": "PhD Student",
+          "interests": "CV Downstream Tasks by Neuromorphic Cameras",
+          "education": "Central South University: Bachelor of Automation (2021-2025)",
+          "bio": "Peng Ma joined the Spike Lab in September 2025 to pursue doctoral research with Ruiqin Xiong. His work aims to detect objects more efficiently in event camera data."
+        }
+      }
+    }
+  },
+  {
+    "slug": "qichao-ma",
+    "data": {
+      "name": "马启超",
+      "position": "博士生",
+      "interests": "脑启发计算、神经形态视觉、高效AI部署",
+      "education": "北京大学：计算机科学博士（2022-至今）\n南京大学：学士（2018-2022）",
+      "bio": "本科毕业于南京大学，在北京大学计算机学院攻读博士。研究神经形态视觉与类脑计算，也关注人工智能模型的高效部署。",
+      "english_name": "Qichao Ma",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/qichao-ma.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/qichao-ma.png",
+      "email": "qcma@stu.pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qcm0224"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Qichao Ma",
+          "position": "PhD Student",
+          "interests": "Brain-like Computing, Neuromorphic Vision, Efficient AI Deployment",
+          "education": "Peking University: PhD in Computer Science (2022-Present)\nNanjing University: Bachelor (2018-2022)",
+          "bio": "Qichao Ma came to Peking University's School of Computer Science after undergraduate study at Nanjing University. His doctoral research spans neuromorphic vision, brain-inspired computing and efficient deployment of AI models."
+        }
+      }
+    }
+  },
+  {
+    "slug": "shanshan-jia",
+    "data": {
+      "name": "贾杉杉",
+      "position": "香港理工大学博士后",
+      "interests": "计算神经科学",
+      "education": "北京大学：计算机应用技术博士（2021-2025）",
+      "bio": "研究生物视觉系统如何编码视觉信息、如何从神经信号中解码这些信息，并探索视觉假体和脑机接口中的应用。",
+      "destination": "香港理工大学，博士后",
+      "english_name": "Shanshan Jia",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [],
+      "source_url": "https://brain-inspired-lab.github.io/members/shanshan-jia.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/shanshan-jia.jpg",
+      "email": "jiashsh@pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jiashsh"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Shanshan Jia",
+          "position": "Postdoctoral in PolyU",
+          "interests": "Computational Neuroscience",
+          "education": "Peking University: Ph.D. in Computer Application Technology (2021-2025)",
+          "bio": "Shanshan Jia studies how the visual system encodes information in neural signals and how to recover it. Her work connects these mechanisms to visual prostheses and brain-computer interfaces.",
+          "destination": "Postdoctoral researcher, The Hong Kong Polytechnic University"
+        }
+      }
+    }
+  },
+  {
+    "slug": "shiyan-chen",
+    "data": {
+      "name": "陈世炎",
+      "position": "博士",
+      "interests": "神经形态视觉 / 基础模型 / 多模态模型",
+      "education": "南开大学：计算机科学学士（2016-2020）",
+      "bio": "2025 年 7 月在余肇飞指导下于北京大学计算机学院获得博士学位。研究用于图像生成的基础模型，以及对多种模态进行统一建模的方法。",
+      "english_name": "Shiyan Chen",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/shiyan-chen.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/shiyan-chen.jpg",
+      "email": "2301112005@alumni.pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Shiyan Chen",
+          "position": "PhD",
+          "interests": "Neuromorphic Vision / Foundation Models / Multimodal Models",
+          "education": "Nankai University: Bachelor of Computer Science (2016-2020)",
+          "bio": "Shiyan Chen earned his doctorate at Peking University in July 2025 under Zhaofei Yu's supervision. He studies foundation models for image generation and models that handle multiple modalities in a single framework."
+        }
+      },
+      "mentors": [
+        "zhaofei-yu"
+      ]
+    }
+  },
+  {
+    "slug": "wei-fang",
+    "data": {
+      "name": "方维",
+      "position": "人工智能研究科学家",
+      "interests": "神经形态计算",
+      "education": "北京大学：计算机应用技术博士（2019-2024）",
+      "bio": "研究如何用深度学习训练脉冲神经网络，关注这类网络与循环网络、量化网络之间的联系，以及它们在神经形态芯片上进行稀疏计算的特点。",
+      "english_name": "Wei Fang",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/wei-fang.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/wei-fang.jpg",
+      "email": "fangwei123456g@gmail.com",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fangwei123456"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Wei Fang",
+          "position": "AI Research Scientist",
+          "interests": "Neuromorphic Computing",
+          "education": "Peking University: Ph.D. in Computer Application Technology (2019-2024)",
+          "bio": "Wei Fang studies deep learning algorithms for spiking networks. His interests include their relationship to recurrent and quantized networks and the sparse, event-driven computations they enable on neuromorphic chips."
+        }
+      }
+    }
+  },
+  {
+    "slug": "wenxuan-liu",
+    "data": {
+      "name": "刘文璇",
+      "position": "博士后研究员",
+      "interests": "神经形态视觉",
+      "education": "北京大学：博士后研究员（2024-至今）",
+      "bio": "在北京大学开展博士后研究，探索脉冲如何用于视觉感知和计算。研究还涉及神经形态传感系统、多媒体分析与多模态理解。",
+      "english_name": "Wenxuan Liu",
+      "role": "博士后",
+      "membership": "current",
+      "directions": [
+        "neuromorphic-vision"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/wenxuan-liu.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/wenxuan-liu.jpg",
+      "email": "liuwx66@pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lwxfight"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Wenxuan Liu",
+          "position": "Postdoctoral Researcher",
+          "interests": "Neuromorphic Vision",
+          "education": "Peking University: Postdoctoral Researcher (2024-Present)",
+          "bio": "Wenxuan Liu's postdoctoral work at Peking University investigates how spikes can support visual sensing and computation. Her interests also include multimedia analysis and multimodal understanding."
+        }
+      }
+    }
+  },
+  {
+    "slug": "xinyu-shi",
+    "data": {
+      "name": "施新宇",
+      "position": "博士生",
+      "interests": "脉冲神经网络",
+      "education": "北京大学：博士（2023-至今）\n北京大学：学士（2018-2023）",
+      "bio": "在北京大学计算机学院研究脉冲神经网络，工作集中于网络结构、剪枝方法与神经元模型。",
+      "english_name": "Xinyu Shi",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/xinyu-shi.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/xinyu-shi.jpg",
+      "email": "xyshi@pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/xyshi2000"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Xinyu Shi",
+          "position": "PhD Student",
+          "interests": "Spiking Neural Networks",
+          "education": "Peking University: PhD Student (2023-Present)\nPeking University: Bachelor (2018-2023)",
+          "bio": "Xinyu Shi studies how to design and prune spiking networks and how to model their neurons as a doctoral researcher at Peking University's School of Computer Science."
+        }
+      }
+    }
+  },
+  {
+    "slug": "yanqi-chen",
+    "data": {
+      "name": "陈彦骐",
+      "position": "博士",
+      "interests": "脉冲神经网络、模型剪枝",
+      "education": "北京大学：计算机科学学士（2015-2019）",
+      "bio": "在田永鸿指导下于 2024 年 7 月完成博士学位。研究稀疏脉冲神经网络的学习算法，也研究如何压缩人工神经网络。",
+      "end_year": 2024,
+      "english_name": "Yanqi Chen",
+      "role": "其他",
+      "membership": "alumni",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/yanqi-chen.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/yanqi-chen.jpg",
+      "email": "1901111318@pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Yanqi Chen",
+          "position": "PhD",
+          "interests": "SNN, Model Pruning",
+          "education": "Peking University: Bachelor of Computer Science (2015-2019)",
+          "bio": "Yanqi Chen completed his doctorate with Yonghong Tian in July 2024. He studies how sparse spiking networks learn and how to compress artificial neural networks."
+        }
+      }
+    }
+  },
+  {
+    "slug": "ye-chen",
+    "data": {
+      "name": "陈野",
+      "position": "博士生",
+      "interests": "脑启发视觉解码、多模态神经解码",
+      "education": "北京大学：计算机应用技术博士（2021-至今）\n北京大学：计算机科学学士（2017-2021）",
+      "bio": "利用深度学习，从不同物种的脑信号中重建它们所见的自然场景。研究使用功能磁共振、电生理和钙信号，比较视觉皮层、中脑与丘脑的视觉表征。相关第一作者论文发表于 PLOS Computational Biology。",
+      "english_name": "Ye Chen",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [],
+      "source_url": "https://brain-inspired-lab.github.io/members/ye-chen.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/ye-chen.jpg",
+      "email": "yechen@pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Ye Chen",
+          "position": "PhD Student",
+          "interests": "Brain-like Visual Decoding, Multimodal Neural Decoding",
+          "education": "Peking University: PhD Candidate in Computer Applied Technology (2021-Present)\nPeking University: B.S. in Computer Science (2017-2021)",
+          "bio": "Ye Chen reconstructs natural scenes from neural recordings across species. His work uses fMRI, electrophysiology and calcium signals to study visual representations in the cortex, midbrain and thalamus. He reported this work as first author in PLOS Computational Biology."
+        }
+      }
+    }
+  },
+  {
+    "slug": "yi-lu",
+    "data": {
+      "name": "卢懿",
+      "position": "硕士生",
+      "interests": "时间编码脉冲神经网络",
+      "education": "北京航空航天大学：人工智能学士（2020-2024）\n北京大学：电子信息硕士（2024-2027）",
+      "bio": "在北京大学软件与微电子学院攻读硕士，研究高效训练时间编码脉冲神经网络的方法，此前从事过生物启发模型和神经系统行为仿真研究。",
+      "english_name": "Yi Lu",
+      "role": "硕士生",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/yi-lu.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/yi-lu.jpg",
+      "email": "lu_yi@stu.pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Annihillusion"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Yi Lu",
+          "position": "Master Student",
+          "interests": "Temporal-coded Spiking Neural Networks",
+          "education": "Beihang University: Bachelor of Artificial Intelligence (2020-2024)\nPeking University: Master of Electronic Information (2024-2027)",
+          "bio": "Yi Lu works on efficient training of temporal-coded spiking networks at Peking University's School of Software and Microelectronics. His earlier work included biologically inspired models and simulations of nervous system behavior."
+        }
+      }
+    }
+  },
+  {
+    "slug": "yiting-dong",
+    "data": {
+      "name": "董一廷",
+      "position": "博士后研究员",
+      "interests": "脉冲神经网络优化、无监督SNN训练方法",
+      "education": "北京大学：博士后研究员（2025-至今）",
+      "bio": "在北京大学计算机学院从事博士后研究，研究脉冲神经网络的无监督训练，并探索如何更高效地用这类网络处理时序数据。",
+      "english_name": "Yiting Dong",
+      "role": "博士后",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/yiting-dong.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/yiting-dong.jpg",
+      "email": "dongyiting@pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sunbaby01"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Yiting Dong",
+          "position": "Postdoctoral Researcher",
+          "interests": "Spiking Neural Network Optimization, Unsupervised SNN Training Methods",
+          "education": "Peking University: Postdoctoral Researcher (2025-Present)",
+          "bio": "Yiting Dong investigates unsupervised learning for spiking networks and ways to improve their processing of temporal data as a postdoctoral researcher at Peking University's School of Computer Science."
+        }
+      }
+    }
+  },
+  {
+    "slug": "zecheng-hao",
+    "data": {
+      "name": "郝泽成",
+      "position": "博士生",
+      "interests": "视觉信息处理、脑启发智能",
+      "education": "北京大学：计算机科学博士（2021-至今）",
+      "bio": "在北京大学视频与视觉技术国家工程研究中心研究如何将人工神经网络转换为脉冲神经网络。他也研究脉冲网络的表征与训练，以及如何将其用于多模态大模型。",
+      "honors": "2025 年获北京大学计算机学院“十大优秀学者”及华为奖学金。\n2024 年获北京大学校长奖学金及优秀研究奖。",
+      "english_name": "Zecheng Hao",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/zecheng-hao.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/zecheng-hao.jpg",
+      "email": "zecheng.hao@pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Zecheng Hao",
+          "position": "PhD Student",
+          "interests": "Visual Information Processing, Brain-inspired Intelligence",
+          "education": "Peking University: PhD Candidate in Computer Science (2021-Present)",
+          "bio": "At Peking University’s National Engineering Research Center for Video and Visual Technology, Zecheng Hao studies how to convert artificial neural networks into spiking networks. He also studies how spiking networks learn representations and how to use them in large multimodal models.",
+          "honors": "2025 · Top Ten Scholars award and Huawei Scholarship, School of Computer Science, Peking University.\n2024 · President's Scholarship and Outstanding Research Award, Peking University."
+        }
+      }
+    }
+  },
+  {
+    "slug": "zhiyu-pan",
+    "data": {
+      "name": "潘致宇",
+      "position": "博士生",
+      "interests": "脉冲神经网络、计算摄影、神经形态计算",
+      "education": "浙江大学：数学与应用数学学士（2020-2024）",
+      "bio": "2024 年从浙江大学数学科学学院毕业，随后在北京大学计算机学院攻读博士，研究脉冲神经网络、计算摄影与神经形态计算。",
+      "english_name": "Zhiyu Pan",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/zhiyu-pan.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/zhiyu-pan.jpg",
+      "email": "pzy0814@stu.pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Zhiyu Pan",
+          "position": "PhD Student",
+          "interests": "Spiking Neural Networks, Computational Photography, Neuromorphic Computing",
+          "education": "Zhejiang University: Bachelor of Science in Mathematics and Applied Mathematics (2020-2024)",
+          "bio": "Zhiyu Pan came to Peking University's School of Computer Science after studying mathematics at Zhejiang University. His doctoral interests bring together computational photography, spiking networks and neuromorphic computing."
+        }
+      }
+    }
+  },
+  {
+    "slug": "zihan-huang",
+    "data": {
+      "name": "黄梓涵",
+      "position": "博士生",
+      "interests": "脑启发计算",
+      "education": "北京大学：计算机科学博士（2024-至今）",
+      "bio": "2024 年在北京大学取得学士学位，同年进入北京大学计算机学院攻读博士，研究类脑计算。",
+      "english_name": "Zihan Huang",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [],
+      "source_url": "https://brain-inspired-lab.github.io/members/zihan-huang.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/zihan-huang.jpg",
+      "email": "hzh@stu.pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Zihan Huang",
+          "position": "PhD Student",
+          "interests": "Brain-inspired Computing",
+          "education": "Peking University: PhD in Computer Science (2024-Present)",
+          "bio": "After earning a bachelor's degree at Peking University in 2024, Zihan Huang began a doctorate in its School of Computer Science with a focus on brain-inspired computing."
+        }
+      }
+    }
+  },
+  {
+    "slug": "zijie-xu",
+    "data": {
+      "name": "徐梓杰",
+      "position": "博士生",
+      "interests": "脉冲神经网络、强化学习",
+      "education": "华中科技大学：自动化（2021-2025）",
+      "bio": "本科就读于华中科技大学人工智能与自动化学院，在北京大学人工智能研究院攻读博士。研究兴趣包括强化学习和脉冲神经网络。",
+      "english_name": "Zijie Xu",
+      "role": "博士生",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/zijie-xu.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/zijie-xu.jpg",
+      "website": "https://xuzijie32.github.io/Zijie-Xu.github.io/",
+      "email": "zjxu25@stu.pku.edu.cn",
+      "i18n": {
+        "en": {
+          "name": "Zijie Xu",
+          "position": "PhD Student",
+          "interests": "Spiking Neural Networks, Reinforcement Learning",
+          "education": "Huazhong University of Science and Technology: Bachelor of Automation (2021-2025)",
+          "bio": "Zijie Xu studied automation at Huazhong University of Science and Technology. At Peking University's Institute for Artificial Intelligence, his doctoral research interests include reinforcement learning and spiking networks."
+        }
+      }
+    }
+  },
+  {
+    "slug": "zirui-chen",
+    "data": {
+      "name": "陈子睿",
+      "position": "本科生",
+      "interests": "脉冲神经网络、ANN到SNN转换、SNN剪枝",
+      "education": "北京大学：信息与计算科学（2022-至今）",
+      "bio": "在北京大学信息科学技术学院学习信息与计算科学，关注如何将人工神经网络转换为脉冲神经网络，以及如何对脉冲网络进行剪枝。",
+      "english_name": "Zirui Chen",
+      "role": "本科生",
+      "membership": "current",
+      "directions": [
+        "spiking-networks"
+      ],
+      "source_url": "https://brain-inspired-lab.github.io/members/zirui-chen.html",
+      "portrait_url": "https://brain-inspired-lab.github.io/images/team/zirui-chen.jpg",
+      "email": "2200012913@stu.pku.edu.cn",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CRay2005"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "name": "Zirui Chen",
+          "position": "Undergraduate Student",
+          "interests": "Spiking Neural Network, ANN-to-SNN Conversion, SNN Pruning",
+          "education": "Peking University: Information and Computing Science (2022-Present)",
+          "bio": "Zirui Chen studies information and computing science at Peking University. His research interests include converting artificial neural networks to spiking networks and pruning spiking models."
+        }
+      }
+    }
+  }
+]

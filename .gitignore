@@ -1,0 +1,16 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local runtime and operator credentials
+.venv/
+instance/
+__pycache__/
+*.pyc
+.pytest_cache/
