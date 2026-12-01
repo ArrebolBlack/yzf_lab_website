@@ -1,0 +1,15 @@
+{% from 'deng/paper-list.html' import paper_list with context %}
+{% set topic_labels = {
+  'neural-decoding': {'zh': '视觉神经编码与解码', 'en': 'Visual neural encoding and decoding'},
+  'neuromorphic-vision': {'zh': '神经形态视觉', 'en': 'Neuromorphic vision'},
+  'spiking-networks': {'zh': '脉冲神经网络', 'en': 'Spiking neural networks'}
+} %}
+<section id="selected" class="selected-papers">
+  <h2>{{ '代表论文' if lang == 'zh' else 'Selected Publications' }} <a class="more-link" href="{{ links.publications }}">[{{ '更多' if lang == 'zh' else 'More' }}]</a></h2>
+  {% for topic, items in papers|groupby('topic', default='other') %}
+  <section class="paper-topic">
+    <h3>{{ topic_labels[topic][lang] if topic in topic_labels else ('其他研究' if lang == 'zh' else 'Other research') }}</h3>
+    {{ paper_list(items) }}
+  </section>
+  {% endfor %}
+</section>

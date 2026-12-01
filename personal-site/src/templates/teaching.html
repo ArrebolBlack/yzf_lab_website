@@ -3,30 +3,14 @@
 {% block main %}
   <header class="interior-heading" id="-education">
     <h1>{{ '教学课程' if lang == 'zh' else 'Teaching' }}</h1>
-    {% if courses %}
-    <details class="course-index">
-      <summary>{{ '课程目录' if lang == 'zh' else 'Course index' }}</summary>
-      <nav aria-label="{{ '课程目录' if lang == 'zh' else 'Course index' }}">
-        {% for course in courses %}<a href="#{{ course.slug }}">{{ course.title[lang] }}</a>{% endfor %}
-      </nav>
-    </details>
-    {% endif %}
   </header>
-  <div class="teaching-grid">
+  <ul class="course-list">
     {% for course in courses %}
-    <article class="teaching-entry" id="{{ course.slug }}">
-      <header>
-        <p class="interior-meta">{{ course.level[lang] }}</p>
-        <h2>{{ course.title[lang] }}</h2>
-      </header>
-      <dl class="teaching-facts">
-        <div><dt>{{ '开课学期' if lang == 'zh' else 'Semester' }}</dt><dd>{{ course.term[lang] }}</dd></div>
-        <div><dt>{{ '授课年份' if lang == 'zh' else 'Years taught' }}</dt><dd>{{ course.period[lang] }}</dd></div>
-        <div><dt>{{ '课时' if lang == 'zh' else 'Class hours' }}</dt><dd>{{ course.hours[lang] }}</dd></div>
-      </dl>
-      <p class="interior-copy">{{ course.summary[lang] }}</p>
-      <a class="interior-link" href="{{ course.source }}">{{ '原站课程介绍' if lang == 'zh' else 'Original course listing' }}</a>
-    </article>
+    <li id="{{ course.slug }}">
+      <p class="course-line"><strong>{{ course.period[lang] }} · {{ course.term[lang] }}</strong> · <a href="{{ course.source }}">{{ course.title[lang] }}</a></p>
+      <p class="course-load">{{ course.level[lang] }} · {{ course.hours[lang] }}</p>
+      <p class="course-description">{{ course.summary[lang] }}</p>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 {% endblock %}

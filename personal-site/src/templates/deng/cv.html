@@ -1,0 +1,32 @@
+{% extends 'deng/base.html' %}
+{% block description %}{{ '余肇飞的工作经历、教育背景、学术服务与荣誉。' if lang == 'zh' else 'Zhaofei Yu’s appointments, education, academic service and honors.' }}{% endblock %}
+{% block main %}
+  <h1>{{ '个人履历' if lang == 'zh' else 'Curriculum vitae' }}</h1>
+
+  <section id="experience">
+    <h2>{{ '工作与教育经历' if lang == 'zh' else 'Appointments and education' }}</h2>
+    <ul>
+      <li><strong>{{ '现任' if lang == 'zh' else 'Current' }}</strong> · {{ profile.affiliation[lang] }} · {{ profile.title[lang] }}</li>
+      {% for item in profile.career %}<li><strong>{{ item.period }}</strong> · {{ item[lang] }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section id="service">
+    <h2>{{ '学术服务' if lang == 'zh' else 'Academic service' }}</h2>
+    <ul>{% for item in profile.service %}<li>{{ item[lang] }}</li>{% endfor %}</ul>
+  </section>
+
+  <section id="honors">
+    <h2>{{ '荣誉与奖励' if lang == 'zh' else 'Honors and awards' }}</h2>
+    <ul>{% for item in profile.honors %}<li>{{ item[lang] }}</li>{% endfor %}</ul>
+  </section>
+
+  <section id="sources">
+    <h2>{{ '资料来源' if lang == 'zh' else 'Sources' }}</h2>
+    <ul>
+      <li><a href="{{ profile.faculty_urls[lang] }}">{{ '北京大学人工智能研究院师资档案' if lang == 'zh' else 'Faculty profile, PKU Institute for Artificial Intelligence' }}</a></li>
+      <li><a href="{{ profile.faculty_urls['en' if lang == 'zh' else 'zh'] }}" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}">{{ '北京大学人工智能研究院英文师资档案' if lang == 'zh' else 'PKU faculty profile in Chinese' }}</a></li>
+      <li><a href="https://brain-inspired-lab.github.io/members/zhaofei-yu.html">{{ '脑启发实验室成员档案' if lang == 'zh' else 'Brain-inspired Lab member profile' }}</a></li>
+    </ul>
+  </section>
+{% endblock %}

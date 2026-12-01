@@ -1,39 +1,53 @@
 <!doctype html>
 <html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}">
+{% set zh = lang == 'zh' %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102e33">
-  <title>{% if page != 'home' %}{{ nav[page][lang] }} · {% endif %}{{ profile.name[lang] }} · {{ '北京大学' if lang == 'zh' else 'Peking University' }}</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>{% if page != 'home' %}{{ nav[page][lang] }} · {% endif %}{{ profile.name[lang] }} · {{ '北京大学' if zh else 'Peking University' }}</title>
   <meta name="description" content="{% block description %}{{ profile.intro[lang] }}{% endblock %}">
-  <link rel="alternate" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}" href="{{ alternate }}">
+  <link rel="alternate" hreflang="{{ 'en' if zh else 'zh-CN' }}" href="{{ alternate }}">
   <link rel="stylesheet" href="{{ assets }}/site.css">
   {% if page != 'home' %}<link rel="stylesheet" href="{{ assets }}/interior.css">{% endif %}
   <script defer src="{{ assets }}/language.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">{{ '跳至正文' if lang == 'zh' else 'Skip to content' }}</a>
-  <header class="top">
-    <div class="shell top-inner">
-      <a class="wordmark" href="{{ links.home }}" aria-label="{{ profile.name[lang] }} · {{ nav.home[lang] }}">
-        <span class="brand-name" lang="en">{{ profile.name.en }}</span>
-        <span class="brand-unit">{{ '北京大学' if lang == 'zh' else 'Peking University' }}</span>
-      </a>
-      <nav aria-label="{{ '主导航' if lang == 'zh' else 'Main navigation' }}">
-        {% for key, label in nav.items() %}
-        <a href="{{ links[key] }}"{% if key == page %} aria-current="page"{% endif %}>{{ label[lang] }}</a>
+  <a class="skip" href="#main">{{ '跳至正文' if zh else 'Skip to content' }}</a>
+  <div class="page-frame">
+    <aside class="profile-rail">
+      <div class="rail-identity">
+        <a class="portrait" href="{{ assets }}/portrait.jpg" aria-label="{{ '查看余肇飞的照片' if zh else 'View Zhaofei Yu’s portrait' }}">
+          <img src="{{ assets }}/portrait.jpg" width="295" height="413" alt="{{ profile.name[lang] }}">
+        </a>
+        <div class="rail-person">
+          <p class="rail-name"{% if page == 'home' %} id="name"{% endif %}><a href="{{ links.home }}">{{ profile.name[lang] }}</a></p>
+          <p class="rail-other-name" lang="{{ 'en' if zh else 'zh-CN' }}">{{ profile.name.en if zh else profile.name.zh }}</p>
+          <p class="rail-role">{{ profile.title[lang] }}</p>
+        </div>
+      </div>
+      <nav class="menu" aria-label="{{ '主导航' if zh else 'Main navigation' }}">
+        <a href="{{ links.home }}"{% if page == 'home' %} aria-current="page"{% endif %}>{{ nav.home[lang] }}</a>
+        <a href="{{ links.home }}#selected">{{ '研究' if zh else 'Research' }}</a>
+        {% for key in ['publications', 'teaching', 'cv'] %}
+        <a href="{{ links[key] }}"{% if page == key %} aria-current="page"{% endif %}>{{ nav[key][lang] }}</a>
         {% endfor %}
+        <a href="{{ links.home }}#contact">{{ '联系' if zh else 'Contact' }}</a>
       </nav>
-      <a class="language" data-language href="{{ alternate }}" lang="{{ 'en' if lang == 'zh' else 'zh-CN' }}" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}">{{ 'English' if lang == 'zh' else '中文' }}</a>
+      <a class="language" data-language href="{{ alternate }}" lang="{{ 'en' if zh else 'zh-CN' }}" hreflang="{{ 'en' if zh else 'zh-CN' }}">{{ 'English' if zh else '中文' }}</a>
+    </aside>
+    <div class="reading-column">
+      <header class="institution-banner">
+        <a class="institute" href="{{ profile.institute_url }}"><img src="{{ assets }}/pku-ai.png" width="3508" height="656" alt="{{ profile.affiliation[lang] }}"></a>
+        <a class="campus" href="https://www.pku.edu.cn/"><img src="{{ assets }}/pku-west-gate.webp" width="700" height="465" alt="{{ '北京大学西门 · 北京大学官网' if zh else 'West Gate · Peking University website' }}"></a>
+      </header>
+      <main id="main" class="reading-body" tabindex="-1">{% block main %}{% endblock %}</main>
+      <footer>
+        <span>{{ profile.name[lang] }} · {{ '北京大学' if zh else 'Peking University' }}</span>
+        <a href="{{ other_style }}">{{ '查看邓志杰版' if zh else 'View Zhijie Deng layout' }}</a>
+        <span>{{ '西门照片（局部）' if zh else 'West Gate photo (detail)' }} · <a href="https://commons.wikimedia.org/wiki/File:PekingUniversityGate.JPG">Bcnof</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span>
+      </footer>
     </div>
-  </header>
-  <main id="main"{% if page != 'home' %} class="shell interior"{% endif %} tabindex="-1">{% block main %}{% endblock %}</main>
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <span>{{ profile.name[lang] }} <span aria-hidden="true">·</span> {{ '北京大学' if lang == 'zh' else 'Peking University' }}</span>
-      <div><a href="{{ profile.faculty_url }}">{{ '北大师资页' if lang == 'zh' else 'Faculty profile' }}</a>
-      <a href="{{ profile.lab_url }}">{{ '实验室网站' if lang == 'zh' else 'Lab website' }}</a></div>
-    </div>
-  </footer>
+  </div>
 </body>
 </html>

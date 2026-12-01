@@ -1,0 +1,29 @@
+{% extends 'deng/base.html' %}
+{% block main %}
+  <section aria-labelledby="about">
+    <h2 id="about">{{ '个人简介' if zh else 'Biography' }}</h2>
+    <p>{{ '我在北京大学人工智能研究院视觉感知中心工作。' if zh else 'I work at the Center for Visual Perception for Artificial Intelligence at Peking University.' }} {{ profile.biography[lang] }}</p>
+    <p>{% if zh %}我的研究方向是{{ profile.research_areas.zh|replace('、', '和') }}。{% else %}My research focuses on {{ profile.research_areas.en|lower }}. {% endif %}{{ profile.intro[lang] }}</p>
+  </section>
+  <section>
+    <h2>{{ '招生与申请' if zh else 'Prospective students and postdocs' }}</h2>
+    <p>{% if zh %}有意申请博士、博士后或暑期科研的同学，可以先阅读<a href="{{ profile.applications_url }}">实验室申请指南</a>，再通过<a href="mailto:{{ profile.email }}">邮件</a>与我讨论感兴趣的研究问题。{% else %}For doctoral study, postdoctoral work or summer research, please see the <a href="{{ profile.applications_url }}">lab’s application guide</a>. You can also <a href="mailto:{{ profile.email }}">email me</a> to discuss your research interests.{% endif %}</p>
+  </section>
+  {% include 'deng/selected.html' %}
+  <section>
+    <h2>{{ '荣誉与奖励' if zh else 'Selected honors and awards' }}</h2>
+    <ul>{% for honor in profile.honors %}<li>{{ honor[lang] }}</li>{% endfor %}</ul>
+  </section>
+  <section>
+    <h2>{{ '学术服务' if zh else 'Professional service' }}</h2>
+    {% for item in profile.service %}<p>{{ item[lang] }}</p>{% endfor %}
+  </section>
+  <section aria-labelledby="teaching">
+    <h2 id="teaching">{{ '教学课程' if zh else 'Teaching' }} <a class="more-link" href="{{ links.teaching }}">[{{ '详情' if zh else 'Details' }}]</a></h2>
+    <ul class="teaching-list">
+      {% for course in courses %}
+      <li>{{ course.period[lang] }} · {{ course.term[lang] }} · <a href="{{ links.teaching }}#{{ course.slug }}">{{ course.title[lang] }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

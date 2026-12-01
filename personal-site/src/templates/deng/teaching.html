@@ -1,0 +1,17 @@
+{% extends 'deng/base.html' %}
+{% block description %}{{ '余肇飞的本科生与研究生课程、授课学期和学时。' if lang == 'zh' else 'Undergraduate and graduate courses taught by Zhaofei Yu, with semesters and class hours.' }}{% endblock %}
+{% block main %}
+  <h1 id="-education">{{ '教学课程' if lang == 'zh' else 'Teaching' }}</h1>
+  {% set level_field = 'level.' ~ lang %}
+  {% for level in courses|map(attribute=level_field)|unique %}
+  <section>
+    <h2>{{ level }}</h2>
+    {% for course in courses|selectattr(level_field, 'equalto', level) %}
+    <p id="{{ course.slug }}">
+      {{ course.period[lang] }} · {{ course.term[lang] }} · <a href="{{ course.source }}"><strong>{{ course.title[lang] }}</strong></a> · {{ course.hours[lang] }}<br>
+      {{ course.summary[lang] }}
+    </p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+{% endblock %}

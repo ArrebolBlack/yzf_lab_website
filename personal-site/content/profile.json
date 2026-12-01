@@ -11,6 +11,29 @@
     "zh": "北京大学人工智能研究院",
     "en": "Institute for Artificial Intelligence, Peking University"
   },
+  "institute_url": "https://www.ai.pku.edu.cn/",
+  "faculty_urls": {
+    "zh": "https://www.ai.pku.edu.cn/info/1481/4000.htm",
+    "en": "https://www.ai.pku.edu.cn/en/info/1403/2269.htm"
+  },
+  "biography": {
+    "zh": "我于 2012 年在重庆大学获得工学学士学位，2017 年在清华大学获得工学博士学位。2017 至 2020 年，我在北京大学从事博士后研究。",
+    "en": "I earned my engineering degrees at Chongqing University (bachelor’s, 2012) and Tsinghua University (PhD, 2017). From 2017 to 2020, I was a postdoctoral researcher at Peking University."
+  },
+  "research_areas": {
+    "zh": "神经形态计算、脉冲神经网络",
+    "en": "Neuromorphic computing and spiking neural networks"
+  },
+  "service": [
+    {
+      "zh": "曾任 ICML、NeurIPS、ICLR 和 ACM Multimedia 领域主席。",
+      "en": "Area chair for ICML, NeurIPS, ICLR and ACM Multimedia."
+    },
+    {
+      "zh": "曾任 AAAI 高级程序委员会委员，以及 IJCAI 和 IJCNN 程序委员会委员。",
+      "en": "Senior program committee member for AAAI and program committee member for IJCAI and IJCNN."
+    }
+  ],
   "intro": {
     "zh": "我研究视网膜细胞如何用电脉冲编码变化的画面，以及怎样从放电记录中重建这些画面。我也研究脉冲神经网络的学习方法，并用脉冲相机跟踪高速运动的物体。",
     "en": "I study how retinal cells encode moving scenes in spikes and how to reconstruct those scenes from neural recordings. I also develop methods for training spiking neural networks and tracking fast-moving objects with spike cameras."
@@ -18,7 +41,7 @@
   "micrograph": {
     "image": "retina-hausselt.png",
     "title": {"zh": "兔视网膜中的星爆型无长突细胞", "en": "A starburst amacrine cell in the rabbit retina"},
-    "method": {"zh": "双光子显微成像（局部）", "en": "Two-photon micrograph, detail"},
+    "method": {"zh": "双光子显微成像", "en": "Two-photon micrograph"},
     "alt": {"zh": "一个荧光标记的细胞，细密的绿色树突从右下方胞体伸出。", "en": "Green fluorescent dendrites fan out from a cell body at the lower right."},
     "credit": "Susanne E. Hausselt",
     "source": "https://journals.plos.org/plosbiology/article?id=10.1371/image.pbio.v05.i07",
@@ -29,6 +52,7 @@
   "scholar": "https://scholar.google.com/citations?user=qaUgD50AAAAJ",
   "faculty_url": "https://www.ai.pku.edu.cn/info/1481/4000.htm",
   "lab_url": "https://brain-inspired-lab.github.io/",
+  "applications_url": "https://brain-inspired-lab.github.io/apply/",
   "career": [
     {
       "period": "2017–2020",

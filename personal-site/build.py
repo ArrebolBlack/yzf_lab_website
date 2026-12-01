@@ -1,8 +1,9 @@
-"""Build both languages into a self-contained directory for static hosting."""
+"""Build both bilingual site designs into one directory for static hosting."""
 
 import json
 import posixpath
 import shutil
+from itertools import product
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
@@ -18,9 +19,9 @@ PAGES = {
 }
 
 
-def destination(lang, page):
-    parts = ([] if lang == "zh" else ["en"]) + ([] if page == "home" else [page])
-    return "/".join([*parts, "index.html"])
+def destination(lang, page, style=""):
+    return posixpath.join(style, "" if lang == "zh" else "en",
+                          "" if page == "home" else page, "index.html")
 
 
 def read_content(name):
@@ -39,22 +40,24 @@ def build():
     papers = sorted(read_content("papers"), key=lambda item: item["year"], reverse=True)
     courses = read_content("courses")
     shutil.copytree(ROOT / "public", OUTPUT / "assets", dirs_exist_ok=True)
-    for lang in ("zh", "en"):
-        for page in PAGES:
-            filename = destination(lang, page)
-            directory = posixpath.dirname(filename) or "."
-            links = {item: posixpath.relpath(destination(lang, item), directory) for item in PAGES}
-            alternate = destination("en" if lang == "zh" else "zh", page)
-            result = environment.get_template(f"{page}.html").render(
-                profile=profile, papers=papers, courses=courses, page=page, lang=lang,
-                nav=PAGES, links=links, alternate=posixpath.relpath(alternate, directory),
-                assets=posixpath.relpath("assets", directory),
-            )
-            target = OUTPUT / filename
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(result + "\n", encoding="utf-8")
+    for style, lang, page in product(("", "deng"), ("zh", "en"), PAGES):
+        filename = destination(lang, page, style)
+        directory = posixpath.dirname(filename) or "."
+        links = {item: posixpath.relpath(destination(lang, item, style), directory) for item in PAGES}
+        alternate = destination("en" if lang == "zh" else "zh", page, style)
+        other_style = destination(lang, page, "" if style == "deng" else "deng")
+        template = environment.get_template(posixpath.join(style, f"{page}.html"))
+        result = template.render(
+            profile=profile, papers=papers, courses=courses, page=page, lang=lang,
+            nav=PAGES, links=links, alternate=posixpath.relpath(alternate, directory),
+            other_style=posixpath.relpath(other_style, directory),
+            assets=posixpath.relpath("assets", directory),
+        )
+        target = OUTPUT / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(result + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
     build()
-    print(f"Built the Chinese and English sites in {OUTPUT}")
+    print(f"Built both site designs in Chinese and English in {OUTPUT}")

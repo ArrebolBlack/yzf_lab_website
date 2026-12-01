@@ -7,7 +7,7 @@
     <dl class="career-list">
       <div>
         <dt>{{ '现任' if lang == 'zh' else 'Present' }}</dt>
-        <dd><strong>{{ profile.title[lang] }}</strong><span>{{ profile.affiliation[lang] }}</span></dd>
+        <dd><strong>{{ profile.title[lang] }}</strong> · {{ profile.affiliation[lang] }}</dd>
       </div>
       {% for item in profile.career %}
       <div><dt>{{ item.period }}</dt><dd>{{ item[lang] }}</dd></div>

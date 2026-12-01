@@ -1,6 +1,8 @@
 [
   {
     "slug": "snntracker",
+    "topic": "neuromorphic-vision",
+    "method_name": "SNNTracker",
     "short_title": {"zh": "SNNTracker · 从脉冲流追踪高速物体", "en": "SNNTracker · Tracking fast motion in spike streams"},
     "venue_short": "IEEE TPAMI",
     "title": "SNNTracker: Online High-Speed Multi-Object Tracking With Spike Camera",
@@ -24,6 +26,9 @@
   },
   {
     "slug": "h-mt",
+    "topic": "spiking-networks",
+    "code_url": "https://github.com/faizwh/H-MT",
+    "method_name": "H-MT",
     "short_title": {"zh": "H-MT · 降低脉冲网络的转换误差", "en": "H-MT · Reducing error in spiking network conversion"},
     "venue_short": "AAAI",
     "title": "Generalized Threshold Optimization with Harmony Multi-Threshold Neurons for Accurate ANN-to-SNN Conversion",
@@ -44,6 +49,9 @@
   },
   {
     "slug": "wisa",
+    "topic": "neural-decoding",
+    "code_url": "https://github.com/jiankliu/WISA",
+    "method_name": "WISA",
     "title": "Decoding natural visual scenes via learnable representations of neural spiking sequences",
     "year": 2025,
     "venue": "Neural Networks",
@@ -73,6 +81,8 @@
   },
   {
     "slug": "decoding-across-brain-regions",
+    "topic": "neural-decoding",
+    "code_url": "https://github.com/beizai/Decoding",
     "title": "Decoding dynamic visual scenes across the brain hierarchy",
     "year": 2024,
     "venue": "PLOS Computational Biology",
@@ -93,6 +103,9 @@
   },
   {
     "slug": "spikingjelly",
+    "topic": "spiking-networks",
+    "code_url": "https://github.com/fangwei123456/spikingjelly",
+    "method_name": "SpikingJelly",
     "title": "SpikingJelly: An open-source machine learning infrastructure platform for spike-based intelligence",
     "year": 2023,
     "venue": "Science Advances",
@@ -129,6 +142,8 @@
   },
   {
     "slug": "learnable-membrane-time-constant",
+    "topic": "spiking-networks",
+    "code_url": "https://github.com/fangwei123456/Parametric-Leaky-Integrate-and-Fire-Spiking-Neuron",
     "title": "Incorporating Learnable Membrane Time Constant to Enhance Learning of Spiking Neural Networks",
     "year": 2021,
     "venue": "IEEE/CVF International Conference on Computer Vision",

@@ -4,7 +4,7 @@
 
 ## 余肇飞个人主页
 
-余老师的中英文个人主页与实验室网站在同一仓库维护。简介、代表论文、Teaching 和履历位于 [personal-site](personal-site/README.md)。在仓库根目录使用下面的命令构建和预览个人站。[中文主页](http://127.0.0.1:8098/) · [English](http://127.0.0.1:8098/en/) · [Teaching](http://127.0.0.1:8098/en/teaching/)
+余老师的中英文个人主页与实验室网站在同一仓库维护。两种版式共用一份简介、论文、课程与履历资料。以下命令可同时构建和预览两版。[邓志杰版](http://127.0.0.1:8098/deng/) · [朱军版](http://127.0.0.1:8098/) · [双语预览与维护说明](personal-site/README.md)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r personal-site/requirements.txt

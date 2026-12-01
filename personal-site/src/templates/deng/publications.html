@@ -1,0 +1,17 @@
+{% extends 'deng/base.html' %}
+{% from 'deng/paper-list.html' import paper_list with context %}
+{% block description %}{{ '余肇飞在脉冲神经网络、神经解码与神经形态视觉方向的论文、代码和研究结果。' if lang == 'zh' else 'Papers, code and results from Zhaofei Yu’s work on spiking networks, neural decoding and neuromorphic vision.' }}{% endblock %}
+{% block main %}
+  <h1>{{ '论文' if lang == 'zh' else 'Publications' }}</h1>
+  <p><a href="{{ profile.scholar }}">{{ 'Google Scholar 论文目录' if lang == 'zh' else 'Full list on Google Scholar' }}</a></p>
+  {% set years = papers|groupby('year')|reverse|list %}
+  <nav class="year-index" aria-label="{{ '按发表年份浏览' if lang == 'zh' else 'Browse by year' }}">
+    {% for year, items in years %}<a href="#year-{{ year }}">{{ year }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+  </nav>
+  {% for year, items in years %}
+  <section class="paper-year" id="year-{{ year }}">
+    <h2>{{ year }}</h2>
+    {{ paper_list(items, detailed=true) }}
+  </section>
+  {% endfor %}
+{% endblock %}

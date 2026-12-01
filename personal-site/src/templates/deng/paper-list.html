@@ -1,0 +1,26 @@
+{% macro paper_list(items, detailed=false) %}
+<ul class="paper-list">
+  {% for paper in items %}
+  <li{% if detailed %} id="{{ paper.slug }}"{% endif %}>
+    <a class="paper-title" href="{{ paper.url }}" lang="en">{{ paper.title }}</a>
+    <p class="paper-authors" lang="en">{% for name in paper.authors %}{% if name == profile.name.en %}<strong>{{ name }}</strong>{% else %}{{ name }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>
+    <p class="paper-venue"><cite lang="en">{{ paper.venue }}</cite>, {{ paper.year }}.
+      <span class="paper-resources">
+        {% if paper.code_url is defined %}[<a href="{{ paper.code_url }}">{{ '代码' if lang == 'zh' else 'Code' }}</a>]{% endif %}
+        {% for resource in paper.get('resources', []) %}[<a href="{{ resource.url }}">{{ resource[lang] }}</a>]{% endfor %}
+      </span>
+    </p>
+    {% if detailed %}
+    <p class="paper-summary">{{ paper.summary[lang] }}</p>
+    {% if paper.highlight is defined %}
+    {% set figure = paper.highlight %}
+    <figure class="paper-figure">
+      <a href="{{ assets }}/{{ figure.image }}" aria-label="{{ ('查看大图 · ' if lang == 'zh' else 'View full image · ') ~ figure.title[lang] }}"><img src="{{ assets }}/{{ figure.image }}" alt="{{ figure.title[lang] }}" loading="lazy"></a>
+      <figcaption>{{ figure.caption[lang] }} <a href="{{ figure.source }}">{{ figure.credit[lang] }}</a> · <a href="{{ figure.license_url }}">{{ figure.license }}</a></figcaption>
+    </figure>
+    {% endif %}
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
