@@ -3,7 +3,6 @@
 .lab-home { background: var(--paper); padding-block: 0 clamp(20px,2.5vw,34px); }
 .lab-home :where(a,summary) { color: var(--muted); }
 .home-section { padding-block: clamp(38px,4.5vw,64px); }
-.home-section + .home-section { border-top: 1px solid var(--line); }
 .section-opening { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: clamp(20px,2.5vw,32px); }
 .section-opening h2,.home-join h2 { margin: 0; font: 650 clamp(1.55rem,2.35vw,2rem)/1.2 var(--sans); letter-spacing: -.045em; }
 .section-opening > a,.area-reading,.join-link { font-size: .88rem; font-weight: 620; text-decoration: none; }
@@ -45,7 +44,7 @@
 .study-links a,.study-links summary,.home-album details summary,.research-notes > details > summary { text-decoration: none; font-size: .85rem; font-weight: 550; cursor: pointer; }
 .study-links details[open] { flex-basis: 100%; }
 .study-links details p { font-size: .85rem; color: var(--muted); }
-.research-notes { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 14px; }
+.research-notes { padding-block: 14px; }
 .research-notes > details > summary { font-size: .96rem; }
 .note-grid { margin: 14px 0; display: grid; grid-template-columns: 1fr; }
 .note-item { display: grid; grid-template-columns: minmax(140px, .5fr) 1.5fr; gap: 26px; align-items: center; }
@@ -56,7 +55,8 @@
 .gallery-controls button:is(:hover,:focus-visible),.gallery-dots [aria-pressed="true"] { color: var(--accent); }
 .gallery-dots span { border-color: currentColor; }
 .news-lines,.partner-strip { list-style: none; margin: 0; padding: 0; }
-.news-lines li { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; border-top: 1px solid var(--line); padding: 15px 0; }
+.news-lines li { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 15px 0; }
+.news-lines li + li { border-top: 1px solid var(--line); }
 .news-lines time,.home-album figcaption { color: var(--muted); font-size: .88rem; }
 .news-lines a { color: var(--ink); font-weight: 540; text-decoration: none; }
 .lab-home .home-team { padding: 0; background: transparent; border: 0; }
