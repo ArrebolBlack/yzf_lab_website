@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "snntracker",
+    "title": "SNNTracker: Online High-Speed Multi-Object Tracking With Spike Camera",
+    "year": 2026,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": [
+      "Yajing Zheng",
+      "Chengen Li",
+      "Jiyuan Zhang",
+      "Zhaofei Yu",
+      "Tiejun Huang"
+    ],
+    "url": "https://doi.org/10.1109/TPAMI.2025.3610696",
+    "resources": [
+      {"url": "https://github.com/Zyj061/snnTracker", "zh": "作者代码", "en": "Authors’ code"}
+    ],
+    "summary": {
+      "zh": "SNNTracker 从脉冲相机的信号流中检测运动目标。新脉冲到达时，网络更新各个目标的轨迹，在实拍序列中跟踪快速运动和短时遮挡的物体。",
+      "en": "SNNTracker detects moving objects in a spike camera’s output and updates their paths as spikes arrive. Tests on recorded scenes include rapid motion and temporary occlusion."
+    }
+  },
+  {
+    "slug": "h-mt",
+    "title": "Generalized Threshold Optimization with Harmony Multi-Threshold Neurons for Accurate ANN-to-SNN Conversion",
+    "year": 2026,
+    "venue": "AAAI Conference on Artificial Intelligence",
+    "authors": [
+      "Wenhan Zhang",
+      "Zihan Huang",
+      "Tong Bu",
+      "Tiejun Huang",
+      "Zhaofei Yu"
+    ],
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/download/37206/41168",
+    "summary": {
+      "zh": "将人工神经网络转换为脉冲网络时，H-MT 用多个发放阈值减小转换误差。在 ImageNet 分类实验中，转换后的网络用较少的时间步保持了分类精度。",
+      "en": "H-MT adjusts several firing thresholds per neuron to reduce errors when converting a trained network into a spiking model. The converted models maintained classification accuracy over fewer time steps on ImageNet."
+    }
+  },
+  {
+    "slug": "wisa",
+    "title": "Decoding natural visual scenes via learnable representations of neural spiking sequences",
+    "year": 2025,
+    "venue": "Neural Networks",
+    "authors": [
+      "Jing Peng",
+      "Shanshan Jia",
+      "Jiyuan Zhang",
+      "Yongxing Wang",
+      "Zhaofei Yu",
+      "Jian K. Liu"
+    ],
+    "url": "https://doi.org/10.1016/j.neunet.2025.107863",
+    "summary": {
+      "zh": "WISA 用小波分解提取视网膜神经元在不同时间尺度上的放电模式。用自然视频刺激视网膜并记录放电后，解码器借助这些模式还原了更多画面细节。",
+      "en": "WISA uses wavelets to extract patterns across time scales in retinal spike trains. A decoder using these features recovered finer detail from recordings made during natural video stimulation."
+    }
+  },
+  {
+    "slug": "decoding-across-brain-regions",
+    "title": "Decoding dynamic visual scenes across the brain hierarchy",
+    "year": 2024,
+    "venue": "PLOS Computational Biology",
+    "authors": [
+      "Ye Chen",
+      "Peter Beech",
+      "Ziwei Yin",
+      "Shanshan Jia",
+      "Jiayi Zhang",
+      "Zhaofei Yu",
+      "Jian K. Liu"
+    ],
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012297",
+    "summary": {
+      "zh": "研究者用同类解码器从不同脑区的神经活动中重建小鼠观看的影片。在 Allen Neuropixels 数据中，用视觉皮层和皮层下视觉核团的记录重建画面，比用海马记录更准确。",
+      "en": "The study reconstructed movies from activity in different regions of the mouse brain. In the Allen Neuropixels recordings, visual cortex and subcortical visual nuclei yielded more accurate reconstructions than the hippocampus."
+    }
+  },
+  {
+    "slug": "spikingjelly",
+    "title": "SpikingJelly: An open-source machine learning infrastructure platform for spike-based intelligence",
+    "year": 2023,
+    "venue": "Science Advances",
+    "authors": [
+      "Wei Fang",
+      "Yanqi Chen",
+      "Jianhao Ding",
+      "Zhaofei Yu",
+      "Timothée Masquelier",
+      "Ding Chen",
+      "Liwei Huang",
+      "Huihui Zhou",
+      "Guoqi Li",
+      "Yonghong Tian"
+    ],
+    "url": "https://doi.org/10.1126/sciadv.adi1480",
+    "resources": [
+      {"url": "https://arxiv.org/abs/2310.16620", "zh": "开放阅读版本", "en": "Open manuscript"}
+    ],
+    "summary": {
+      "zh": "SpikingJelly 提供构建、训练和部署脉冲网络的开源工具。论文用手势识别展示了完整流程，从处理事件相机数据，到在 Loihi 神经形态芯片上运行模型。",
+      "en": "SpikingJelly provides tools for building, training and deploying spiking networks. A gesture-recognition example follows the process from event-camera recordings to inference on a Loihi chip."
+    }
+  },
+  {
+    "slug": "learnable-membrane-time-constant",
+    "title": "Incorporating Learnable Membrane Time Constant to Enhance Learning of Spiking Neural Networks",
+    "year": 2021,
+    "venue": "IEEE/CVF International Conference on Computer Vision",
+    "authors": [
+      "Wei Fang",
+      "Zhaofei Yu",
+      "Yanqi Chen",
+      "Timothée Masquelier",
+      "Tiejun Huang",
+      "Yonghong Tian"
+    ],
+    "url": "https://arxiv.org/abs/2007.05785",
+    "summary": {
+      "zh": "神经元的膜时间常数决定它保留输入信号的时长。把时间常数和突触权重一起训练，提升了脉冲网络在静态图像和事件相机数据上的分类表现。",
+      "en": "A neuron’s membrane time constant sets how long an input affects its state. Learning this parameter together with synaptic weights improved classification on static images and event-camera recordings."
+    }
+  }
+]

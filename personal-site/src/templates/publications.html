@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block description %}{{ '余肇飞在脑启发计算与神经形态视觉方向的部分论文、署名和原文。' if lang == 'zh' else 'Selected publications by Zhaofei Yu in brain-inspired computing and neuromorphic vision.' }}{% endblock %}
+{% block main %}
+  <div class="page-heading"><h1>{{ '代表论文' if lang == 'zh' else 'Selected publications' }}</h1>
+    <a class="text-link" href="{{ profile.scholar }}">{{ '在 Google Scholar 查看更多论文' if lang == 'zh' else 'More on Google Scholar' }}</a>
+  </div>
+  {% for year, items in papers|groupby('year')|reverse %}
+  <section class="pub-year">
+    <h2>{{ year }}</h2>
+    <div>{% for paper in items %}
+      <article class="paper" id="{{ paper.slug }}">
+        <p class="metadata">{{ paper.venue }}</p>
+        <h3 lang="en"><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
+        <p class="authors" lang="en">{% for name in paper.authors %}{% if 'Zhaofei Yu' in name %}<strong>{{ name }}</strong>{% else %}{{ name }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}</p>
+        <p>{{ paper.summary[lang] }}</p>
+        <div class="paper-links">
+          <a class="text-link" href="{{ paper.url }}">{{ '阅读原文' if lang == 'zh' else 'Read paper' }}</a>
+          {% for resource in paper.get('resources', []) %}<a class="text-link" href="{{ resource.url }}">{{ resource[lang] }}</a>{% endfor %}
+        </div>
+      </article>
+    {% endfor %}</div>
+  </section>
+  {% endfor %}
+{% endblock %}

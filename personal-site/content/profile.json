@@ -1,0 +1,81 @@
+{
+  "name": {
+    "zh": "余肇飞",
+    "en": "Zhaofei Yu"
+  },
+  "title": {
+    "zh": "助理教授、博士生导师",
+    "en": "Assistant Professor and PhD Supervisor"
+  },
+  "affiliation": {
+    "zh": "北京大学人工智能研究院",
+    "en": "Institute for Artificial Intelligence, Peking University"
+  },
+  "intro": {
+    "zh": "我研究视网膜如何用电脉冲表示眼前的运动场景，并用神经网络预测视网膜细胞的响应。我也研究脉冲神经网络的学习方法，以及如何从脉冲相机记录的信号中重建高速运动。",
+    "en": "I study how the retina encodes moving scenes in spikes and use neural networks to predict how retinal cells respond. I also study how spiking neural networks learn and how to reconstruct fast motion from spike camera recordings."
+  },
+  "email": "yuzf12@pku.edu.cn",
+  "scholar": "https://scholar.google.com/citations?user=qaUgD50AAAAJ",
+  "faculty_url": "https://www.ai.pku.edu.cn/info/1481/4000.htm",
+  "lab_url": "https://brain-inspired-lab.github.io/",
+  "career": [
+    {
+      "period": "2017–2020",
+      "zh": "北京大学，博士后",
+      "en": "Postdoctoral researcher, Peking University"
+    },
+    {
+      "period": "2012–2017",
+      "zh": "清华大学，工学博士",
+      "en": "PhD in Engineering, Tsinghua University"
+    },
+    {
+      "period": "2008–2012",
+      "zh": "重庆大学，工学学士",
+      "en": "Bachelor of Engineering, Chongqing University"
+    }
+  ],
+  "honors": [
+    {
+      "zh": "中国自动化学会自然科学奖一等奖",
+      "en": "First Prize in Natural Science, Chinese Association of Automation"
+    },
+    {
+      "zh": "北京市科学技术奖二等奖",
+      "en": "Second Prize, Beijing Science and Technology Award"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ai.pku.edu.cn/info/1481/4000.htm",
+      "zh": "北京大学人工智能研究院师资档案",
+      "en": "PKU Institute for Artificial Intelligence faculty profile (Chinese)"
+    },
+    {
+      "url": "https://www.ai.pku.edu.cn/en/info/1459/2031.htm",
+      "zh": "北京大学人工智能研究院英文师资档案",
+      "en": "PKU Institute for Artificial Intelligence faculty profile (English)"
+    },
+    {
+      "url": "https://cs.pku.edu.cn/info/1263/2285.htm",
+      "zh": "北京大学计算机学院的视网膜编码研究报道",
+      "en": "PKU School of Computer Science report on modeling retinal responses"
+    },
+    {
+      "url": "https://idm.pku.edu.cn/info/1012/2185.htm",
+      "zh": "视频与视觉技术国家工程研究中心的脉冲视觉计算报告",
+      "en": "PKU engineering research center report on spike-based vision"
+    },
+    {
+      "url": "https://brain-inspired-lab.github.io/members/zhaofei-yu.html",
+      "zh": "北京大学脑启发实验室成员档案",
+      "en": "PKU Brain-inspired Lab member profile"
+    },
+    {
+      "url": "https://brain-inspired-lab.github.io/",
+      "zh": "北京大学脑启发实验室研究方向",
+      "en": "Research areas at the PKU Brain-inspired Lab"
+    }
+  ]
+}

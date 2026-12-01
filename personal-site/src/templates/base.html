@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>{% if page != 'home' %}{{ nav[page][lang] }} · {% endif %}{{ profile.name[lang] }} · {{ '北京大学' if lang == 'zh' else 'Peking University' }}</title>
+  <meta name="description" content="{% block description %}{{ profile.intro[lang] }}{% endblock %}">
+  <link rel="alternate" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}" href="{{ alternate }}">
+  <link rel="stylesheet" href="{{ assets }}/site.css">
+  <script defer src="{{ assets }}/language.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ '跳至正文' if lang == 'zh' else 'Skip to content' }}</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="wordmark" href="{{ links.home }}" aria-label="{{ profile.name[lang] }} · {{ nav.home[lang] }}">
+        <span lang="zh-CN">余肇飞</span><span lang="en">Zhaofei Yu</span>
+      </a>
+      <nav aria-label="{{ '主导航' if lang == 'zh' else 'Main navigation' }}">
+        {% for key, label in nav.items() %}
+        <a href="{{ links[key] }}"{% if key == page %} aria-current="page"{% endif %}>{{ label[lang] }}</a>
+        {% endfor %}
+      </nav>
+      <a class="language" data-language href="{{ alternate }}" lang="{{ 'en' if lang == 'zh' else 'zh-CN' }}" hreflang="{{ 'en' if lang == 'zh' else 'zh-CN' }}">{{ 'English' if lang == 'zh' else '中文' }}</a>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">{% block main %}{% endblock %}</main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>{{ profile.name[lang] }} <span aria-hidden="true">·</span> {{ '北京大学' if lang == 'zh' else 'Peking University' }}</span>
+      <div><a href="{{ profile.faculty_url }}">{{ '北大师资页' if lang == 'zh' else 'Faculty profile' }}</a>
+      <a href="{{ profile.lab_url }}">{{ '实验室网站' if lang == 'zh' else 'Lab website' }}</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "numerical-analysis",
+    "title": {
+      "zh": "数值分析",
+      "en": "Numerical Analysis"
+    },
+    "level": {
+      "zh": "本科生课程",
+      "en": "Undergraduate"
+    },
+    "term": {
+      "zh": "第二学期",
+      "en": "Second semester"
+    },
+    "period": {
+      "zh": "2022 年至今",
+      "en": "2022–present"
+    },
+    "hours": {
+      "zh": "48 学时",
+      "en": "48 class hours"
+    },
+    "summary": {
+      "zh": "在计算精度有限时，怎样判断一个数值解是否可信？课程通过误差分析与编程实验，比较算法的稳定性、收敛速度和计算代价。",
+      "en": "How reliable is a numerical solution when arithmetic has finite precision? Programming exercises and error analysis help students compare stability, convergence and cost."
+    },
+    "image": "",
+    "source": "https://brain-inspired-lab.github.io/education/#numerical-analysis"
+  },
+  {
+    "slug": "neuroai-from-brain-science-to-brain-inspired-intelligence",
+    "title": {
+      "zh": "NeuroAI：从脑科学到脑启发智能",
+      "en": "NeuroAI: From Brain Science to Brain-Inspired Intelligence"
+    },
+    "level": {
+      "zh": "本科生课程",
+      "en": "Undergraduate"
+    },
+    "term": {
+      "zh": "第一学期",
+      "en": "First semester"
+    },
+    "period": {
+      "zh": "2025 年至今",
+      "en": "2025–present"
+    },
+    "hours": {
+      "zh": "36 学时",
+      "en": "36 class hours"
+    },
+    "summary": {
+      "zh": "从单个神经元到多尺度脑模型，课程用仿真实验考察神经系统如何编码和处理信息，并探讨这些机制对人工智能的启发。",
+      "en": "Students simulate neural computation at scales ranging from individual neurons to brain networks and study how those mechanisms can inform AI."
+    },
+    "image": "",
+    "source": "https://brain-inspired-lab.github.io/education/#neuroai-from-brain-science-to-brain-inspired-intelligence"
+  },
+  {
+    "slug": "brain-cognition-and-computing",
+    "title": {
+      "zh": "脑、认知与计算",
+      "en": "Brain, Cognition, and Computing"
+    },
+    "level": {
+      "zh": "研究生课程",
+      "en": "Graduate"
+    },
+    "term": {
+      "zh": "第一学期",
+      "en": "First semester"
+    },
+    "period": {
+      "zh": "2021–2024 年",
+      "en": "2021–2024"
+    },
+    "hours": {
+      "zh": "48 学时",
+      "en": "48 class hours"
+    },
+    "summary": {
+      "zh": "从知觉、注意到记忆和决策，课程结合行为实验与建模，考察认知能力如何在神经系统中实现。",
+      "en": "Behavioral experiments and computational models connect perception, attention, memory and decision-making to their neural mechanisms."
+    },
+    "image": "",
+    "source": "https://brain-inspired-lab.github.io/education/#brain-cognition-and-computing"
+  },
+  {
+    "slug": "principles-of-machine-learning",
+    "title": {
+      "zh": "机器学习原理",
+      "en": "Principles of Machine Learning"
+    },
+    "level": {
+      "zh": "研究生课程",
+      "en": "Graduate"
+    },
+    "term": {
+      "zh": "第二学期",
+      "en": "Second semester"
+    },
+    "period": {
+      "zh": "2024 年至今",
+      "en": "2024–present"
+    },
+    "hours": {
+      "zh": "共 48 学时，负责其中 24 学时",
+      "en": "48 class hours, including 24 taught by the instructor"
+    },
+    "summary": {
+      "zh": "以监督学习和无监督学习为起点，学生练习准备数据、训练模型、验证结果，并在简单应用中部署模型。",
+      "en": "Students work through data preparation, training, validation and deployment in supervised and unsupervised learning."
+    },
+    "image": "",
+    "source": "https://brain-inspired-lab.github.io/education/#principles-of-machine-learning"
+  }
+]

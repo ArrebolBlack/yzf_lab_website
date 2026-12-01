@@ -2,6 +2,16 @@
 
 这是北京大学脑启发实验室网站的本机预览。访客可以切换中英文，查成员与论文、读研究解读、看课程与数据集，并从申请指南或联系页找到导师和学校渠道。操作员可以在浏览器中编辑、预览和发布九类内容，并恢复历史版本。本次修订以实验室旧站的公开资料和可操作功能为基线。[旧站功能对照与验收记录](docs/legacy-parity.md)
 
+## 余肇飞个人主页
+
+余老师的中英文个人主页与实验室网站在同一仓库维护。简介、代表论文、Teaching 和履历位于 [personal-site](personal-site/README.md)。在仓库根目录使用下面的命令构建和预览个人站。[中文主页](http://127.0.0.1:8098/) · [English](http://127.0.0.1:8098/en/) · [Teaching](http://127.0.0.1:8098/en/teaching/)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r personal-site/requirements.txt
+.\.venv\Scripts\python.exe personal-site/build.py
+.\.venv\Scripts\python.exe -m http.server 8098 --bind 127.0.0.1 --directory personal-site/dist
+```
+
 ## 在另一台设备继续开发
 
 用有权访问私有仓库的 GitHub 账号登录 GitHub CLI。在 Windows 上安装 Python 3.12，然后在 PowerShell 执行以下命令。迁移快照包含这次交接时的 137 条内容、317 个编辑版本及旧站原图。
