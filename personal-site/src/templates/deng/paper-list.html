@@ -15,7 +15,10 @@
     {% if paper.highlight is defined %}
     {% set figure = paper.highlight %}
     <figure class="paper-figure">
-      <a href="{{ assets }}/{{ figure.image }}" aria-label="{{ ('查看大图 · ' if lang == 'zh' else 'View full image · ') ~ figure.title[lang] }}"><img src="{{ assets }}/{{ figure.image }}" alt="{{ figure.title[lang] }}" loading="lazy"></a>
+      <a href="{{ assets }}/{{ figure.image }}" aria-label="{{ ('查看大图 · ' if lang == 'zh' else 'View full image · ') ~ figure.title[lang] }}">
+        <img src="{{ assets }}/{{ figure.image }}" alt="{{ figure.title[lang] }}" loading="lazy"
+             {% if figure.width is defined and figure.height is defined %}width="{{ figure.width }}" height="{{ figure.height }}"{% endif %}>
+      </a>
       <figcaption>{{ figure.caption[lang] }} <a href="{{ figure.source }}">{{ figure.credit[lang] }}</a> · <a href="{{ figure.license_url }}">{{ figure.license }}</a></figcaption>
     </figure>
     {% endif %}

@@ -13,7 +13,7 @@
   {% endif %}
   <link rel="alternate" hreflang="{{ 'en' if zh else 'zh-CN' }}" href="{{ alternate }}">
   <link rel="stylesheet" href="{{ assets }}/deng.css?v={{ deng_css_version }}">
-  <script defer src="{{ assets }}/language.js"></script>
+  <script defer src="{{ assets }}/language.js?v={{ section_script_version }}"></script>
 </head>
 <body>
   <a class="skip" href="#main">{{ '跳至正文' if zh else 'Skip to content' }}</a>
@@ -31,8 +31,9 @@
         <nav class="profile-links" aria-label="{{ '学术档案与导航' if zh else 'Academic profiles and navigation' }}">
           <a href="{{ profile.scholar }}">[Google Scholar]</a>
           <a href="{{ profile.lab_url }}">[{{ '脑启发实验室' if zh else 'Brain-inspired Lab' }}]</a>
+          <a href="{{ links.publications }}">[{{ nav.publications[lang] }}]</a>
+          <a href="{{ links.teaching }}">[{{ nav.teaching[lang] }}]</a>
           <a href="{{ links.cv }}">[{{ '个人履历' if zh else 'CV' }}]</a>
-          <a href="#teaching">[{{ '教学' if zh else 'Teaching' }}]</a>
           <a href="{{ alternate }}" data-language lang="{{ 'en' if zh else 'zh-CN' }}">[{{ 'English' if zh else '中文' }}]</a>
         </nav>
       </div>

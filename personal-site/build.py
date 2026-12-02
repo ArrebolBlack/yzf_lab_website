@@ -42,6 +42,7 @@ def render_pages(mounted=False):
     papers = sorted(read_content("papers"), key=lambda item: item["year"], reverse=True)
     courses = read_content("courses")
     deng_css_version = sha256((ROOT / "public" / "deng.css").read_bytes()).hexdigest()[:12]
+    section_script_version = sha256((ROOT / "public" / "language.js").read_bytes()).hexdigest()[:12]
     for prefix, lang, page in product(("", "zhu", "deng"), ("zh", "en"), PAGES):
         # An old /deng/ bookmark also renders the main page if scripts are disabled.
         site_prefix = "zhu" if prefix == "zhu" else ""
@@ -63,6 +64,7 @@ def render_pages(mounted=False):
             main_page=posixpath.relpath(main_file, directory),
             moved_to=posixpath.relpath(main_directory, directory) + "/" if prefix == "deng" else None,
             deng_css_version=deng_css_version,
+            section_script_version=section_script_version,
             assets=posixpath.relpath("assets", directory),
         )
         yield filename, result + "\n"

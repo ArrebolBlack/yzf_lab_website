@@ -7,10 +7,11 @@
   <section>
     <h2>{{ level }}</h2>
     {% for course in courses|selectattr(level_field, 'equalto', level) %}
-    <p id="{{ course.slug }}">
-      {{ course.period[lang] }} · {{ course.term[lang] }} · <a href="{{ course.source }}"><strong>{{ course.title[lang] }}</strong></a> · {{ course.hours[lang] }}<br>
-      {{ course.summary[lang] }}
-    </p>
+    <article class="course-entry">
+      <h3 id="{{ course.slug }}"><a href="{{ course.source }}">{{ course.title[lang] }}</a></h3>
+      <p class="course-meta">{{ course.period[lang] }} · {{ course.term[lang] }} · {{ course.hours[lang] }}</p>
+      <p>{{ course.summary[lang] }}</p>
+    </article>
     {% endfor %}
   </section>
   {% endfor %}

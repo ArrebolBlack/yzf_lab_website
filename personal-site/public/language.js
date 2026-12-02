@@ -1,6 +1,8 @@
-const languageLink = document.querySelector('[data-language]');
+const sectionLinks = document.querySelectorAll('[data-language], [data-main-page]');
 function preserveSection() {
-  languageLink.hash = window.location.hash;
+  for (const link of sectionLinks) {
+    link.hash = window.location.hash;
+  }
 }
 preserveSection();
 window.addEventListener('hashchange', preserveSection);

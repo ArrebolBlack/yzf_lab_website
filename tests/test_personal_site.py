@@ -37,7 +37,7 @@ class PersonalSite(unittest.TestCase):
                     backup = f"/zhaofei-yu/zhu/{prefix}{page}"
                     old = client.get(backup).get_data(as_text=True)
                     self.assertIn('class="profile-rail"', old)
-                    href = re.search(r'<a href="([^"]+)">(?:返回|Back|Return)', old.split("<footer>")[1])
+                    href = re.search(r'<a href="([^"]+)" data-main-page>', old.split("<footer>")[1])
                     self.assertIsNotNone(href)
                     self.assertEqual(urljoin(backup, href[1]), f"/zhaofei-yu/{prefix}{page}index.html")
 
@@ -50,6 +50,19 @@ class PersonalSite(unittest.TestCase):
         self.assertIn("/lab/?lang=en", destinations)
         self.assertIn("/lab/join?lang=en", destinations)
         self.assertIn("/lab/zhaofei-yu/index.html", destinations)
+
+    def test_home_navigation_opens_all_three_subpages_in_the_current_language(self):
+        client = self.app.test_client()
+        for prefix in ("", "en/"):
+            base = "/zhaofei-yu/" + prefix
+            html = client.get(base).get_data(as_text=True)
+            nav = re.search(r"<nav\b[^>]*>(.*?)</nav>", html, re.S)[1]
+            links = {urljoin(base, href) for href in re.findall(r'href="([^"]+)"', nav)}
+            for section in ("publications", "teaching", "cv"):
+                with self.subTest(prefix=prefix, section=section):
+                    target = f"{base}{section}/index.html"
+                    self.assertIn(target, links)
+                    self.assertEqual(client.get(target).status_code, 200)
 
     def test_directory_and_saved_deng_bookmark(self):
         client = self.app.test_client()

@@ -6,7 +6,7 @@
   <p><a href="{{ profile.scholar }}">{{ 'Google Scholar 论文目录' if lang == 'zh' else 'Full list on Google Scholar' }}</a></p>
   {% set years = papers|groupby('year')|reverse|list %}
   <nav class="year-index" aria-label="{{ '按发表年份浏览' if lang == 'zh' else 'Browse by year' }}">
-    {% for year, items in years %}<a href="#year-{{ year }}">{{ year }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+    {% for year, items in years %}<a href="#year-{{ year }}">{{ year }}</a>{% endfor %}
   </nav>
   {% for year, items in years %}
   <section class="paper-year" id="year-{{ year }}">

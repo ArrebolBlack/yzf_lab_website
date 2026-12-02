@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="{{ 'en' if zh else 'zh-CN' }}" href="{{ alternate }}">
   <link rel="stylesheet" href="{{ assets }}/site.css">
   {% if page != 'home' %}<link rel="stylesheet" href="{{ assets }}/interior.css">{% endif %}
-  <script defer src="{{ assets }}/language.js"></script>
+  <script defer src="{{ assets }}/language.js?v={{ section_script_version }}"></script>
 </head>
 <body>
   <a class="skip" href="#main">{{ '跳至正文' if zh else 'Skip to content' }}</a>
@@ -44,7 +44,7 @@
       <main id="main" class="reading-body" tabindex="-1">{% block main %}{% endblock %}</main>
       <footer>
         <span>{{ profile.name[lang] }} · {{ '北京大学' if zh else 'Peking University' }}</span>
-        <a href="{{ main_page }}">{{ '返回个人主页主版' if zh else 'Return to main site' }}</a>
+        <a href="{{ main_page }}" data-main-page>{{ '返回默认版' if zh else 'Return to main site' }}</a>
         <span>{{ '西门照片（局部）' if zh else 'West Gate photo (detail)' }} · <a href="https://commons.wikimedia.org/wiki/File:PekingUniversityGate.JPG">Bcnof</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span>
       </footer>
     </div>
