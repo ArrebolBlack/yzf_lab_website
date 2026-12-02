@@ -74,10 +74,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .theme-toggle { min-width: 44px; }
 .theme-icon { font: 24px/1 Georgia, serif; }
 .site-header .site-tools :is(a,button):is(:hover,:focus-visible) { color: var(--accent); }
-.lab-brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 1 auto; color: var(--ink); text-decoration: none; min-width: 0; }
-.lab-brand-type { display: grid; gap: 4px; min-width: 0; }
-.lab-brand-name { font: 720 25px/.96 var(--sans); letter-spacing: -.068em; overflow-wrap: anywhere; }
-.lab-brand-unit { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .13em; line-height: 1.4; overflow-wrap: anywhere; }
+.lab-brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.lab-brand-mark { display: block; width: auto; height: 47px; color: #762433; }
+:root[data-theme="dark"] .lab-brand-mark { color: #fff; }
 .site-nav { grid-column: 1 / -1; display: flex; align-items: stretch; justify-content: start; gap: clamp(1rem, 2.4vw, 2.35rem); }
 .site-nav a {
   display: flex;
@@ -239,8 +238,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .site-nav-row { gap: 0 .3rem; min-height: 68px; padding-top: 0; }
   .site-header .lab-brand { margin-block: 12px; }
-  .site-header .lab-brand-name { font-size: 1.16rem; line-height: 1.05; letter-spacing: -.045em; }
-  .site-header .lab-brand-unit { font-size: .6rem; letter-spacing: .02em; }
   .site-nav { width: 100%; flex-wrap: wrap; justify-content: start; gap: 0 15px; padding-bottom: 10px; }
   .site-nav a { min-height: 44px; font-size: .92rem; }
   .site-nav a[aria-current]::after { bottom: 3px; }
@@ -271,7 +268,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .site-tools a { padding-inline: .2rem; }
   .theme-toggle { min-width: 36px; padding-inline: .25rem; }
   .site-header.is-enhanced .site-menu-toggle { gap: 5px; padding-inline: .25rem; }
-  .site-header .lab-brand { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -280,19 +276,11 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .site-header .site-nav-row {
   width: var(--site-frame);
 }
-.site-header .lab-brand { gap: 11px; }
-.site-header .lab-brand-type { gap: 5px; }
-.site-header .lab-brand-name { font-size: 23px; letter-spacing: -.037em; }
-.site-header .lab-brand-unit { font-size: 11px; font-weight: 480; letter-spacing: .008em; }
-:lang(en) .site-header .lab-brand-unit { letter-spacing: .012em; }
-.lab-brand-mark { display: block; flex: none; width: 43px; height: 43px; color: var(--accent); }
-.lab-brand-footer .lab-brand-mark { color: inherit; }
 .site-header .language-switch {
   font: 600 .77rem/1 var(--sans);
   text-decoration: none;
 }
 .site-header .language-switch:hover { text-decoration: underline; }
-:root[data-theme=dark] .site-header img.lab-brand-mark { background: white; border-radius: 50%; padding: 1px; }
 
 
 .site-header .theme-icon {
@@ -322,12 +310,8 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 }
 @media (max-width: 760px) {
   .site-header .site-nav-row { min-height: 61px; }
-  .site-header .lab-brand { gap: 8px; margin: 9px 0; }
-  .site-header .lab-brand-type { gap: 3px; }
-  .site-header .lab-brand-name { font-size: 18px; }
-  .site-header .lab-brand-unit { font-size: 10px; }
-  .site-header .brand-unit-prefix { display: none; }
-  .site-header .lab-brand-mark { width: 32px; height: 32px; }
+  .site-header .lab-brand { margin: 8px 0; }
+  .site-header .lab-brand-mark { height: 36px; }
   .site-header .site-tools { gap: 2px; }
   .site-header .theme-toggle { min-width: 32px; }
   .site-header.is-enhanced .site-menu-toggle { padding-inline: 7px 0; }
@@ -337,10 +321,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 @media (min-width: 981px) and (max-width: 1100px) {
   .site-header .site-nav { gap: 12px; }
   .site-header .site-nav a { font-size: .82rem; }
-  .site-header .brand-unit-prefix { display: none; }
-}
-@media (max-width: 480px) {
-  :lang(en) .site-header .lab-brand-name { font-size: 16px; }
 }
 @media (max-width: 350px) {
   .site-header .site-menu-toggle span + span {

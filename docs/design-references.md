@@ -28,6 +28,38 @@
 
 桌面（1440 × 900）和手机（390 × 844）实测：在中英文首页及论文页，普通导航均为深灰 `#595C62`，当前栏目、悬停和键盘焦点均为界面红。手机菜单可展开和收起。
 
+### 当前标识 · NAI 游鱼与飞鸟
+
+一只飞鸟构成徽记的上弧，一条游鱼构成下弧。鸟喙向右，鱼头朝左上；翼尖和叉尾之间留有开口。中央的脑回与芯片共用一条边，外围两种动物的单色剪影围出空间。主色沿用深绛 `#762433`。NAI 在右，下方保留单行全称 **Nature and Artificial Intelligence**。[标准组合](../public/brand/nai/fish-flight/logo.svg) · [完整标识预览](../design/nai/fish-flight/preview.png) · [独立圆徽](../public/brand/nai/fish-flight/emblem.svg)
+
+这次分别参考了动物剪影、学术圆章和科研图形与简称组合的处理方式。构图从上一版脑芯圆徽出发，经 ImageGen 探索鱼身与鸟翼的动作，再以贝塞尔曲线重绘。鱼、鸟、脑芯和字标在 SVG 中均可单独选取。[DeepSeek](https://www.deepseek.com/) · [北京大学视觉识别](https://vim.pku.edu.cn/) · [Berkeley AI Research](https://bair.berkeley.edu/)
+
+中英文网站页头采用上排的徽记与 NAI，浅色主题为深绛色，深色主题反白。常规徽记在 48 像素下能读出鸟喙与鱼尾；32 像素下先读到两道环形剪影。浏览器标签页使用小尺寸圆徽。[桌面应用预览](../design/nai/fish-flight/homepage.png) · [手机应用预览](../design/nai/fish-flight/homepage-mobile.png) · [透明 PNG](../public/brand/nai/fish-flight/logo.png) · [反白 SVG](../public/brand/nai/fish-flight/reverse.svg) · [完整素材包](../design/nai/fish-flight/NAI-fish-flight.zip)
+
+本机验收覆盖 1280 × 800 桌面和 390 × 844 手机。中英文各自切换深浅主题，八种组合均可从成员页点击标识回到同语言首页，手机菜单可展开、收起。提交前运行的 95 项回归测试通过，191 个旧站素材文件校验通过。
+
+<details>
+<summary>ImageGen 半圆弧轮廓的精修提示词</summary>
+
+Refine this fish, flying bird, brain-and-chip emblem into a very spare, prestigious design-school identity. Preserve ALL four subjects, original one-color wine ink, and overall circular idea. Strong redesign of peripheral shapes: make the fish and swallow inhabit the top and bottom halves of ONE circular annulus, like a nearly closed broken ring. From a distance the animal silhouettes should trace a strikingly round medallion, and only up close reveal a swallow in flight above and a slender curved fish below. The upper and lower arcs each span close to 180 degrees. Align the paired ends at left and right, with two generous deliberate breaks. Bend the upper bird's long, swept wing and trailing tail into the upper semicircular arc; keep its SMALL projecting beak, a crisp negative wedge beneath the wing and a fine fork at the tail clearly visible. Show it in silhouette with strong points. On the lower arc, articulate a slim tapered river fish in motion, with a strong little fork cut into its tail and a single narrow gill cut. No smiling expression, eye can be a tiny slit, avoid a large round eye, puffed body and separate floating fins. The fish MUST follow the lower half-circle instead of lying straight. Left/right organic asymmetry with the fluid touch of Chinese carved seals; two confident flowing cuts, no ornamental brush textures. Inside this annulus, ENLARGE the combined brain+chip symbol by about 20%; simplify it to two distinctive rounded folds on the left and one clean square processor with a center and 4 to 6 short pins on the right. Cut any dangling stray wire, no secondary round border. Optimize for reading as a small monochrome stamp and favicon. Even white breathing room. Visual character: clever, fluid, intriguing, academic, original. Use ONLY pure flat oxblood #762433 on pristine white. Square composition with margin. No lettering, no wordmark, no text, no mockups or diagram labels. No yin-yang, no whale, no national crest, no bird standing on fish. One stunning unified vector-like emblem, fully on frame.
+
+</details>
+
+### 归档标识 · NAI 脑与芯片圆徽
+
+这版借鉴委托方提供的 BAIR 参考图的排列方式。左侧圆徽由两个半圆组成，左半用有分支的曲线画脑沟，右半用方形内核、封装和管脚画芯片。中线衔接两种线形。右侧的 NAI 用原创紧排粗体，下方单行全称 **Nature and Artificial Intelligence** 与整组标识左右对齐。全称使用 Noto Sans SC 拉丁字形转曲。全组单色深绛 `#762433`，深色底可反白。[标准组合 SVG](../public/brand/nai/brain-chip/logo.svg) · [透明 PNG](../public/brand/nai/brain-chip/logo.png) · [独立圆徽](../public/brand/nai/brain-chip/emblem.svg) · [反白版](../public/brand/nai/brain-chip/reverse.svg)
+
+报告与海报可使用包含全称的标准组合。网站页头高度有限，应用预览使用上排的圆徽和 NAI；独立头像可使用方画布中的圆徽。[完整标识](../design/nai/brain-chip/preview.png) · [页头用紧凑版 SVG](../public/brand/nai/brain-chip/compact.svg) · [中文桌面预览](../design/nai/brain-chip/homepage.png) · [英文手机预览](../design/nai/brain-chip/homepage-mobile.png) · [完整素材包](../design/nai/brain-chip/NAI-logo-kit.zip)
+
+<details>
+<summary>ImageGen 构图探索提示词</summary>
+
+Redesign the NAI laboratory identity in reference 1 into an original bold research-group logo. Retain exactly the name 'NAI' and 'Nature and Artificial Intelligence', and the deep wine-red ink (#762433). Reference 2 (BAIR) is only a compositional cue: a compact research illustration at left, forceful acronym at right, smaller full name underneath spanning them both. Do not reproduce the bear, the BAIR letters, or any part of an existing institution logo. New emblem: a simple, beautifully drawn CIRCULAR medallion split vertically exactly in half. The left semicircle represents one cerebral hemisphere seen from above: a softly lobed outer contour suggesting a hemisphere and three to four confident organic gyri and sulci with clear branching, no doodle maze. In the RIGHT semicircle draw a clearly recognizable squared processor package, central die and three sets of chunky stubby pins, with a few right-angle tracks following the perimeter. Fit all of this inside an overall circle. Two brain grooves turn into straight orthogonal traces crossing the central axis, visibly linking the halves. Use a strong consistent weight, rounded joins in the neural half and square terminals in the electronic half, generous openings between strokes. Make it balanced, recognizable and carefully edited like a small scientific printmaker's insignia. To the RIGHT, custom exceptionally bold condensed uppercase sans serif 'NAI', aligned optically to the emblem center, about 85 percent of its height. On ONE continuous baseline below the ENTIRE symbol/acronym row, the exact title-case words 'Nature and Artificial Intelligence', left/right ends optically aligned to the upper block. Visually legible lower line, well-spaced sans type. Output a single finished lockup centered on clean pure white, 2D solid dark burgundy, wide enough for the whole line. No tagline, no issue numbers, no mockup, no grids or labels, no gradient/glow, no extra colors, no 3D or photorealism. Large and carefully kerned type and a bespoke elegant subtly imperfect biological silhouette against precise chip geometry, clear at a glance.
+
+矢量稿重新绘制了脑沟、芯片走线及 NAI 字形，并统一了线宽、字距和下排全称的宽度。
+
+</details>
+
 ### 校园与人物素材来源
 
 - 北京大学西门首图由 Bcnof 摄于 2009 年，按 CC BY-SA 3.0 许可使用。本地版本缩放并转为 WebP，提供 1600 和 700 像素两个宽度。图旁保留署名、原图及许可链接。[原图和作者](https://commons.wikimedia.org/wiki/File:PekingUniversityGate.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

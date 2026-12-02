@@ -18,24 +18,14 @@
   {% block head %}{% endblock %}
 </head>
 <body>
-  {% macro brand() %}
-    {% set unit = site.unit or '' %}
-    <a class="lab-brand" href="{{ url_for('web.home') }}" aria-label="{{ site.name or 'YZF Lab' }} · {{ tr('首页', 'Home') }}">
-      <img class="lab-brand-mark" src="{{ url_for('static',filename='imagery/pku-seal-red.png') }}" width="44" height="44" alt="">
-      <span class="lab-brand-type">
-        <span class="lab-brand-name">{{ (site.english_name if language == 'en' else '') or site.name or 'YZF Lab' }}</span>
-        {% if unit %}
-          <span class="lab-brand-unit">
-            {% if language == 'en' and ',' in unit %}<span class="brand-unit-prefix">{{ unit.rsplit(',', 1)[0] }}, </span>{{ unit.rsplit(',', 1)[1]|trim }}{% else %}{{ unit }}{% endif %}
-          </span>
-        {% endif %}
-      </span>
-    </a>
-  {% endmacro %}
   <a class="skip-link" href="#main">{{ tr('跳至正文', 'Skip to content') }}</a>
   <header class="site-header" data-site-header>
     <div class="container site-nav-row">
-      {{ brand() }}
+      <a class="lab-brand" href="{{ url_for('web.home') }}" aria-label="NAI · {{ (site.english_name if language == 'en' else '') or site.name or 'Nature and Artificial Intelligence' }} · {{ tr('首页', 'Home') }}">
+        <svg class="lab-brand-mark" width="120" height="47" viewBox="-2 -2 265 104" aria-hidden="true" focusable="false">
+          <use href="{{ url_for('static', filename='brand/nai/fish-flight/compact.svg') }}#top-row"></use>
+        </svg>
+      </a>
       <div class="site-tools">
         {% set other = 'zh' if language == 'en' else 'en' %}
         <a class="language-switch" href="{{ switch_language_url(other) }}" hreflang="{{ other }}" lang="{{ other }}">{{ '中文' if other == 'zh' else 'English' }}</a>
