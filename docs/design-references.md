@@ -6,7 +6,7 @@
 
 | 页面 | 参考与采用方式 |
 | --- | --- |
-| 校园首图 | 沿用清华 NLP 首页的校名、实验室名称、一句研究主旨与校园图组合。本站使用北大西门匾额和彩绘檐梁，标题和主旨为可选取的中英文文字。照片下可查摄影者和许可证。[清华 NLP 首页](https://nlp.csai.tsinghua.edu.cn/) |
+| 校园首图 | 沿用清华 NLP 首页的校名、实验室名称、一句研究主旨与校园图组合。本站使用北大西门匾额和彩绘檐梁，标题和主旨为可选取的中英文文字。点击照片可打开原图页面。[清华 NLP 首页](https://nlp.csai.tsinghua.edu.cn/) |
 | 首页栏目 | 采用 Deng Lab 的代表成果、新闻、相册、资助与合作机构和加入我们顺序。本站先用配图和短文说明各研究方向，再在“代表成果”展示精选论文及原文入口。旧站研究解读在成果区下方可展开。[Deng Lab 首页](https://sjtu-deng-lab.github.io/) |
 | 研究表达 | LIKE 按主题介绍实验室，杨耀东主页把具体科研问题与已开展的工作放在一起，HMI 从方向导向项目，FVL 将方向说明与研究配图并置。本站把这几种做法用于视网膜编解码、脉冲网络学习、神经形态视觉三个方向。WISA、H-MT 和 SNNTracker 等具体工作集中在下方的“代表成果”展示。[LIKE Lab](https://likelabpku.github.io/zh/index.html) · [杨耀东](https://yangyaodong.com/) · [HMI Lab](https://pkuhmi.com/) · [复旦 FVL](https://fvl.fudan.edu.cn/) |
 | 论文 | 年份筛选下直接显示论文。左栏图可放大，右栏包含会刊和已确认的报告或奖项标记、题名、署名与资源。项目网站、Hugging Face 等资源各有图标；报告和奖项同时用文字、符号与颜色区分。访客可先搜作者或题名，再按年份、会刊或主题缩小范围。[Deng Lab](https://sjtu-deng-lab.github.io/publications/) · [浙大 REAL](https://zjureal.com/zh/publications.html) · [北大 CoRe](https://pku.ai/publications/) · [复旦 FVL](https://fvl.fudan.edu.cn/en/publications.html) |
@@ -62,7 +62,7 @@ Redesign the NAI laboratory identity in reference 1 into an original bold resear
 
 ### 校园与人物素材来源
 
-- 北京大学西门首图由 Bcnof 摄于 2009 年，按 CC BY-SA 3.0 许可使用。本地版本缩放并转为 WebP，提供 1600 和 700 像素两个宽度。图旁保留署名、原图及许可链接。[原图和作者](https://commons.wikimedia.org/wiki/File:PekingUniversityGate.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- 北京大学西门首图由 Bcnof 摄于 2009 年，按 CC BY-SA 3.0 许可使用。本地版本缩放并转为 WebP，提供 1600 和 700 像素两个宽度。[原图和作者](https://commons.wikimedia.org/wiki/File:PekingUniversityGate.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - 成员缺少头像或加载失败时显示北大标识管理办公室提供的标准红色圆形校徽，原文件随站点存放。[北京大学标识管理办公室下载专区](https://vim.pku.edu.cn/xzzq/)
 - 黄铁军专访所配图片取自实验室原有人员档案。动态详情图注注明为档案照。相册中的团队照和来访照分别沿用站点设置中的活动说明和地点名称。[黄铁军资料照](https://brain-inspired-lab.github.io/images/team/tiejun-huang.png) · [实验室历史媒体说明](legacy-media.md)
 

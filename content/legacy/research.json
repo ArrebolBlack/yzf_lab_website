@@ -7,13 +7,13 @@
       "representative_paper": "j-9",
       "english_title": "Retinal Encoding/Decoding Models and Neuromorphic Spike Camera",
       "order": 1,
-      "summary": "我们研究视网膜神经元对自然场景的反应，再用这些神经元的放电记录重建引起反应的图像。",
+      "summary": "我们研究视网膜如何用电脉冲表示变化的场景。编码模型根据自然影片预测神经元的放电，解码模型则从放电记录中还原画面。",
       "body": "编码模型根据视觉刺激预测神经元的反应。解码模型沿相反的方向，从神经元的放电推断刺激。在 WISA 的实验中，我们用小波分解提取不同时间尺度的放电模式，检验这些模式能否帮助解码器还原视频中的细节。",
       "image_url": "https://brain-inspired-lab.github.io/images/Spike%20Camera.png",
       "i18n": {"en": {
         "title": "Retinal Encoding/Decoding Models and Neuromorphic Spike Camera",
         "short_title": "Retinal coding and decoding",
-        "summary": "We study how retinal neurons respond to natural scenes and use their spike trains to reconstruct the images that evoked them.",
+        "summary": "We study how the retina represents a changing scene in spikes. Our encoding models predict how neurons fire in response to natural movies. Our decoders reconstruct the images from the recorded spikes.",
         "body": "An encoding model predicts how neurons respond to a visual stimulus. A decoder works in the other direction and infers the stimulus from their responses. In WISA, we used wavelets to separate patterns of firing at different time scales and tested whether those patterns helped a decoder recover detail in video frames."
       }}
     }
@@ -26,13 +26,13 @@
       "representative_paper": "c-4",
       "english_title": "Large-scale Spiking Neural Network Models and Learning Methods",
       "order": 2,
-      "summary": "我们研究脉冲神经网络的两种学习途径。一种直接用数据训练网络，另一种将已训练的人工神经网络转换为脉冲网络。",
+      "summary": "我们训练脉冲网络预测画面接下来的变化，让它从无标注视频中学习视觉特征。我们也将已有的图像分类器转为脉冲网络，研究如何用更少的时间步准确识别图像。",
       "body": "直接训练时，PredNext 从未标注视频的一种视图预测另一种视图中稍后出现的特征。转换已有网络时，难点在于用有限时间内的离散脉冲表示连续激活值。H-MT 通过优化神经元的多个发放阈值减小这种转换误差。",
       "image_url": "https://brain-inspired-lab.github.io/images/SNN.jpeg",
       "i18n": {"en": {
         "title": "Large-scale Spiking Neural Network Models and Learning Methods",
         "short_title": "Spiking network learning",
-        "summary": "We study two ways to build a spiking neural network. One trains it directly on data. The other starts with a trained artificial neural network and converts its activations into spikes.",
+        "summary": "Our spiking networks learn visual features by predicting changes in unlabelled video. We also study how to convert trained image classifiers into spiking networks that can recognise images accurately in fewer time steps.",
         "body": "PredNext trains a network on unlabelled video by using one view to predict future features in another. Conversion poses a different problem. The spiking network has only a few time steps to represent a continuous activation. H-MT reduces this error by optimising several firing thresholds per neuron."
       }}
     }
@@ -45,13 +45,13 @@
       "representative_paper": "j-3",
       "english_title": "Neuromorphic Visual Analysis and Processing Algorithms and Devices",
       "order": 3,
-      "summary": "脉冲相机逐像素记录光信号。我们利用脉冲的时间和位置重建场景，并跟踪高速运动的多个目标。",
+      "summary": "我们从脉冲相机的原始信号中还原高速运动的画面，也直接从脉冲流中跟踪多个运动目标。结合不同视角的脉冲记录，我们还能重建场景的三维结构。",
       "body": "跟踪系统需要及时更新每个目标的位置。SNNTracker 直接从相机的脉冲流中检测目标，随新脉冲到来更新轨迹。实验覆盖了快速旋转、遮挡和光照变化的场景。",
       "image_url": "https://brain-inspired-lab.github.io/images/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD.png",
       "i18n": {"en": {
         "title": "Neuromorphic Visual Analysis and Processing Algorithms and Devices",
         "short_title": "Neuromorphic vision",
-        "summary": "A spike camera records light at individual pixels. We use the timing and location of the spikes to reconstruct scenes and track multiple moving objects at high speed.",
+        "summary": "We reconstruct images of fast motion from camera spikes and track multiple moving objects directly in the spike stream. With recordings from several viewpoints, we can also recover the 3D structure of a scene.",
         "body": "A tracker must update the positions of individual objects as they move. SNNTracker detects objects in the camera's spike stream and updates their trajectories as new spikes arrive. The experiments included rapid rotation, occlusion and changes in lighting."
       }}
     }

@@ -4,7 +4,7 @@
 
 ## 选择维护的实例
 
-本机交接实例使用独立目录。恢复 migration-v1 的完整内容和编辑历史按 README 的“在另一台设备继续开发”操作。以下命令用于从旧站种子初始化空实例或启动已有交接实例。
+本机交接实例使用独立目录。按 README 的[在另一台设备继续开发](../README.md#在另一台设备继续开发)下载当前迁移包，即可恢复内容和编辑历史。以下命令用于从旧站种子初始化空实例或启动已有交接实例。
 
 ```powershell
 $env:YZF_INSTANCE_DIR = (Join-Path $PWD 'instance\brain-inspired')

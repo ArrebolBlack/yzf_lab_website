@@ -64,16 +64,6 @@
   object-position: 50% 44%;
   mask-image: linear-gradient(to right, transparent 0%, #0001 10%, #0008 28%, #000e 45%, #000 57%);
 }
-.campus-teaser-image figcaption {
-  position: absolute;
-  inset: auto .6rem .5rem auto;
-  color: #fff;
-  text-shadow: 0 1px 2px #000, 0 0 3px #000;
-  font: 450 .67rem/1.45 var(--sans);
-  letter-spacing: .015em;
-}
-.campus-teaser-image figcaption a { color: inherit; }
-.campus-teaser-image figcaption a:is(:hover,:focus-visible) { text-decoration: underline; }
 
 @media (max-width: 650px) {
   .campus-teaser-inner {
